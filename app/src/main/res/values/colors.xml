@@ -2,4 +2,25 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- Bảng màu "bầu trời đêm" dùng chung cho cả app. -->
+    <color name="space_top">#FF070B1F</color>        <!-- Đỉnh màn hình: gần như đen -->
+    <color name="space_middle">#FF121845</color>     <!-- Giữa: xanh đêm -->
+    <color name="space_bottom">#FF2A1B4F</color>     <!-- Đáy: tím thiên hà -->
+    <color name="nebula_purple">#552E1F6E</color>    <!-- Tinh vân tím (trong suốt) -->
+    <color name="nebula_blue">#40145A8C</color>      <!-- Tinh vân xanh (trong suốt) -->
+
+    <color name="star_gold">#FFFFD479</color>        <!-- Màu nhấn chính: vàng sao -->
+    <color name="star_blue">#FFB9C3FF</color>        <!-- Màu nhấn phụ: xanh tím nhạt -->
+    <color name="text_primary">#FFEAF0FF</color>
+    <color name="text_secondary">#FFA9B4D6</color>
+    <color name="text_hint">#FF6F7AA3</color>
+
+    <color name="surface">#FF141A40</color>
+    <color name="surface_high">#FF1E2452</color>
+    <color name="surface_highest">#FF252B5C</color>
+    <color name="card_fill">#1FFFFFFF</color>        <!-- Thẻ kính mờ: trắng 12% -->
+    <color name="card_stroke">#33FFFFFF</color>      <!-- Viền thẻ: trắng 20% -->
+    <color name="nav_background">#E6090D26</color>   <!-- Thanh điều hướng dưới -->
+    <color name="nav_indicator">#33FFD479</color>
 </resources>

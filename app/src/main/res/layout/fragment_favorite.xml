@@ -1,5 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trang "Yêu thích": hiện đang để trống, sẽ thêm nội dung sau. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Trang "Yêu thích": danh sách hành tinh đã lưu. Khi chưa có gì thì hiện khối "trống" ở giữa. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingStart="16dp"
+    android:paddingTop="16dp"
+    android:paddingEnd="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Yêu thích"
+        android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
+
+    <TextView
+        android:id="@+id/tvSoYeuThich"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Những thiên thể bạn đã lưu"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
+
+    <ListView
+        android:id="@+id/lvYeuThich"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:listSelector="@android:color/transparent"
+        android:paddingBottom="16dp"
+        android:visibility="gone" />
+
+    <!-- Trạng thái trống. -->
+    <LinearLayout
+        android:id="@+id/layoutTrongYeuThich"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingBottom="48dp">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_marginBottom="16dp"
+            android:alpha="0.85"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_star" />
+
+        <TextView
+            android:id="@+id/tvTieuDeTrong"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Chưa có thiên thể yêu thích"
+            android:textColor="@color/text_primary"
+            android:textSize="18sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:gravity="center"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:text="Mở trang chi tiết một hành tinh và bấm &quot;Thêm vào Yêu thích&quot; để lưu lại đây."
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
+
+</LinearLayout>
