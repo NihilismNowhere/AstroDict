@@ -1,64 +1,86 @@
 package com.example.astrodict.data;
 
+import com.example.astrodict.data.db.DatabaseProvider;
+import com.example.astrodict.data.db.entity.JournalEntryEntity;
 import com.example.astrodict.model.JournalEntry;
 
 import android.content.Context;
-import android.content.SharedPreferences;
-import android.util.Log;
 
-import org.json.JSONArray;
-import org.json.JSONException;
-import org.json.JSONObject;
+import androidx.annotation.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-// Lưu nhật ký trên máy dưới dạng một chuỗi JSON trong SharedPreferences.
-// Đủ dùng cho bản cơ bản; khi có đăng nhập có thể chuyển sang Firebase.
-public class JournalStore {
-    private static final String TAG = "JournalStore";
-    private static final String PREFS = "astrodict_prefs";
-    private static final String KEY_JOURNAL = "journal";
+// Lưu nhật ký trong bảng journal_entry (Room/SQLite) ngay trên máy.
+// Mọi hàm chạy trên luồng nền và trả kết quả qua callback (có thể null) trên main thread.
+// Khi có đăng nhập có thể đồng bộ thêm lên Firebase theo từng tài khoản.
+public final class JournalStore {
 
-    private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    private JournalStore() {
     }
 
     // Danh sách ghi chép, mới nhất ở đầu.
-    public static List<JournalEntry> getAll(Context context) {
-        List<JournalEntry> ds = new ArrayList<>();
-        try {
-            JSONArray mang = new JSONArray(prefs(context).getString(KEY_JOURNAL, "[]"));
-            for (int i = mang.length() - 1; i >= 0; i--) {
-                JSONObject o = mang.getJSONObject(i);
-                ds.add(new JournalEntry(o.optString("tieuDe"), o.optString("noiDung"),
-                        o.optLong("thoiGian")));
+    public static void getAll(Context context, KetQuaCallback<List<JournalEntry>> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            List<JournalEntry> ds = new ArrayList<>();
+            for (JournalEntryEntity e : db.journalDao().layTatCa()) {
+                ds.add(tuEntity(e));
             }
-        } catch (JSONException e) {
-            Log.w(TAG, "Dữ liệu nhật ký bị lỗi, bỏ qua", e);
-        }
-        return ds;
+            return ds;
+        }, callback);
     }
 
-    public static void add(Context context, String tieuDe, String noiDung) {
-        try {
-            JSONArray mang = new JSONArray(prefs(context).getString(KEY_JOURNAL, "[]"));
-            JSONObject o = new JSONObject();
-            o.put("tieuDe", tieuDe);
-            o.put("noiDung", noiDung);
-            o.put("thoiGian", System.currentTimeMillis());
-            mang.put(o);
-            prefs(context).edit().putString(KEY_JOURNAL, mang.toString()).apply();
-        } catch (JSONException e) {
-            Log.e(TAG, "Không lưu được ghi chép", e);
-        }
+    // Callback nhận id của ghi chép vừa tạo.
+    public static void add(Context context, String tieuDe, String noiDung,
+                           @Nullable KetQuaCallback<Long> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            JournalEntryEntity e = new JournalEntryEntity();
+            e.tieuDe = tieuDe;
+            e.noiDung = noiDung;
+            e.thoiGian = System.currentTimeMillis();
+            return db.journalDao().them(e);
+        }, callback);
     }
 
-    public static void clear(Context context) {
-        prefs(context).edit().remove(KEY_JOURNAL).apply();
+    // Sửa tiêu đề và nội dung của một ghi chép (giữ nguyên thời gian tạo).
+    public static void update(Context context, JournalEntry ghiChep, @Nullable KetQuaCallback<Void> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            JournalEntryEntity e = new JournalEntryEntity();
+            e.id = ghiChep.getId();
+            e.tieuDe = ghiChep.getTieuDe();
+            e.noiDung = ghiChep.getNoiDung();
+            e.thoiGian = ghiChep.getThoiGian();
+            e.objectId = ghiChep.getObjectId();
+            db.journalDao().capNhat(e);
+            return null;
+        }, callback);
     }
 
-    public static int count(Context context) {
-        return getAll(context).size();
+    public static void delete(Context context, long id, @Nullable KetQuaCallback<Void> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            db.journalDao().xoa(id);
+            return null;
+        }, callback);
+    }
+
+    public static void clear(Context context, @Nullable KetQuaCallback<Void> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            db.journalDao().xoaTatCa();
+            return null;
+        }, callback);
+    }
+
+    public static void count(Context context, KetQuaCallback<Integer> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> db.journalDao().dem(), callback);
+    }
+
+    private static JournalEntry tuEntity(JournalEntryEntity e) {
+        return new JournalEntry(e.id, e.tieuDe, e.noiDung, e.thoiGian, e.objectId);
     }
 }

@@ -1,46 +1,47 @@
 package com.example.astrodict.data;
 
-import android.content.Context;
-import android.content.SharedPreferences;
+import com.example.astrodict.data.db.DatabaseProvider;
+import com.example.astrodict.data.db.entity.FavoriteEntity;
 
-import java.util.HashSet;
+import android.content.Context;
+
+import java.util.LinkedHashSet;
 import java.util.Set;
 
-// Lưu id các thiên thể yêu thích ngay trên máy (SharedPreferences).
+// Lưu id các thiên thể yêu thích trong bảng favorite (Room/SQLite) ngay trên máy.
 // Chỉ lưu id (CelestialObject.getId()); khi cần hiển thị thì tải lại qua CelestialRepository rồi lọc theo id.
-public class FavoriteStore {
-    private static final String PREFS = "astrodict_prefs";
-    private static final String KEY_FAVORITES = "favorite_ids"; // Khóa mới: danh sách tên hành tinh cũ ("favorites") bị bỏ qua.
+// Mọi hàm chạy trên luồng nền và trả kết quả qua callback trên main thread.
+public final class FavoriteStore {
 
-    private static SharedPreferences prefs(Context context) {
-        return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
+    private FavoriteStore() {
     }
 
-    // Trả về bản sao: không được sửa trực tiếp Set mà SharedPreferences trả về.
-    public static Set<String> getAll(Context context) {
-        return new HashSet<>(prefs(context).getStringSet(KEY_FAVORITES, new HashSet<>()));
+    // Tập id đã thích, mới thích gần nhất đứng đầu.
+    public static void getAll(Context context, KetQuaCallback<Set<String>> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> new LinkedHashSet<>(db.favoriteDao().layTatCaId()), callback);
     }
 
-    public static boolean isFavorite(Context context, String id) {
-        return getAll(context).contains(id);
+    public static void isFavorite(Context context, String id, KetQuaCallback<Boolean> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> db.favoriteDao().daThich(id), callback);
     }
 
-    // Đang thích thì bỏ, chưa thích thì thêm. Trả về trạng thái mới.
-    public static boolean toggle(Context context, String id) {
-        Set<String> ds = getAll(context);
-        boolean daThich;
-        if (ds.contains(id)) {
-            ds.remove(id);
-            daThich = false;
-        } else {
-            ds.add(id);
-            daThich = true;
-        }
-        prefs(context).edit().putStringSet(KEY_FAVORITES, ds).apply();
-        return daThich;
+    // Đang thích thì bỏ, chưa thích thì thêm. Callback nhận trạng thái mới.
+    public static void toggle(Context context, String id, KetQuaCallback<Boolean> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> {
+            if (db.favoriteDao().daThich(id)) {
+                db.favoriteDao().xoa(id);
+                return false;
+            }
+            db.favoriteDao().them(new FavoriteEntity(id, System.currentTimeMillis()));
+            return true;
+        }, callback);
     }
 
-    public static int count(Context context) {
-        return getAll(context).size();
+    public static void count(Context context, KetQuaCallback<Integer> callback) {
+        DatabaseProvider.khoiTao(context);
+        DatabaseProvider.chay(db -> db.favoriteDao().dem(), callback);
     }
 }

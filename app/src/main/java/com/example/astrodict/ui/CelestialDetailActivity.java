@@ -68,15 +68,29 @@ public class CelestialDetailActivity extends AppCompatActivity {
             tvThongSo.setText(thongSo);
         }
 
-        // Nút Yêu thích: lưu id thiên thể trên máy, tab "Yêu thích" sẽ đọc lại danh sách này.
+        // Nút Yêu thích: lưu id thiên thể vào database, tab "Yêu thích" sẽ đọc lại danh sách này.
+        // Database trả lời trên luồng nền, nên khóa nút cho tới khi biết trạng thái hiện tại.
         String id = doiTuong.getId();
         MaterialButton btnYeuThich = findViewById(R.id.btnYeuThich);
-        capNhatNutYeuThich(btnYeuThich, FavoriteStore.isFavorite(this, id));
-        btnYeuThich.setOnClickListener(v -> {
-            boolean daThich = FavoriteStore.toggle(this, id);
+        btnYeuThich.setEnabled(false);
+        FavoriteStore.isFavorite(this, id, daThich -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
             capNhatNutYeuThich(btnYeuThich, daThich);
-            Toast.makeText(this, daThich ? "Đã thêm vào Yêu thích" : "Đã bỏ khỏi Yêu thích",
-                    Toast.LENGTH_SHORT).show();
+            btnYeuThich.setEnabled(true);
+        });
+        btnYeuThich.setOnClickListener(v -> {
+            btnYeuThich.setEnabled(false); // Tránh bấm liên tục khi chưa lưu xong.
+            FavoriteStore.toggle(this, id, daThich -> {
+                if (isFinishing() || isDestroyed()) {
+                    return;
+                }
+                capNhatNutYeuThich(btnYeuThich, daThich);
+                btnYeuThich.setEnabled(true);
+                Toast.makeText(this, daThich ? "Đã thêm vào Yêu thích" : "Đã bỏ khỏi Yêu thích",
+                        Toast.LENGTH_SHORT).show();
+            });
         });
 
         // Đóng trang chi tiết để trở về màn đang mở bên dưới.

@@ -65,14 +65,22 @@ public class FavoriteFragment extends Fragment {
     }
 
     private void taiDanhSach() {
-        Set<String> idYeuThich = FavoriteStore.getAll(requireContext());
-        if (idYeuThich.isEmpty()) {
-            dsYeuThich.clear();
-            adapter.notifyDataSetChanged();
-            hienThi(false);
-            return;
-        }
+        FavoriteStore.getAll(requireContext(), idYeuThich -> {
+            if (!isAdded() || getView() == null) {
+                return;
+            }
+            if (idYeuThich.isEmpty()) {
+                dsYeuThich.clear();
+                adapter.notifyDataSetChanged();
+                hienThi(false);
+                return;
+            }
+            taiThienThe(idYeuThich);
+        });
+    }
 
+    // Tải mọi thiên thể rồi giữ lại những cái có id nằm trong danh sách yêu thích.
+    private void taiThienThe(Set<String> idYeuThich) {
         tvSoYeuThich.setText("Đang tải...");
         CelestialRepository.taiTatCa(new CelestialRepository.Callback() {
             @Override
@@ -95,7 +103,7 @@ public class FavoriteFragment extends Fragment {
                 if (!isAdded() || getView() == null) {
                     return;
                 }
-                tvTieuDeTrong.setText("Không tải được dữ liệu, kiểm tra kết nối mạng");
+                tvTieuDeTrong.setText("Không tải được dữ liệu");
                 hienThi(false);
             }
         });

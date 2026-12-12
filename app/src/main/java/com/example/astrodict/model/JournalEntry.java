@@ -1,15 +1,26 @@
 package com.example.astrodict.model;
 
+import androidx.annotation.Nullable;
+
 // Một ghi chép trong tab Nhật ký.
 public class JournalEntry {
+    private final long id;         // Khóa trong bảng journal_entry, dùng khi sửa / xóa.
     private final String tieuDe;
     private final String noiDung;
-    private final long thoiGian; // Thời điểm tạo, tính bằng mili giây (System.currentTimeMillis()).
+    private final long thoiGian;   // Thời điểm tạo, tính bằng mili giây (System.currentTimeMillis()).
+    @Nullable
+    private final String objectId; // Id thiên thể mà ghi chép nói tới (để dành cho sau này).
 
-    public JournalEntry(String tieuDe, String noiDung, long thoiGian) {
+    public JournalEntry(long id, String tieuDe, String noiDung, long thoiGian, @Nullable String objectId) {
+        this.id = id;
         this.tieuDe = tieuDe;
         this.noiDung = noiDung;
         this.thoiGian = thoiGian;
+        this.objectId = objectId;
+    }
+
+    public long getId() {
+        return id;
     }
 
     public String getTieuDe() {
@@ -22,5 +33,10 @@ public class JournalEntry {
 
     public long getThoiGian() {
         return thoiGian;
+    }
+
+    @Nullable
+    public String getObjectId() {
+        return objectId;
     }
 }

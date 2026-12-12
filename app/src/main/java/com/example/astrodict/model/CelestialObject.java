@@ -6,7 +6,7 @@ import java.util.LinkedHashMap;
 /**
  * Một thiên thể bất kỳ trong từ điển: hành tinh, sao, thiên hà, tinh vân, sao chổi, chòm sao...
  * Mọi màn hình (danh sách, chi tiết, tìm kiếm, yêu thích) chỉ làm việc với lớp này,
- * nên khi đổi nguồn dữ liệu (mock → Firebase/API) chỉ cần tạo ra CelestialObject là đủ.
+ * nên khi đổi cấu trúc database chỉ cần sửa phần chuyển đổi trong data/CelestialMapper.
  * Implements Serializable để gửi nguyên đối tượng sang CelestialDetailActivity qua Intent.
  */
 public class CelestialObject implements Serializable {
@@ -52,7 +52,7 @@ public class CelestialObject implements Serializable {
      */
     private String maIAU;
 
-    // Constructor rỗng: cần cho Firebase nếu sau này đọc thẳng CelestialObject từ database.
+    // Constructor rỗng: giữ lại cho các thư viện cần tạo đối tượng rồi gán từng trường.
     public CelestialObject() {
     }
 

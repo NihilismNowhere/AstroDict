@@ -47,10 +47,8 @@ public class AccountFragment extends Fragment {
                         .setTitle("Xóa toàn bộ nhật ký?")
                         .setMessage("Các ghi chép đã lưu trên máy sẽ bị xóa và không khôi phục được.")
                         .setNegativeButton("Hủy", null)
-                        .setPositiveButton("Xóa", (dialog, which) -> {
-                            JournalStore.clear(requireContext());
-                            capNhatThongKe();
-                        })
+                        .setPositiveButton("Xóa", (dialog, which) ->
+                                JournalStore.clear(requireContext(), ketQua -> capNhatThongKe()))
                         .show());
 
         view.findViewById(R.id.mucGioiThieu).setOnClickListener(v ->
@@ -69,8 +67,19 @@ public class AccountFragment extends Fragment {
     }
 
     private void capNhatThongKe() {
-        tvSoYeuThich.setText(String.valueOf(FavoriteStore.count(requireContext())));
-        tvSoNhatKy.setText(String.valueOf(JournalStore.count(requireContext())));
+        if (!isAdded() || getView() == null) {
+            return;
+        }
+        FavoriteStore.count(requireContext(), soLuong -> {
+            if (isAdded() && getView() != null) {
+                tvSoYeuThich.setText(String.valueOf(soLuong));
+            }
+        });
+        JournalStore.count(requireContext(), soLuong -> {
+            if (isAdded() && getView() != null) {
+                tvSoNhatKy.setText(String.valueOf(soLuong));
+            }
+        });
     }
 
     private void baoDangPhatTrien(String tenMuc) {

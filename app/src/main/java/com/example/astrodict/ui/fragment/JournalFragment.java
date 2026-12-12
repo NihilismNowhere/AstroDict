@@ -62,12 +62,18 @@ public class JournalFragment extends Fragment {
     }
 
     private void taiDanhSach() {
-        dsGhiChep.clear();
-        dsGhiChep.addAll(JournalStore.getAll(requireContext()));
-        adapter.notifyDataSetChanged();
-        boolean coDuLieu = !dsGhiChep.isEmpty();
-        lvNhatKy.setVisibility(coDuLieu ? View.VISIBLE : View.GONE);
-        layoutTrong.setVisibility(coDuLieu ? View.GONE : View.VISIBLE);
+        JournalStore.getAll(requireContext(), ds -> {
+            // Người dùng có thể đã chuyển tab trước khi database trả lời.
+            if (!isAdded() || getView() == null) {
+                return;
+            }
+            dsGhiChep.clear();
+            dsGhiChep.addAll(ds);
+            adapter.notifyDataSetChanged();
+            boolean coDuLieu = !dsGhiChep.isEmpty();
+            lvNhatKy.setVisibility(coDuLieu ? View.VISIBLE : View.GONE);
+            layoutTrong.setVisibility(coDuLieu ? View.GONE : View.VISIBLE);
+        });
     }
 
     private void moHopThoaiViet() {
@@ -90,8 +96,11 @@ public class JournalFragment extends Fragment {
                     if (TextUtils.isEmpty(tieuDe)) {
                         tieuDe = "Quan sát không tên";
                     }
-                    JournalStore.add(requireContext(), tieuDe, noiDung);
-                    taiDanhSach();
+                    JournalStore.add(requireContext(), tieuDe, noiDung, idMoi -> {
+                        if (isAdded() && getView() != null) {
+                            taiDanhSach();
+                        }
+                    });
                 })
                 .show();
     }
