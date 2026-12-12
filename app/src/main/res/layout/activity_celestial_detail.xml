@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Trang chi tiết thiên thể (CelestialDetailActivity): ảnh, tên, nút Yêu thích, thẻ mô tả, thẻ thông số. -->
+<ScrollView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fitsSystemWindows="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <ImageView
+            android:id="@+id/imgChiTiet"
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="12dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_planet" />
+
+        <TextView
+            android:id="@+id/tvTenChiTiet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:textColor="@color/star_gold"
+            android:textSize="30sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvLoaiChiTiet"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="16dp"
+            android:gravity="center_horizontal"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp" />
+
+        <!-- Bấm để thêm / bỏ thiên thể khỏi tab Yêu thích. Chữ đổi trong CelestialDetailActivity. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnYeuThich"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginBottom="20dp"
+            android:text="Thêm vào Yêu thích"
+            android:textColor="@color/star_gold"
+            app:icon="@drawable/ic_favorite"
+            app:iconTint="@color/star_gold"
+            app:strokeColor="@color/star_gold" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="12dp"
+            app:contentPadding="16dp">
+
+            <TextView
+                android:id="@+id/tvMoTaChiTiet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:textSize="16sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            app:contentPadding="16dp">
+
+            <TextView
+                android:id="@+id/tvThongSoChiTiet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="6dp"
+                android:textSize="15sp" />
+        </com.google.android.material.card.MaterialCardView>
+
+
+        <Button
+            android:id="@+id/btnQuayLai"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:text="Quay lại" />
+
+    </LinearLayout>
+
+</ScrollView>

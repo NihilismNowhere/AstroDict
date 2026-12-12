@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền bầu trời đêm: xếp chồng 4 lớp, lớp sau vẽ đè lên lớp trước.
+     1) Gradient đen -> xanh đêm -> tím, 2) + 3) hai đám tinh vân mờ, 4) các ngôi sao. -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:angle="270"
+                android:centerColor="@color/space_middle"
+                android:endColor="@color/space_bottom"
+                android:startColor="@color/space_top"
+                android:type="linear" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.85"
+                android:centerY="0.18"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="70%p"
+                android:startColor="@color/nebula_purple"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:centerX="0.1"
+                android:centerY="0.8"
+                android:endColor="@android:color/transparent"
+                android:gradientRadius="60%p"
+                android:startColor="@color/nebula_blue"
+                android:type="radial" />
+        </shape>
+    </item>
+    <item android:drawable="@drawable/bg_stars" />
+</layer-list>

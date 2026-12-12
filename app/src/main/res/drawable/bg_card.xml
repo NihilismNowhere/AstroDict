@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nền "kính mờ" cho một dòng trong ListView (hành tinh, kết quả tìm kiếm, nhật ký). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/card_fill" />
+    <stroke android:width="1dp" android:color="@color/card_stroke" />
+    <corners android:radius="16dp" />
+</shape>

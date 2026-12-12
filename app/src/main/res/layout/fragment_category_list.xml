@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Màn "Hệ Mặt Trời": mở từ tab Danh mục, có nút quay lại ở góc trên bên trái. -->
+<!-- Danh sách thiên thể của một danh mục (CategoryListFragment): nút quay lại + tiêu đề = tên danh mục. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
@@ -22,23 +23,31 @@
             android:layout_height="48dp"
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="Quay lại"
-            android:src="@drawable/ic_arrow_back" />
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
 
         <TextView
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:layout_marginStart="8dp"
-            android:text="Hệ Mặt Trời"
-            android:textSize="24sp"
-            android:textStyle="bold" />
+            android:id="@+id/tvTieuDeDanhMuc"
+            tools:text="Hệ Mặt Trời"
+            android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
     </LinearLayout>
 
     <ListView
-        android:id="@+id/lvHanhTinh"
+        android:id="@+id/lvDoiTuong"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
-        tools:listitem="@layout/item_planet" />
+        android:clipToPadding="false"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:listSelector="@android:color/transparent"
+        android:paddingStart="16dp"
+        android:paddingEnd="16dp"
+        android:paddingBottom="16dp"
+        tools:listitem="@layout/item_celestial" />
 
 </LinearLayout>
