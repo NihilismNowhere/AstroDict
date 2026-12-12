@@ -1,4 +1,6 @@
-package com.example.astrodict;
+package com.example.astrodict.data;
+
+import com.example.astrodict.model.Planet;
 
 import android.text.TextUtils;
 import android.util.Log;

@@ -1,4 +1,9 @@
-package com.example.astrodict;
+package com.example.astrodict.ui.fragment;
+
+import com.example.astrodict.R;
+import com.example.astrodict.adapter.JournalAdapter;
+import com.example.astrodict.data.JournalStore;
+import com.example.astrodict.model.JournalEntry;
 
 import android.os.Bundle;
 import android.text.TextUtils;

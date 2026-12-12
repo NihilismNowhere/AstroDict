@@ -1,4 +1,8 @@
-package com.example.astrodict;
+package com.example.astrodict.ui.fragment;
+
+import com.example.astrodict.R;
+import com.example.astrodict.data.FavoriteStore;
+import com.example.astrodict.data.JournalStore;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;

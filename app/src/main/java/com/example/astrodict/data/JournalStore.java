@@ -1,4 +1,6 @@
-package com.example.astrodict;
+package com.example.astrodict.data;
+
+import com.example.astrodict.model.JournalEntry;
 
 import android.content.Context;
 import android.content.SharedPreferences;

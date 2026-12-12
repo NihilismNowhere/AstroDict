@@ -1,4 +1,11 @@
-package com.example.astrodict;
+package com.example.astrodict.ui.fragment;
+
+import com.example.astrodict.R;
+import com.example.astrodict.adapter.CelestialAdapter;
+import com.example.astrodict.data.CelestialRepository;
+import com.example.astrodict.data.FavoriteStore;
+import com.example.astrodict.model.CelestialObject;
+import com.example.astrodict.ui.CelestialDetailActivity;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -15,11 +22,11 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
 
-// Trang của tab "Yêu thích": các hành tinh người dùng đã lưu ở trang chi tiết.
+// Trang của tab "Yêu thích": các thiên thể (cả 4 danh mục) người dùng đã lưu ở trang chi tiết.
 public class FavoriteFragment extends Fragment {
 
-    private final ArrayList<Planet> dsYeuThich = new ArrayList<>();
-    private PlanetAdapter adapter;
+    private final ArrayList<CelestialObject> dsYeuThich = new ArrayList<>();
+    private CelestialAdapter adapter;
     private ListView lvYeuThich;
     private View layoutTrong;
     private TextView tvSoYeuThich;
@@ -40,12 +47,12 @@ public class FavoriteFragment extends Fragment {
         tvSoYeuThich = view.findViewById(R.id.tvSoYeuThich);
         tvTieuDeTrong = view.findViewById(R.id.tvTieuDeTrong);
 
-        adapter = new PlanetAdapter(requireContext(), R.layout.item_planet, dsYeuThich);
+        adapter = new CelestialAdapter(requireContext(), dsYeuThich, true);
         lvYeuThich.setAdapter(adapter);
         lvYeuThich.setOnItemClickListener((parent, v, position, id) -> {
-            Planet planet = adapter.getItem(position);
-            if (planet != null) {
-                startActivity(PlanetDetailActivity.createIntent(requireContext(), planet));
+            CelestialObject doiTuong = adapter.getItem(position);
+            if (doiTuong != null) {
+                startActivity(CelestialDetailActivity.createIntent(requireContext(), doiTuong));
             }
         });
     }
@@ -58,8 +65,8 @@ public class FavoriteFragment extends Fragment {
     }
 
     private void taiDanhSach() {
-        Set<String> tenYeuThich = FavoriteStore.getAll(requireContext());
-        if (tenYeuThich.isEmpty()) {
+        Set<String> idYeuThich = FavoriteStore.getAll(requireContext());
+        if (idYeuThich.isEmpty()) {
             dsYeuThich.clear();
             adapter.notifyDataSetChanged();
             hienThi(false);
@@ -67,16 +74,16 @@ public class FavoriteFragment extends Fragment {
         }
 
         tvSoYeuThich.setText("Đang tải...");
-        PlanetRepository.taiDanhSachHanhTinh(new PlanetRepository.Callback() {
+        CelestialRepository.taiTatCa(new CelestialRepository.Callback() {
             @Override
-            public void onLoaded(List<Planet> tatCa) {
+            public void onLoaded(List<CelestialObject> tatCa) {
                 if (!isAdded() || getView() == null) {
                     return;
                 }
                 dsYeuThich.clear();
-                for (Planet planet : tatCa) {
-                    if (tenYeuThich.contains(planet.getVietnameseName())) {
-                        dsYeuThich.add(planet);
+                for (CelestialObject doiTuong : tatCa) {
+                    if (idYeuThich.contains(doiTuong.getId())) {
+                        dsYeuThich.add(doiTuong);
                     }
                 }
                 adapter.notifyDataSetChanged();

@@ -1,4 +1,4 @@
-package com.example.astrodict;
+package com.example.astrodict.data;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -6,11 +6,11 @@ import android.content.SharedPreferences;
 import java.util.HashSet;
 import java.util.Set;
 
-// Lưu tên các hành tinh yêu thích ngay trên máy (SharedPreferences).
-// Chỉ lưu tên; khi cần hiển thị thì tải lại dữ liệu từ Firebase rồi lọc theo tên.
+// Lưu id các thiên thể yêu thích ngay trên máy (SharedPreferences).
+// Chỉ lưu id (CelestialObject.getId()); khi cần hiển thị thì tải lại qua CelestialRepository rồi lọc theo id.
 public class FavoriteStore {
     private static final String PREFS = "astrodict_prefs";
-    private static final String KEY_FAVORITES = "favorites";
+    private static final String KEY_FAVORITES = "favorite_ids"; // Khóa mới: danh sách tên hành tinh cũ ("favorites") bị bỏ qua.
 
     private static SharedPreferences prefs(Context context) {
         return context.getApplicationContext().getSharedPreferences(PREFS, Context.MODE_PRIVATE);
@@ -21,19 +21,19 @@ public class FavoriteStore {
         return new HashSet<>(prefs(context).getStringSet(KEY_FAVORITES, new HashSet<>()));
     }
 
-    public static boolean isFavorite(Context context, String tenHanhTinh) {
-        return getAll(context).contains(tenHanhTinh);
+    public static boolean isFavorite(Context context, String id) {
+        return getAll(context).contains(id);
     }
 
     // Đang thích thì bỏ, chưa thích thì thêm. Trả về trạng thái mới.
-    public static boolean toggle(Context context, String tenHanhTinh) {
+    public static boolean toggle(Context context, String id) {
         Set<String> ds = getAll(context);
         boolean daThich;
-        if (ds.contains(tenHanhTinh)) {
-            ds.remove(tenHanhTinh);
+        if (ds.contains(id)) {
+            ds.remove(id);
             daThich = false;
         } else {
-            ds.add(tenHanhTinh);
+            ds.add(id);
             daThich = true;
         }
         prefs(context).edit().putStringSet(KEY_FAVORITES, ds).apply();

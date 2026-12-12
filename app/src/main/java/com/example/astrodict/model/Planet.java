@@ -1,4 +1,4 @@
-package com.example.astrodict;
+package com.example.astrodict.model;
 
 import java.util.ArrayList;
 import java.util.List;

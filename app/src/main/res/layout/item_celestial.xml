@@ -9,7 +9,7 @@
     android:padding="14dp">
 
     <ImageView
-        android:id="@+id/imgHanhTinh"
+        android:id="@+id/imgDoiTuong"
         android:layout_width="56dp"
         android:layout_height="56dp"
         android:layout_marginEnd="12dp"
@@ -24,7 +24,7 @@
         android:orientation="vertical">
 
         <TextView
-            android:id="@+id/tvTenHanhTinh"
+            android:id="@+id/tvTenDoiTuong"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textSize="18sp"

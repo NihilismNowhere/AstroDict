@@ -1,4 +1,7 @@
-package com.example.astrodict;
+package com.example.astrodict.adapter;
+
+import com.example.astrodict.R;
+import com.example.astrodict.model.JournalEntry;
 
 import android.content.Context;
 import android.view.LayoutInflater;

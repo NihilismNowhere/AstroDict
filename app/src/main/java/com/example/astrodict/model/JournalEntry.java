@@ -1,4 +1,4 @@
-package com.example.astrodict;
+package com.example.astrodict.model;
 
 // Một ghi chép trong tab Nhật ký.
 public class JournalEntry {
