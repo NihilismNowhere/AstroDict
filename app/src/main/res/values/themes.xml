@@ -1,9 +1,69 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.AstroDict" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+    <!-- Theme thiên văn: luôn tối (Dark), nền bầu trời sao đặt ở windowBackground
+         nên mọi Activity/Fragment trong suốt đều tự có nền này. -->
+    <style name="Base.Theme.AstroDict" parent="Theme.Material3.Dark.NoActionBar">
+        <item name="colorPrimary">@color/star_blue</item>
+        <item name="colorOnPrimary">@color/space_top</item>
+        <item name="colorSecondary">@color/star_gold</item>
+        <item name="colorOnSecondary">@color/space_top</item>
+        <item name="colorSurface">@color/surface</item>
+        <item name="colorOnSurface">@color/text_primary</item>
+        <item name="colorOnSurfaceVariant">@color/text_secondary</item>
+        <item name="colorSurfaceContainer">@color/surface</item>
+        <item name="colorSurfaceContainerHigh">@color/surface_high</item>
+        <item name="colorSurfaceContainerHighest">@color/surface_highest</item>
+        <item name="colorOutline">@color/card_stroke</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_hint</item>
+        <item name="android:windowBackground">@drawable/bg_space</item>
     </style>
 
     <style name="Theme.AstroDict" parent="Base.Theme.AstroDict" />
+
+    <!-- Style gốc rỗng: các style "Widget.AstroDict.xxx" ngầm kế thừa từ đây nếu không ghi parent. -->
+    <style name="Widget.AstroDict" parent="android:Widget" />
+
+    <!-- Thẻ "kính mờ" dùng cho các mục trong Danh mục, Tài khoản... -->
+    <style name="Widget.AstroDict.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/card_fill</item>
+        <item name="strokeColor">@color/card_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">0dp</item>
+    </style>
+
+    <!-- Tiêu đề lớn ở đầu mỗi tab. -->
+    <style name="TextAppearance.AstroDict.ScreenTitle" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- Một dòng bấm được trong thẻ cài đặt ở tab Tài khoản. -->
+    <style name="Widget.AstroDict.AccountRow" parent="Widget.AppCompat.TextView">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:background">?attr/selectableItemBackground</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:minHeight">56dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">12dp</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="drawableEndCompat">@drawable/ic_chevron_right</item>
+    </style>
+
+    <style name="Widget.AstroDict.RowDivider" parent="android:Widget">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">1dp</item>
+        <item name="android:layout_marginStart">16dp</item>
+        <item name="android:background">@color/card_stroke</item>
+    </style>
+
+    <!-- Ô sáng ở tab đang chọn trên thanh điều hướng dưới. -->
+    <style name="Widget.AstroDict.NavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/nav_indicator</item>
+    </style>
 </resources>

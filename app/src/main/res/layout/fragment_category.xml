@@ -12,14 +12,20 @@
     <TextView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginBottom="12dp"
         android:text="Danh mục"
-        android:textSize="24sp"
-        android:textStyle="bold" />
+        android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:text="Khám phá vũ trụ quanh ta ✦"
+        android:textColor="@color/text_secondary"
+        android:textSize="14sp" />
 
     <!-- Tìm chung cho cả 4 mục. -->
     <com.google.android.material.card.MaterialCardView
-        style="@style/Widget.Material3.CardView.Outlined"
+        style="@style/Widget.AstroDict.Card"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginBottom="16dp">
@@ -48,7 +54,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardHeMatTroi"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.AstroDict.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -60,13 +66,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Hệ Mặt Trời"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_star"
+                    app:drawableEndCompat="@drawable/ic_chevron_right" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardSaoVaHeSao"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.AstroDict.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -78,13 +88,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Sao và hệ sao"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_star"
+                    app:drawableEndCompat="@drawable/ic_chevron_right" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardThienTheKhac"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.AstroDict.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
@@ -96,13 +110,17 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Thiên thể khác"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_star"
+                    app:drawableEndCompat="@drawable/ic_chevron_right" />
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardChomSao"
-                style="@style/Widget.Material3.CardView.Filled"
+                style="@style/Widget.AstroDict.Card"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:clickable="true"
@@ -113,8 +131,12 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="Chòm sao"
+                    android:drawablePadding="12dp"
+                    android:gravity="center_vertical"
                     android:textSize="20sp"
-                    android:textStyle="bold" />
+                    android:textStyle="bold"
+                    app:drawableStartCompat="@drawable/ic_star"
+                    app:drawableEndCompat="@drawable/ic_chevron_right" />
             </com.google.android.material.card.MaterialCardView>
 
         </LinearLayout>
@@ -123,6 +145,9 @@
     <!-- Kết quả tìm kiếm: hiện khi người dùng đã gõ từ khóa. -->
     <ListView
         android:id="@+id/lvKetQuaTimKiem"
+        android:divider="@android:color/transparent"
+        android:dividerHeight="10dp"
+        android:listSelector="@android:color/transparent"
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_weight="1"
@@ -135,6 +160,7 @@
         android:layout_weight="1"
         android:gravity="center_horizontal"
         android:paddingTop="32dp"
+        android:textColor="@color/text_secondary"
         android:textSize="16sp"
         android:visibility="gone" />
 

@@ -1,5 +1,93 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trang "Nhật ký": hiện đang để trống, sẽ thêm nội dung sau. -->
+<!-- Trang "Nhật ký": ghi chép quan sát bầu trời. Nút + ở góc dưới để viết ghi chép mới. -->
 <FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:paddingStart="16dp"
+        android:paddingTop="16dp"
+        android:paddingEnd="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="Nhật ký quan sát"
+            android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Ghi lại những gì bạn thấy trên bầu trời đêm"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <ListView
+            android:id="@+id/lvNhatKy"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:clipToPadding="false"
+            android:divider="@android:color/transparent"
+            android:dividerHeight="10dp"
+            android:listSelector="@android:color/transparent"
+            android:paddingBottom="96dp"
+            android:visibility="gone" />
+
+        <!-- Trạng thái trống. -->
+        <LinearLayout
+            android:id="@+id/layoutTrongNhatKy"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:paddingBottom="48dp">
+
+            <ImageView
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:layout_marginBottom="16dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_journal"
+                app:tint="@color/star_blue" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Chưa có ghi chép nào"
+                android:textColor="@color/text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:gravity="center"
+                android:paddingStart="24dp"
+                android:paddingEnd="24dp"
+                android:text="Bấm nút + để viết ghi chép đầu tiên, ví dụ: &quot;Thấy Sao Kim rất sáng ở phía tây lúc 18h&quot;."
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabThemNhatKy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="Viết ghi chép"
+        android:textColor="@color/space_top"
+        app:backgroundTint="@color/star_gold"
+        app:icon="@drawable/ic_add"
+        app:iconTint="@color/space_top" />
+
+</FrameLayout>

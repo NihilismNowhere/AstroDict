@@ -10,6 +10,8 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.button.MaterialButton;
+
 import java.text.NumberFormat;
 import java.util.List;
 import java.util.Locale;
@@ -76,7 +78,22 @@ public class PlanetDetailActivity extends AppCompatActivity {
         veTinh += "\nNgày cập nhật số vệ tinh: " + data.getStringExtra("ngayCapNhatVeTinh");
         tvVeTinh.setText(veTinh);
 
+        // Nút Yêu thích: lưu tên hành tinh trên máy, tab "Yêu thích" sẽ đọc lại danh sách này.
+        String tenHanhTinh = data.getStringExtra("tenHanhTinh");
+        MaterialButton btnYeuThich = findViewById(R.id.btnYeuThich);
+        capNhatNutYeuThich(btnYeuThich, FavoriteStore.isFavorite(this, tenHanhTinh));
+        btnYeuThich.setOnClickListener(v -> {
+            boolean daThich = FavoriteStore.toggle(this, tenHanhTinh);
+            capNhatNutYeuThich(btnYeuThich, daThich);
+            Toast.makeText(this, daThich ? "Đã thêm vào Yêu thích" : "Đã bỏ khỏi Yêu thích",
+                    Toast.LENGTH_SHORT).show();
+        });
+
         // Đóng trang chi tiết để trở về danh sách đang mở bên dưới.
         btnQuayLai.setOnClickListener(v -> finish());
+    }
+
+    private void capNhatNutYeuThich(MaterialButton nut, boolean daThich) {
+        nut.setText(daThich ? "Đã yêu thích" : "Thêm vào Yêu thích");
     }
 }

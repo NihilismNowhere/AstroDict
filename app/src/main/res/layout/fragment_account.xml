@@ -1,5 +1,172 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trang "Tài khoản": hiện đang để trống, sẽ thêm nội dung sau. -->
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Trang "Tài khoản": hồ sơ, thống kê nhỏ và các mục cài đặt.
+     Phần đăng nhập mới là giao diện, chưa nối Firebase Authentication. -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent" />
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="20dp"
+            android:text="Tài khoản"
+            android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
+
+        <!-- Hồ sơ -->
+        <FrameLayout
+            android:layout_width="88dp"
+            android:layout_height="88dp"
+            android:layout_gravity="center_horizontal"
+            android:background="@drawable/bg_avatar">
+
+            <TextView
+                android:id="@+id/tvChuCaiAvatar"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="A"
+                android:textColor="@color/white"
+                android:textSize="36sp"
+                android:textStyle="bold" />
+        </FrameLayout>
+
+        <TextView
+            android:id="@+id/tvTenNguoiDung"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center_horizontal"
+            android:text="Nhà thiên văn nhỏ"
+            android:textColor="@color/text_primary"
+            android:textSize="20sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/tvTrangThaiTaiKhoan"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:layout_marginBottom="20dp"
+            android:gravity="center_horizontal"
+            android:text="Chưa đăng nhập · Dữ liệu lưu trên máy"
+            android:textColor="@color/text_secondary"
+            android:textSize="14sp" />
+
+        <!-- Thống kê -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            app:contentPadding="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvSoYeuThichTK"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/star_gold"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Yêu thích"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+
+                <View
+                    android:layout_width="1dp"
+                    android:layout_height="match_parent"
+                    android:background="@color/card_stroke" />
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/tvSoNhatKyTK"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="0"
+                        android:textColor="@color/star_blue"
+                        android:textSize="26sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="Ghi chép"
+                        android:textColor="@color/text_secondary"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDangNhap"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Đăng nhập / Đăng ký"
+            android:textColor="@color/space_top"
+            app:backgroundTint="@color/star_gold" />
+
+        <!-- Các mục cài đặt -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/mucThongBao"
+                    style="@style/Widget.AstroDict.AccountRow"
+                    android:text="Thông báo sự kiện thiên văn" />
+
+                <View style="@style/Widget.AstroDict.RowDivider" />
+
+                <TextView
+                    android:id="@+id/mucXoaNhatKy"
+                    style="@style/Widget.AstroDict.AccountRow"
+                    android:text="Xóa toàn bộ nhật ký" />
+
+                <View style="@style/Widget.AstroDict.RowDivider" />
+
+                <TextView
+                    android:id="@+id/mucGioiThieu"
+                    style="@style/Widget.AstroDict.AccountRow"
+                    android:text="Giới thiệu AstroDict" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+    </LinearLayout>
+</ScrollView>

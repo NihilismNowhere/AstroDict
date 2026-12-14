@@ -4,18 +4,72 @@ import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-// Trang của tab "Tài khoản". Hiện là trang trắng, sẽ thêm nội dung sau.
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+
+// Trang của tab "Tài khoản": hồ sơ, thống kê Yêu thích / Nhật ký và vài mục cài đặt.
+// Đăng nhập hiện mới là giao diện; khi làm thật có thể dùng Firebase Authentication.
 public class AccountFragment extends Fragment {
+
+    private TextView tvSoYeuThich;
+    private TextView tvSoNhatKy;
 
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container,
                              @Nullable Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_account, container, false);
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+        tvSoYeuThich = view.findViewById(R.id.tvSoYeuThichTK);
+        tvSoNhatKy = view.findViewById(R.id.tvSoNhatKyTK);
+
+        view.findViewById(R.id.btnDangNhap).setOnClickListener(v ->
+                baoDangPhatTrien("Đăng nhập"));
+        view.findViewById(R.id.mucThongBao).setOnClickListener(v ->
+                baoDangPhatTrien("Thông báo sự kiện thiên văn"));
+
+        view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("Xóa toàn bộ nhật ký?")
+                        .setMessage("Các ghi chép đã lưu trên máy sẽ bị xóa và không khôi phục được.")
+                        .setNegativeButton("Hủy", null)
+                        .setPositiveButton("Xóa", (dialog, which) -> {
+                            JournalStore.clear(requireContext());
+                            capNhatThongKe();
+                        })
+                        .show());
+
+        view.findViewById(R.id.mucGioiThieu).setOnClickListener(v ->
+                new MaterialAlertDialogBuilder(requireContext())
+                        .setTitle("AstroDict")
+                        .setMessage("Từ điển thiên văn nhỏ: tra cứu hành tinh, lưu thiên thể yêu thích "
+                                + "và ghi nhật ký quan sát bầu trời.\n\nPhiên bản 1.0")
+                        .setPositiveButton("Đóng", null)
+                        .show());
+    }
+
+    @Override
+    public void onResume() {
+        super.onResume();
+        capNhatThongKe();
+    }
+
+    private void capNhatThongKe() {
+        tvSoYeuThich.setText(String.valueOf(FavoriteStore.count(requireContext())));
+        tvSoNhatKy.setText(String.valueOf(JournalStore.count(requireContext())));
+    }
+
+    private void baoDangPhatTrien(String tenMuc) {
+        Toast.makeText(requireContext(), tenMuc + " đang được phát triển", Toast.LENGTH_SHORT).show();
     }
 }
