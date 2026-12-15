@@ -33,10 +33,28 @@ public class JournalAdapter extends ArrayAdapter<JournalEntry> {
             convertView = LayoutInflater.from(getContext()).inflate(R.layout.item_journal, parent, false);
         }
         JournalEntry ghiChep = getItem(position);
+<<<<<<< HEAD
         ((TextView) convertView.findViewById(R.id.tvTieuDeNhatKy)).setText(ghiChep.getTieuDe());
         ((TextView) convertView.findViewById(R.id.tvThoiGianNhatKy))
                 .setText(dinhDang.format(new Date(ghiChep.getThoiGian())));
         ((TextView) convertView.findViewById(R.id.tvNoiDungNhatKy)).setText(ghiChep.getNoiDung());
+=======
+        if (ghiChep != null) {
+            TextView tvTieuDe = convertView.findViewById(R.id.tvTieuDeNhatKy);
+            TextView tvThoiGian = convertView.findViewById(R.id.tvThoiGianNhatKy);
+            TextView tvNoiDung = convertView.findViewById(R.id.tvNoiDungNhatKy);
+
+            if (tvTieuDe != null) {
+                tvTieuDe.setText(ghiChep.getTieuDe() != null ? ghiChep.getTieuDe() : "");
+            }
+            if (tvThoiGian != null) {
+                tvThoiGian.setText(dinhDang.format(new Date(ghiChep.getThoiGian())));
+            }
+            if (tvNoiDung != null) {
+                tvNoiDung.setText(ghiChep.getNoiDung() != null ? ghiChep.getNoiDung() : "");
+            }
+        }
+>>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
         return convertView;
     }
 }
