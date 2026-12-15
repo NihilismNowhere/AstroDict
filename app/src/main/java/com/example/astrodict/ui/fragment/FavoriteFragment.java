@@ -1,4 +1,3 @@
-
 package com.example.astrodict.ui.fragment;
 
 import com.example.astrodict.R;
@@ -61,11 +60,7 @@ public class FavoriteFragment extends Fragment {
 
         // Nhấn một lần để mở trang chi tiết thiên thể.
         lvYeuThich.setOnItemClickListener((parent, v, position, id) -> {
-<<<<<<< HEAD
-            if (dangXuLy) {
-=======
             if (dangXuLy || position < 0 || position >= dsYeuThich.size()) {
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
                 return;
             }
 
@@ -79,11 +74,7 @@ public class FavoriteFragment extends Fragment {
 
         // Nhấn giữ để bỏ yêu thích trực tiếp trong danh sách.
         lvYeuThich.setOnItemLongClickListener((parent, v, position, id) -> {
-<<<<<<< HEAD
-            if (dangXuLy) {
-=======
             if (dangXuLy || position < 0 || position >= dsYeuThich.size()) {
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
                 return true;
             }
 

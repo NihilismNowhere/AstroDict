@@ -47,16 +47,6 @@ public class JournalFragment extends Fragment {
         adapter = new JournalAdapter(requireContext(), dsGhiChep);
         lvNhatKy.setAdapter(adapter);
 
-<<<<<<< HEAD
-        // Bấm vào một ghi chép để đọc đầy đủ nội dung.
-        lvNhatKy.setOnItemClickListener((parent, v, position, id) -> {
-            JournalEntry ghiChep = dsGhiChep.get(position);
-            new MaterialAlertDialogBuilder(requireContext())
-                    .setTitle(ghiChep.getTieuDe())
-                    .setMessage(ghiChep.getNoiDung())
-                    .setPositiveButton("Đóng", null)
-                    .show();
-=======
         // Bấm vào một ghi chép để xem hoặc chỉnh sửa.
         lvNhatKy.setOnItemClickListener((parent, v, position, id) -> {
             if (position < 0 || position >= dsGhiChep.size()) {
@@ -78,22 +68,18 @@ public class JournalFragment extends Fragment {
                 xacNhanXoa(ghiChep);
             }
             return true;
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
         });
 
         view.findViewById(R.id.fabThemNhatKy).setOnClickListener(v -> moHopThoaiViet());
         taiDanhSach();
     }
 
-<<<<<<< HEAD
-=======
     @Override
     public void onResume() {
         super.onResume();
         taiDanhSach();
     }
 
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
     private void taiDanhSach() {
         JournalStore.getAll(requireContext(), ds -> {
             // Người dùng có thể đã chuyển tab trước khi database trả lời.
@@ -101,13 +87,9 @@ public class JournalFragment extends Fragment {
                 return;
             }
             dsGhiChep.clear();
-<<<<<<< HEAD
-            dsGhiChep.addAll(ds);
-=======
             if (ds != null && !ds.isEmpty()) {
                 dsGhiChep.addAll(ds);
             }
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
             adapter.notifyDataSetChanged();
             boolean coDuLieu = !dsGhiChep.isEmpty();
             lvNhatKy.setVisibility(coDuLieu ? View.VISIBLE : View.GONE);
@@ -126,15 +108,10 @@ public class JournalFragment extends Fragment {
                 .setView(noiDungHopThoai)
                 .setNegativeButton("Hủy", null)
                 .setPositiveButton("Lưu", (dialog, which) -> {
-<<<<<<< HEAD
-                    String tieuDe = edtTieuDe.getText() == null ? "" : edtTieuDe.getText().toString().trim();
-                    String noiDung = edtNoiDung.getText() == null ? "" : edtNoiDung.getText().toString().trim();
-=======
                     String tieuDe = edtTieuDe != null && edtTieuDe.getText() != null
                             ? edtTieuDe.getText().toString().trim() : "";
                     String noiDung = edtNoiDung != null && edtNoiDung.getText() != null
                             ? edtNoiDung.getText().toString().trim() : "";
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
                     if (TextUtils.isEmpty(tieuDe) && TextUtils.isEmpty(noiDung)) {
                         Toast.makeText(requireContext(), "Ghi chép đang trống nên chưa lưu", Toast.LENGTH_SHORT).show();
                         return;
@@ -144,8 +121,6 @@ public class JournalFragment extends Fragment {
                     }
                     JournalStore.add(requireContext(), tieuDe, noiDung, idMoi -> {
                         if (isAdded() && getView() != null) {
-<<<<<<< HEAD
-=======
                             Toast.makeText(requireContext(), "Đã lưu ghi chép", Toast.LENGTH_SHORT).show();
                             taiDanhSach();
                         }
@@ -213,7 +188,6 @@ public class JournalFragment extends Fragment {
                     JournalStore.delete(requireContext(), ghiChep.getId(), unused -> {
                         if (isAdded() && getView() != null) {
                             Toast.makeText(requireContext(), "Đã xóa ghi chép", Toast.LENGTH_SHORT).show();
->>>>>>> c3e5280 (Cap nhat chuc nang ung dung)
                             taiDanhSach();
                         }
                     });
