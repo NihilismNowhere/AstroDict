@@ -5,7 +5,7 @@
 
     <!-- Bảng màu "bầu trời đêm" dùng chung cho cả app. -->
     <color name="space_top">#FF070B1F</color>        <!-- Đỉnh màn hình: gần như đen -->
-    <color name="space_middle">#FF121845</color>     <!-- Giữa: xanh đêm -->
+    <color name="space_middle">#7A85E7</color>     <!-- Giữa: xanh đêm -->
     <color name="space_bottom">#FF2A1B4F</color>     <!-- Đáy: tím thiên hà -->
     <color name="nebula_purple">#552E1F6E</color>    <!-- Tinh vân tím (trong suốt) -->
     <color name="nebula_blue">#40145A8C</color>      <!-- Tinh vân xanh (trong suốt) -->

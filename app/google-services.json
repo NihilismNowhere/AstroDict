@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "726467582246",
+    "firebase_url": "https://oursolarsystem-6349a-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "oursolarsystem-6349a",
+    "storage_bucket": "oursolarsystem-6349a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:726467582246:android:5f20e2fafb1e68227049e7",
+        "android_client_info": {
+          "package_name": "com.example.astrodict"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Ti7kfmn0IPrf3x-quLctVkY3tN4Uz0k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:726467582246:android:3fe025addbf541467049e7",
+        "android_client_info": {
+          "package_name": "com.example.planetforproject"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Ti7kfmn0IPrf3x-quLctVkY3tN4Uz0k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:726467582246:android:4f96d5e1a1964e547049e7",
+        "android_client_info": {
+          "package_name": "com.example.planetnow"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyD4Ti7kfmn0IPrf3x-quLctVkY3tN4Uz0k"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

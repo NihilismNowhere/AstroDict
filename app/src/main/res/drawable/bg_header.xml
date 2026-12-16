@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <!-- Màu nền -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="#552E1F6E" />
+        </shape>
+    </item>
+
+    <!-- Viền dưới mờ -->
+    <item android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <size android:height="5dp" />
+            <solid android:color="#B1B8A5FF" />
+        </shape>
+    </item>
+
+</layer-list>
