@@ -1,6 +1,16 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
 }
+
+// API key của nova.astrometry.net cho tab Khám phá. Mỗi người tự đặt trong local.properties
+// (file này không đưa lên git):  ASTROMETRY_API_KEY=xxxxxxxx
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) file.inputStream().use { load(it) }
+}
+val astrometryApiKey: String = localProperties.getProperty("ASTROMETRY_API_KEY", "")
 
 android {
     namespace = "com.example.astrodict"
@@ -16,6 +26,7 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+        buildConfigField("String", "ASTROMETRY_API_KEY", "\"$astrometryApiKey\"")
     }
 
     buildTypes {
@@ -24,6 +35,9 @@ android {
                 enable = false
             }
         }
+    }
+    buildFeatures {
+        buildConfig = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11

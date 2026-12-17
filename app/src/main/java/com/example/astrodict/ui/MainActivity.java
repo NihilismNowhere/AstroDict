@@ -4,6 +4,7 @@ import com.example.astrodict.ui.fragment.AccountFragment;
 import com.example.astrodict.ui.fragment.CategoryFragment;
 import com.example.astrodict.ui.fragment.FavoriteFragment;
 import com.example.astrodict.ui.fragment.JournalFragment;
+import com.example.astrodict.ui.fragment.KhamPhaFragment;
 
 import com.example.astrodict.R;
 
@@ -41,6 +42,8 @@ public class MainActivity extends AppCompatActivity {
                 hienThiTrang(CategoryFragment.class);
             } else if (id == R.id.nav_favorite) {
                 hienThiTrang(FavoriteFragment.class);
+            } else if (id == R.id.nav_explore) {
+                hienThiTrang(KhamPhaFragment.class);
             } else if (id == R.id.nav_journal) {
                 hienThiTrang(JournalFragment.class);
             } else if (id == R.id.nav_account) {
@@ -56,7 +59,7 @@ public class MainActivity extends AppCompatActivity {
         getSupportFragmentManager().addOnBackStackChangedListener(() -> capNhatThanhDieuHuong(bottomNav));
         capNhatThanhDieuHuong(bottomNav);
 
-        // Nút Back ở tab Yêu thích, Nhật ký, Tài khoản: quay về tab Danh mục thay vì thoát app.
+        // Nút Back ở tab Yêu thích, Khám phá, Nhật ký, Tài khoản: quay về tab Danh mục thay vì thoát app.
         getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
             @Override
             public void handleOnBackPressed() {
