@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon hệ sao: Sao đơn. Màu thật của từng sao do HeSaoDrawable vẽ theo quang phổ. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.1"
+        android:pathData="M6.00,24.00a18.00,18.00 0,1 0,36.00,0a18.00,18.00 0,1 0,-36.00,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.22"
+        android:pathData="M10.95,24.00a13.05,13.05 0,1 0,26.10,0a13.05,13.05 0,1 0,-26.10,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:pathData="M15.00,24.00a9.00,9.00 0,1 0,18.00,0a9.00,9.00 0,1 0,-18.00,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M17.88,21.30a3.42,3.42 0,1 0,6.84,0a3.42,3.42 0,1 0,-6.84,0Z" />
+</vector>

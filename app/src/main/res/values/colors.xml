@@ -3,24 +3,46 @@
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
 
-    <!-- Bảng màu "bầu trời đêm" dùng chung cho cả app. -->
-    <color name="space_top">#FF070B1F</color>        <!-- Đỉnh màn hình: gần như đen -->
-    <color name="space_middle">#FF121845</color>     <!-- Giữa: xanh đêm -->
-    <color name="space_bottom">#FF2A1B4F</color>     <!-- Đáy: tím thiên hà -->
-    <color name="nebula_purple">#552E1F6E</color>    <!-- Tinh vân tím (trong suốt) -->
-    <color name="nebula_blue">#40145A8C</color>      <!-- Tinh vân xanh (trong suốt) -->
+    <!-- Bảng màu "AstroDict Dark" (khớp bộ biến trong file Figma). -->
+    <!-- Nền: gần như đen, hơi xanh ở đáy. -->
+    <color name="space_top">#FF04050C</color>
+    <color name="space_middle">#FF07091A</color>
+    <color name="space_bottom">#FF0A0C1C</color>
+    <color name="nebula_purple">#1F6C4BD8</color>    <!-- Tinh vân tím rất mờ -->
+    <color name="nebula_blue">#18145A8C</color>      <!-- Tinh vân xanh rất mờ -->
 
-    <color name="star_gold">#FFFFD479</color>        <!-- Màu nhấn chính: vàng sao -->
-    <color name="star_blue">#FFB9C3FF</color>        <!-- Màu nhấn phụ: xanh tím nhạt -->
-    <color name="text_primary">#FFEAF0FF</color>
-    <color name="text_secondary">#FFA9B4D6</color>
-    <color name="text_hint">#FF6F7AA3</color>
+    <!-- Màu nhấn -->
+    <color name="star_gold">#FFF2C66D</color>        <!-- Vàng sao: màu nhấn chính -->
+    <color name="star_blue">#FF8E9BFF</color>        <!-- Chàm: màu nhấn phụ -->
+    <color name="accent_teal">#FF5FD4C4</color>
+    <color name="accent_rose">#FFE79BC4</color>
+    <color name="gold_soft">#24F2C66D</color>        <!-- 14% -->
+    <color name="indigo_soft">#248E9BFF</color>
+    <color name="teal_soft">#245FD4C4</color>
+    <color name="rose_soft">#24E79BC4</color>
+    <color name="on_accent">#FF1A1405</color>        <!-- Chữ đặt trên nền vàng -->
 
-    <color name="surface">#FF141A40</color>
-    <color name="surface_high">#FF1E2452</color>
-    <color name="surface_highest">#FF252B5C</color>
-    <color name="card_fill">#1FFFFFFF</color>        <!-- Thẻ kính mờ: trắng 12% -->
-    <color name="card_stroke">#33FFFFFF</color>      <!-- Viền thẻ: trắng 20% -->
-    <color name="nav_background">#E6090D26</color>   <!-- Thanh điều hướng dưới -->
-    <color name="nav_indicator">#33FFD479</color>
+    <!-- Chữ -->
+    <color name="text_primary">#FFE9ECF5</color>
+    <color name="text_secondary">#FF9097B1</color>
+    <color name="text_hint">#FF6B7290</color>
+
+    <!-- Bề mặt -->
+    <color name="surface">#FF0D1022</color>
+    <color name="surface_high">#FF151933</color>
+    <color name="surface_highest">#FF1C2142</color>
+    <color name="card_fill">#FF0D1022</color>
+    <color name="card_stroke">#12FFFFFF</color>      <!-- Viền thẻ: trắng 7% -->
+    <color name="nav_background">#F007091A</color>   <!-- Thanh điều hướng dưới, 94% -->
+    <color name="nav_indicator">#24F2C66D</color>
+
+    <!-- Màu sao theo lớp quang phổ (O → M), dùng cho icon sao và sơ đồ hệ sao. -->
+    <color name="sao_o">#FF9BB0FF</color>
+    <color name="sao_b">#FFAABFFF</color>
+    <color name="sao_a">#FFD5E0FF</color>
+    <color name="sao_f">#FFF8F4E8</color>
+    <color name="sao_g">#FFFFD873</color>
+    <color name="sao_k">#FFFFAA55</color>
+    <color name="sao_m">#FFFF6B4A</color>
+    <color name="sao_d">#FFE8F0FF</color>
 </resources>

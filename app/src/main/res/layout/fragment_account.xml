@@ -133,7 +133,7 @@
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
             android:text="Đăng nhập / Đăng ký"
-            android:textColor="@color/space_top"
+            android:textColor="@color/on_accent"
             app:backgroundTint="@color/star_gold" />
 
         <!-- Các mục cài đặt -->
@@ -150,6 +150,7 @@
                 <TextView
                     android:id="@+id/mucThongBao"
                     style="@style/Widget.AstroDict.AccountRow"
+                    app:drawableStartCompat="@drawable/ic_bell"
                     android:text="Thông báo sự kiện thiên văn" />
 
                 <View style="@style/Widget.AstroDict.RowDivider" />
@@ -157,6 +158,7 @@
                 <TextView
                     android:id="@+id/mucXoaNhatKy"
                     style="@style/Widget.AstroDict.AccountRow"
+                    app:drawableStartCompat="@drawable/ic_delete"
                     android:text="Xóa toàn bộ nhật ký" />
 
                 <View style="@style/Widget.AstroDict.RowDivider" />
@@ -164,6 +166,7 @@
                 <TextView
                     android:id="@+id/mucGioiThieu"
                     style="@style/Widget.AstroDict.AccountRow"
+                    app:drawableStartCompat="@drawable/ic_tt_thong_tin"
                     android:text="Giới thiệu AstroDict" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,290 @@
+package com.example.astrodict.ui;
+
+import com.example.astrodict.R;
+import com.example.astrodict.model.Category;
+import com.example.astrodict.model.CelestialObject;
+import com.example.astrodict.model.SaoThanhPhan;
+
+import android.content.Context;
+import android.content.res.ColorStateList;
+import android.graphics.PorterDuff;
+import android.text.TextUtils;
+import android.widget.ImageView;
+
+import androidx.annotation.ColorInt;
+import androidx.annotation.DrawableRes;
+import androidx.annotation.Nullable;
+import androidx.core.content.ContextCompat;
+
+import java.util.List;
+import java.util.Locale;
+
+/**
+ * Chọn icon cho thiên thể chỉ từ dữ liệu app đang có:
+ * - Sao đơn: 6 icon loại sao, chọn theo "Loại quang phổ" (hình theo cấp độ sáng, màu theo lớp O…M).
+ * - Hệ sao (từ 2 sao): 7 icon theo số sao, mỗi chấm tô theo quang phổ của sao đó (HeSaoDrawable).
+ * - Thiên thể khác: 5 icon (sao chổi, tinh vân, cụm sao, thiên hà, tiểu hành tinh), chọn theo phân loại.
+ */
+public final class BieuTuongThienThe {
+
+    /** 6 loại sao. Hình icon theo cấp độ sáng (V, III, I, D), màu theo lớp quang phổ. */
+    public enum LoaiSao {
+        LUN_DO("Sao lùn đỏ", R.drawable.ic_sao_lun_do),
+        GIONG_MAT_TROI("Sao giống Mặt Trời", R.drawable.ic_sao_giong_mat_troi),
+        NONG("Sao nóng xanh trắng", R.drawable.ic_sao_nong),
+        KHONG_LO("Sao khổng lồ", R.drawable.ic_sao_khong_lo),
+        SIEU_KHONG_LO("Sao siêu khổng lồ", R.drawable.ic_sao_sieu_khong_lo),
+        LUN_TRANG("Sao lùn trắng", R.drawable.ic_sao_lun_trang);
+
+        public final String ten;
+        @DrawableRes
+        public final int icon;
+
+        LoaiSao(String ten, int icon) {
+            this.ten = ten;
+            this.icon = icon;
+        }
+    }
+
+    /** 5 loại thiên thể không phải sao. */
+    public enum LoaiKhac {
+        SAO_CHOI("Sao chổi", R.drawable.ic_sao_choi),
+        TINH_VAN("Tinh vân", R.drawable.ic_tinh_van),
+        CUM_SAO("Cụm sao", R.drawable.ic_cum_sao),
+        THIEN_HA("Thiên hà", R.drawable.ic_thien_ha),
+        TIEU_HANH_TINH("Tiểu hành tinh", R.drawable.ic_tieu_hanh_tinh);
+
+        public final String ten;
+        @DrawableRes
+        public final int icon;
+
+        LoaiKhac(String ten, int icon) {
+            this.ten = ten;
+            this.icon = icon;
+        }
+    }
+
+    public static final String NHAN_QUANG_PHO = "Loại quang phổ";
+
+    private BieuTuongThienThe() {
+    }
+
+    // ===================== Sao =====================
+
+    /** Lớp quang phổ: chữ cái đầu O, B, A, F, G, K, M hoặc D (sao lùn trắng). 0 nếu không đọc được. */
+    public static char lopQuangPho(@Nullable String quangPho) {
+        if (TextUtils.isEmpty(quangPho)) {
+            return 0;
+        }
+        char c = Character.toUpperCase(quangPho.trim().charAt(0));
+        return "OBAFGKMD".indexOf(c) >= 0 ? c : 0;
+    }
+
+    /**
+     * Đọc loại sao từ ký hiệu quang phổ. Ví dụ:
+     * "G2V" → giống Mặt Trời, "M5.5Ve" → lùn đỏ, "A1V" → nóng, "F7Ib" và "M1–M2 Ia–ab" → siêu khổng lồ,
+     * "K0III" → khổng lồ, "DA2" → lùn trắng. Trả về null nếu không đọc được.
+     */
+    @Nullable
+    public static LoaiSao loaiSao(@Nullable String quangPho) {
+        char lop = lopQuangPho(quangPho);
+        if (lop == 0) {
+            return null;
+        }
+        if (lop == 'D') {
+            return LoaiSao.LUN_TRANG;
+        }
+        // Bỏ phần "chữ lớp + số" (G2, M5.5, M1–M2...) để còn lại cấp độ sáng: "V", "Ib", "Ia–ab", "III"...
+        String capDoSang = quangPho.replaceAll("[OBAFGKM][0-9]*(\\.[0-9]+)?", "")
+                .toUpperCase(Locale.ROOT)
+                .replace("IV", ""); // IV (gần dãy chính) xếp chung với dãy chính.
+        if (capDoSang.contains("II")) {
+            return LoaiSao.KHONG_LO; // III (khổng lồ) và II (khổng lồ sáng)
+        }
+        if (capDoSang.contains("I") && !capDoSang.contains("V")) {
+            return LoaiSao.SIEU_KHONG_LO; // I, Ia, Ib, Iab
+        }
+        // Dãy chính (V), gần dãy chính (IV) hoặc không ghi cấp độ sáng: chọn theo lớp.
+        switch (lop) {
+            case 'M':
+                return LoaiSao.LUN_DO;
+            case 'O':
+            case 'B':
+            case 'A':
+                return LoaiSao.NONG;
+            default:
+                return LoaiSao.GIONG_MAT_TROI;
+        }
+    }
+
+    /** Màu tiêu biểu của lớp quang phổ (đỏ cho M … xanh cho O). */
+    @ColorInt
+    public static int mauQuangPho(Context context, @Nullable String quangPho) {
+        int mau;
+        switch (lopQuangPho(quangPho)) {
+            case 'O':
+                mau = R.color.sao_o;
+                break;
+            case 'B':
+                mau = R.color.sao_b;
+                break;
+            case 'A':
+                mau = R.color.sao_a;
+                break;
+            case 'F':
+                mau = R.color.sao_f;
+                break;
+            case 'K':
+                mau = R.color.sao_k;
+                break;
+            case 'M':
+                mau = R.color.sao_m;
+                break;
+            case 'D':
+                mau = R.color.sao_d;
+                break;
+            case 'G':
+            default:
+                mau = R.color.sao_g;
+                break;
+        }
+        return ContextCompat.getColor(context, mau);
+    }
+
+    /** Số sao để chọn icon hệ sao: ít nhất 1, nhiều nhất 7 (7 nghĩa là "7 sao trở lên"). */
+    public static int soSaoIcon(CelestialObject doiTuong) {
+        int soSao = Math.max(doiTuong.getSoSaoTrongHe(), doiTuong.getThanhPhanHe().size());
+        return Math.max(1, Math.min(7, soSao));
+    }
+
+    @DrawableRes
+    public static int iconHeSao(int soSao) {
+        switch (Math.max(1, Math.min(7, soSao))) {
+            case 1:
+                return R.drawable.ic_he_sao_1;
+            case 2:
+                return R.drawable.ic_he_sao_2;
+            case 3:
+                return R.drawable.ic_he_sao_3;
+            case 4:
+                return R.drawable.ic_he_sao_4;
+            case 5:
+                return R.drawable.ic_he_sao_5;
+            case 6:
+                return R.drawable.ic_he_sao_6;
+            default:
+                return R.drawable.ic_he_sao_7;
+        }
+    }
+
+    /**
+     * Màu từng chấm trong icon hệ sao, theo thứ tự sao chính trước.
+     * Sao chưa có dòng trong database (ví dụ 2 sao đồng hành của Polaris) dùng màu xám = "chưa có dữ liệu".
+     */
+    public static int[] mauHeSao(Context context, CelestialObject doiTuong) {
+        int soCham = soSaoIcon(doiTuong);
+        List<SaoThanhPhan> ds = doiTuong.getThanhPhanHe();
+        int[] mau = new int[soCham];
+        for (int i = 0; i < soCham; i++) {
+            mau[i] = i < ds.size()
+                    ? mauQuangPho(context, ds.get(i).getLoaiQuangPho())
+                    : ContextCompat.getColor(context, R.color.text_secondary);
+        }
+        return mau;
+    }
+
+    /** Hiện icon loại sao, tô theo màu quang phổ (giữ được phần sáng tối của icon nhờ chế độ MULTIPLY). */
+    public static void hienThiLoaiSao(ImageView imageView, @Nullable String quangPho) {
+        LoaiSao loai = loaiSao(quangPho);
+        imageView.setImageResource(loai != null ? loai.icon : R.drawable.ic_sao_giong_mat_troi);
+        imageView.setImageTintMode(PorterDuff.Mode.MULTIPLY);
+        imageView.setImageTintList(ColorStateList.valueOf(mauQuangPho(imageView.getContext(), quangPho)));
+    }
+
+    // ===================== Thiên thể khác =====================
+
+    /** Đọc loại từ phân loại / tên, ví dụ "Thiên hà xoắn ốc" → THIEN_HA, "Tàn dư siêu tân tinh" → TINH_VAN. */
+    @Nullable
+    public static LoaiKhac loaiKhac(CelestialObject doiTuong) {
+        if (doiTuong.getDanhMuc() == Category.SAO || doiTuong.getDanhMuc() == Category.CHOM_SAO) {
+            return null;
+        }
+        String chu = ((doiTuong.getPhanLoai() == null ? "" : doiTuong.getPhanLoai()) + " "
+                + (doiTuong.getTen() == null ? "" : doiTuong.getTen())).toLowerCase(Locale.ROOT);
+        if (chu.contains("sao chổi")) {
+            return LoaiKhac.SAO_CHOI;
+        }
+        if (chu.contains("tiểu hành tinh")) {
+            return LoaiKhac.TIEU_HANH_TINH;
+        }
+        if (chu.contains("tinh vân") || chu.contains("tàn dư")) {
+            return LoaiKhac.TINH_VAN;
+        }
+        if (chu.contains("cụm sao")) {
+            return LoaiKhac.CUM_SAO;
+        }
+        if (chu.contains("thiên hà")) {
+            return LoaiKhac.THIEN_HA;
+        }
+        // Hành tinh, vệ tinh... thuộc Hệ Mặt Trời: không có icon riêng ở đây.
+        return doiTuong.getDanhMuc() == Category.THIEN_THE_KHAC ? LoaiKhac.THIEN_HA : null;
+    }
+
+    // ===================== Dùng chung =====================
+
+    /**
+     * Đặt icon theo loại cho imageView. Trả về false nếu thiên thể không thuộc loại nào ở trên
+     * (hành tinh, chòm sao): khi đó ImageHelper dùng ảnh riêng hoặc icon mặc định của danh mục.
+     */
+    public static boolean hienThiIcon(ImageView imageView, CelestialObject doiTuong) {
+        if (doiTuong.getDanhMuc() == Category.SAO) {
+            if (soSaoIcon(doiTuong) > 1) {
+                imageView.setImageTintList(null);
+                imageView.setImageDrawable(new HeSaoDrawable(imageView.getContext(),
+                        mauHeSao(imageView.getContext(), doiTuong)));
+            } else {
+                hienThiLoaiSao(imageView, doiTuong.getThongSo(NHAN_QUANG_PHO));
+            }
+            return true;
+        }
+        LoaiKhac loai = loaiKhac(doiTuong);
+        if (loai != null) {
+            imageView.setImageTintList(null);
+            imageView.setImageResource(loai.icon);
+            return true;
+        }
+        return false;
+    }
+
+    /** Màu nhấn của từng danh mục: dùng cho chip, ô icon thông số, quầng sáng. */
+    @ColorInt
+    public static int mauNhan(Context context, @Nullable Category danhMuc) {
+        int mau;
+        if (danhMuc == null) {
+            mau = R.color.star_gold;
+        } else {
+            switch (danhMuc) {
+                case HE_MAT_TROI:
+                    mau = R.color.accent_teal;
+                    break;
+                case THIEN_THE_KHAC:
+                    mau = R.color.accent_rose;
+                    break;
+                case CHOM_SAO:
+                    mau = R.color.star_blue;
+                    break;
+                case SAO:
+                default:
+                    mau = R.color.star_gold;
+                    break;
+            }
+        }
+        return ContextCompat.getColor(context, mau);
+    }
+
+    /** Cùng màu nhấn nhưng chỉ còn 14% độ đậm, dùng làm nền. */
+    @ColorInt
+    public static int mauNhanNhat(Context context, @Nullable Category danhMuc) {
+        return (mauNhan(context, danhMuc) & 0x00FFFFFF) | 0x24000000;
+    }
+}

@@ -7,6 +7,7 @@ import com.example.astrodict.data.db.entity.StarEntity;
 import com.example.astrodict.data.db.entity.StarSystemEntity;
 import com.example.astrodict.model.Category;
 import com.example.astrodict.model.CelestialObject;
+import com.example.astrodict.model.SaoThanhPhan;
 
 import android.text.TextUtils;
 
@@ -79,7 +80,23 @@ final class CelestialMapper {
             doiTuong.themThongSo("Thành phần", TextUtils.join(", ", ten));
         }
         themThongTinThem(doiTuong, e.thongTinThem);
+
+        // Dữ liệu cho thẻ "Hệ sao" trên trang chi tiết: số sao + quang phổ từng sao (sao chính trước).
+        doiTuong.setSoSaoTrongHe(heSao != null ? Math.max(1, heSao.soThanhPhan) : 1);
+        List<SaoThanhPhan> dsSao = new ArrayList<>();
+        dsSao.add(saoThanhPhan(e));
+        for (StarEntity sao : thanhPhan) {
+            if (!sao.id.equals(e.id)) {
+                dsSao.add(saoThanhPhan(sao));
+            }
+        }
+        doiTuong.setThanhPhanHe(dsSao);
         return doiTuong;
+    }
+
+    private static SaoThanhPhan saoThanhPhan(StarEntity sao) {
+        String ten = TextUtils.isEmpty(sao.tenThanhPhan) ? sao.ten : sao.tenThanhPhan;
+        return new SaoThanhPhan(ten, sao.loaiQuangPho, sao.phanLoai, sao.laSaoChinh);
     }
 
     static CelestialObject tuThienTheSau(DeepSkyObjectEntity e, @Nullable ConstellationEntity chomSao) {

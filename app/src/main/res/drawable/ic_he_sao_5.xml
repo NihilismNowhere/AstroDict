@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon hệ sao: Hệ 5 sao. Màu thật của từng sao do HeSaoDrawable vẽ theo quang phổ. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF8E9BFF"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5.00,24.00a19.00,17.00 0,1 0,38.00,0a19.00,17.00 0,1 0,-38.00,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.1"
+        android:pathData="M13.00,24.00a11.00,11.00 0,1 0,22.00,0a11.00,11.00 0,1 0,-22.00,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.22"
+        android:pathData="M16.02,24.00a7.97,7.97 0,1 0,15.95,0a7.97,7.97 0,1 0,-15.95,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:pathData="M18.50,24.00a5.50,5.50 0,1 0,11.00,0a5.50,5.50 0,1 0,-11.00,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M20.26,22.35a2.09,2.09 0,1 0,4.18,0a2.09,2.09 0,1 0,-4.18,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:fillAlpha="0.1"
+        android:pathData="M16.80,10.00a7.20,7.20 0,1 0,14.40,0a7.20,7.20 0,1 0,-14.40,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:fillAlpha="0.22"
+        android:pathData="M18.78,10.00a5.22,5.22 0,1 0,10.44,0a5.22,5.22 0,1 0,-10.44,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:pathData="M20.40,10.00a3.60,3.60 0,1 0,7.20,0a3.60,3.60 0,1 0,-7.20,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M21.55,8.92a1.37,1.37 0,1 0,2.74,0a1.37,1.37 0,1 0,-2.74,0Z" />
+    <path
+        android:fillColor="#FFFF6B4A"
+        android:fillAlpha="0.1"
+        android:pathData="M30.20,20.00a6.80,6.80 0,1 0,13.60,0a6.80,6.80 0,1 0,-13.60,0Z" />
+    <path
+        android:fillColor="#FFFF6B4A"
+        android:fillAlpha="0.22"
+        android:pathData="M32.07,20.00a4.93,4.93 0,1 0,9.86,0a4.93,4.93 0,1 0,-9.86,0Z" />
+    <path
+        android:fillColor="#FFFF6B4A"
+        android:pathData="M33.60,20.00a3.40,3.40 0,1 0,6.80,0a3.40,3.40 0,1 0,-6.80,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M34.69,18.98a1.29,1.29 0,1 0,2.58,0a1.29,1.29 0,1 0,-2.58,0Z" />
+    <path
+        android:fillColor="#FFFFAA55"
+        android:fillAlpha="0.1"
+        android:pathData="M25.20,36.00a6.80,6.80 0,1 0,13.60,0a6.80,6.80 0,1 0,-13.60,0Z" />
+    <path
+        android:fillColor="#FFFFAA55"
+        android:fillAlpha="0.22"
+        android:pathData="M27.07,36.00a4.93,4.93 0,1 0,9.86,0a4.93,4.93 0,1 0,-9.86,0Z" />
+    <path
+        android:fillColor="#FFFFAA55"
+        android:pathData="M28.60,36.00a3.40,3.40 0,1 0,6.80,0a3.40,3.40 0,1 0,-6.80,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M29.69,34.98a1.29,1.29 0,1 0,2.58,0a1.29,1.29 0,1 0,-2.58,0Z" />
+    <path
+        android:fillColor="#FFF8F4E8"
+        android:fillAlpha="0.1"
+        android:pathData="M7.20,35.00a6.80,6.80 0,1 0,13.60,0a6.80,6.80 0,1 0,-13.60,0Z" />
+    <path
+        android:fillColor="#FFF8F4E8"
+        android:fillAlpha="0.22"
+        android:pathData="M9.07,35.00a4.93,4.93 0,1 0,9.86,0a4.93,4.93 0,1 0,-9.86,0Z" />
+    <path
+        android:fillColor="#FFF8F4E8"
+        android:pathData="M10.60,35.00a3.40,3.40 0,1 0,6.80,0a3.40,3.40 0,1 0,-6.80,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M11.69,33.98a1.29,1.29 0,1 0,2.58,0a1.29,1.29 0,1 0,-2.58,0Z" />
+</vector>

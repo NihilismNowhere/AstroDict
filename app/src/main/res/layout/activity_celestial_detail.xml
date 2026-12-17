@@ -1,98 +1,324 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Trang chi tiết thiên thể (CelestialDetailActivity): ảnh, tên, nút Yêu thích, thẻ mô tả, thẻ thông số. -->
-<ScrollView
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<!-- Trang chi tiết thiên thể (CelestialDetailActivity).
+     Từ trên xuống: thanh nút (quay lại, yêu thích) · hero (icon phát sáng, tên, chip loại) ·
+     lưới ô thông số có icon · [sao] thang nhiệt độ · [sao] thẻ hệ sao + sơ đồ quỹ đạo · giới thiệu.
+     Các khối chỉ dành cho sao được ẩn với loại thiên thể khác. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:fitsSystemWindows="true">
 
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingTop="56dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:paddingBottom="32dp">
+
+            <!-- ===== Hero ===== -->
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="190dp">
+
+                <!-- Quầng sáng: màu đặt trong code (màu quang phổ của sao, hoặc màu nhấn của danh mục). -->
+                <View
+                    android:id="@+id/vQuangSang"
+                    android:layout_width="260dp"
+                    android:layout_height="190dp"
+                    android:layout_gravity="center" />
+
+                <ImageView
+                    android:id="@+id/imgChiTiet"
+                    android:layout_width="136dp"
+                    android:layout_height="136dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter"
+                    tools:src="@drawable/ic_sao_sieu_khong_lo" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tvDanhMucChiTiet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_horizontal"
+                android:textAppearance="@style/TextAppearance.AstroDict.SectionLabel"
+                tools:text="Sao và hệ sao" />
+
+            <TextView
+                android:id="@+id/tvTenChiTiet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:gravity="center_horizontal"
+                android:textColor="@color/text_primary"
+                android:textSize="28sp"
+                android:textStyle="bold"
+                tools:text="Betelgeuse" />
+
+            <TextView
+                android:id="@+id/tvTenKhacChiTiet"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="center_horizontal"
+                android:textColor="@color/text_secondary"
+                android:textSize="14sp"
+                tools:text="Betelgeuse · Alpha Orionis" />
+
+            <TextView
+                android:id="@+id/tvLoaiChiTiet"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="12dp"
+                android:background="@drawable/bg_chip"
+                android:paddingStart="14dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="14dp"
+                android:paddingBottom="6dp"
+                android:textSize="13sp"
+                android:textStyle="bold"
+                tools:backgroundTint="@color/gold_soft"
+                tools:text="Sao siêu khổng lồ đỏ"
+                tools:textColor="@color/star_gold" />
+
+            <!-- ===== Thông số ===== -->
+            <TextView
+                android:id="@+id/tvNhanThongSo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="28dp"
+                android:layout_marginBottom="10dp"
+                android:text="Thông số"
+                android:textAppearance="@style/TextAppearance.AstroDict.SectionLabel" />
+
+            <!-- Code thêm từng hàng 2 ô (item_thong_so); giá trị dài thì chiếm cả hàng. -->
+            <LinearLayout
+                android:id="@+id/luoiThongSo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- ===== [Sao] Nhiệt độ & màu ===== -->
+            <LinearLayout
+                android:id="@+id/khoiNhietDo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Nhiệt độ và màu sắc"
+                    android:textAppearance="@style/TextAppearance.AstroDict.SectionLabel" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.AstroDict.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:contentPadding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:id="@+id/tvNhietDo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:textColor="@color/text_primary"
+                            android:textSize="22sp"
+                            android:textStyle="bold"
+                            tools:text="~3.600 K" />
+
+                        <TextView
+                            android:id="@+id/tvMauSac"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:layout_marginBottom="12dp"
+                            android:textColor="@color/text_secondary"
+                            android:textSize="13sp"
+                            tools:text="Màu đỏ cam · mát hơn Mặt Trời" />
+
+                        <com.example.astrodict.ui.ThangNhietDoView
+                            android:id="@+id/thangNhietDo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ===== [Sao] Hệ sao ===== -->
+            <LinearLayout
+                android:id="@+id/khoiHeSao"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="24dp"
+                    android:layout_marginBottom="10dp"
+                    android:text="Hệ sao"
+                    android:textAppearance="@style/TextAppearance.AstroDict.SectionLabel" />
+
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/Widget.AstroDict.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:contentPadding="16dp">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:id="@+id/imgHeSao"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:layout_marginEnd="12dp"
+                                android:importantForAccessibility="no"
+                                tools:src="@drawable/ic_he_sao_3" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:id="@+id/tvTieuDeHeSao"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:textColor="@color/text_primary"
+                                    android:textSize="18sp"
+                                    android:textStyle="bold"
+                                    tools:text="Hệ 3 sao" />
+
+                                <TextView
+                                    android:id="@+id/tvMoTaHeSao"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginTop="2dp"
+                                    android:textColor="@color/text_secondary"
+                                    android:textSize="13sp"
+                                    tools:text="Các sao quay quanh nhau nhờ lực hấp dẫn" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="1dp"
+                            android:layout_marginTop="12dp"
+                            android:layout_marginBottom="4dp"
+                            android:background="@color/card_stroke" />
+
+                        <!-- Code thêm một dòng item_thanh_phan_sao cho mỗi sao có trong database. -->
+                        <LinearLayout
+                            android:id="@+id/dsThanhPhan"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical" />
+
+                        <com.example.astrodict.ui.SoDoQuyDaoView
+                            android:id="@+id/soDoQuyDao"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp" />
+
+                        <TextView
+                            android:id="@+id/tvChuThichSoDo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_horizontal"
+                            android:text="Sơ đồ minh họa, không theo tỉ lệ"
+                            android:textColor="@color/text_hint"
+                            android:textSize="11.5sp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <!-- ===== Giới thiệu ===== -->
+            <TextView
+                android:id="@+id/tvNhanMoTa"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:layout_marginBottom="10dp"
+                android:text="Giới thiệu"
+                android:textAppearance="@style/TextAppearance.AstroDict.SectionLabel" />
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/theMoTa"
+                style="@style/Widget.AstroDict.Card"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:contentPadding="16dp">
+
+                <TextView
+                    android:id="@+id/tvMoTaChiTiet"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:lineSpacingExtra="5dp"
+                    android:textColor="@color/text_primary"
+                    android:textSize="15sp"
+                    tools:text="Ngôi sao màu đỏ cam ở vai chòm Orion..." />
+            </com.google.android.material.card.MaterialCardView>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===== Thanh nút cố định trên cùng ===== -->
     <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="20dp">
+        android:layout_height="56dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp">
 
-        <ImageView
-            android:id="@+id/imgChiTiet"
-            android:layout_width="96dp"
-            android:layout_height="96dp"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="12dp"
-            android:importantForAccessibility="no"
-            android:src="@drawable/ic_planet" />
-
-        <TextView
-            android:id="@+id/tvTenChiTiet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_horizontal"
-            android:textColor="@color/star_gold"
-            android:textSize="30sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvLoaiChiTiet"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:layout_marginBottom="16dp"
-            android:gravity="center_horizontal"
-            android:textColor="@color/text_secondary"
-            android:textSize="16sp" />
-
-        <!-- Bấm để thêm / bỏ thiên thể khỏi tab Yêu thích. Chữ đổi trong CelestialDetailActivity. -->
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnYeuThich"
-            style="@style/Widget.Material3.Button.OutlinedButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:layout_marginBottom="20dp"
-            android:text="Thêm vào Yêu thích"
-            android:textColor="@color/star_gold"
-            app:icon="@drawable/ic_favorite"
-            app:iconTint="@color/star_gold"
-            app:strokeColor="@color/star_gold" />
-
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.AstroDict.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="12dp"
-            app:contentPadding="16dp">
-
-            <TextView
-                android:id="@+id/tvMoTaChiTiet"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:lineSpacingExtra="4dp"
-                android:textSize="16sp" />
-        </com.google.android.material.card.MaterialCardView>
-
-        <com.google.android.material.card.MaterialCardView
-            style="@style/Widget.AstroDict.Card"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginBottom="20dp"
-            app:contentPadding="16dp">
-
-            <TextView
-                android:id="@+id/tvThongSoChiTiet"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:lineSpacingExtra="6dp"
-                android:textSize="15sp" />
-        </com.google.android.material.card.MaterialCardView>
-
-
-        <Button
+        <ImageButton
             android:id="@+id/btnQuayLai"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
-            android:text="Quay lại" />
+            style="@style/Widget.AstroDict.TopBarButton"
+            android:contentDescription="Quay lại"
+            android:src="@drawable/ic_arrow_back"
+            app:tint="@color/text_primary" />
 
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/btnYeuThich"
+            style="@style/Widget.AstroDict.TopBarButton"
+            android:contentDescription="Thêm vào Yêu thích"
+            android:src="@drawable/ic_favorite"
+            app:tint="@color/text_primary" />
     </LinearLayout>
-
-</ScrollView>
+</FrameLayout>

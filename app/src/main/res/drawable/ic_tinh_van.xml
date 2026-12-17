@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tinh vân: đám mây khí và bụi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFE79BC4"
+        android:fillAlpha="0.3"
+        android:pathData="M8,30C4,22 12,12 21,15C25,7 39,9 39,19C46,22 44,35 35,35C31,42 18,42 15,36C10,37 8,34 8,30Z" />
+    <path
+        android:fillColor="#FF8E9BFF"
+        android:fillAlpha="0.4"
+        android:pathData="M14,28C13,21 20,18 24,21C28,15 36,19 34,25C39,28 34,34 29,31C26,36 17,35 14,28Z" />
+    <path
+        android:fillColor="#FFF5D0FF"
+        android:fillAlpha="0.55"
+        android:pathData="M20,26C21,22 26,22 27,25C30,25 30,29 27,29C25,31 21,30 20,26Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M22.20,26.00a1.80,1.80 0,1 0,3.60,0a1.80,1.80 0,1 0,-3.60,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.8"
+        android:pathData="M34.90,13.00a1.10,1.10 0,1 0,2.20,0a1.10,1.10 0,1 0,-2.20,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.7"
+        android:pathData="M9.00,39.00a1.00,1.00 0,1 0,2.00,0a1.00,1.00 0,1 0,-2.00,0Z" />
+</vector>

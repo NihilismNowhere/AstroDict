@@ -19,7 +19,9 @@ import java.util.Locale;
  * 1. Chòm sao: ảnh trong assets/constellations/&lt;maIAU viết thường&gt;.png, ví dụ "Ori" → ori.png,
  *    "UMa" → uma.png (xem assets/constellations/README.txt).
  * 2. Ảnh res/drawable có tên = tenAnh, ví dụ tenAnh "mars" → R.drawable.mars.
- * 3. Icon mặc định của danh mục: ic_planet, ic_star, ic_galaxy, ic_constellation.
+ * 3. Icon theo loại (BieuTuongThienThe): sao theo quang phổ, hệ sao theo số sao,
+ *    sao chổi / tinh vân / cụm sao / thiên hà / tiểu hành tinh theo phân loại.
+ * 4. Icon mặc định của danh mục: ic_planet, ic_sao_giong_mat_troi, ic_thien_ha, ic_constellation.
  * Không tải ảnh từ mạng.
  */
 public final class ImageHelper {
@@ -29,6 +31,8 @@ public final class ImageHelper {
 
     public static void hienThiAnh(ImageView imageView, CelestialObject doiTuong) {
         Context context = imageView.getContext();
+        // ListView dùng lại dòng cũ: xóa màu tô của lần hiển thị trước (icon loại sao có tô màu).
+        imageView.setImageTintList(null);
 
         if (doiTuong.getDanhMuc() == Category.CHOM_SAO && !TextUtils.isEmpty(doiTuong.getMaIAU())) {
             String duongDan = "constellations/" + doiTuong.getMaIAU().toLowerCase(Locale.ROOT) + ".png";
@@ -52,23 +56,27 @@ public final class ImageHelper {
             }
         }
 
+        if (BieuTuongThienThe.hienThiIcon(imageView, doiTuong)) {
+            return;
+        }
+
         imageView.setImageResource(anhMacDinh(doiTuong.getDanhMuc()));
     }
 
     public static int anhMacDinh(Category danhMuc) {
         if (danhMuc == null) {
-            return R.drawable.ic_star;
+            return R.drawable.ic_sao_giong_mat_troi;
         }
         switch (danhMuc) {
             case HE_MAT_TROI:
                 return R.drawable.ic_planet;
             case THIEN_THE_KHAC:
-                return R.drawable.ic_galaxy;
+                return R.drawable.ic_thien_ha;
             case CHOM_SAO:
                 return R.drawable.ic_constellation;
             case SAO:
             default:
-                return R.drawable.ic_star;
+                return R.drawable.ic_sao_giong_mat_troi;
         }
     }
 }

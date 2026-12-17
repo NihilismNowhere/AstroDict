@@ -1,7 +1,9 @@
 package com.example.astrodict.model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
 import java.util.LinkedHashMap;
+import java.util.List;
 
 /**
  * Một thiên thể bất kỳ trong từ điển: hành tinh, sao, thiên hà, tinh vân, sao chổi, chòm sao...
@@ -51,6 +53,16 @@ public class CelestialObject implements Serializable {
      * Các danh mục khác để null.
      */
     private String maIAU;
+
+    /**
+     * Chỉ dùng cho danh mục Sao: số sao trong hệ (1 = sao đơn). 0 nghĩa là không rõ.
+     * Lấy từ star_system.so_thanh_phan; có thể lớn hơn số sao có trong thanhPhanHe
+     * khi database chưa có dòng cho mọi sao của hệ (ví dụ Polaris).
+     */
+    private int soSaoTrongHe;
+
+    /** Chỉ dùng cho danh mục Sao: các sao của hệ có trong database, sao chính đứng đầu. */
+    private ArrayList<SaoThanhPhan> thanhPhanHe = new ArrayList<>();
 
     // Constructor rỗng: giữ lại cho các thư viện cần tạo đối tượng rồi gán từng trường.
     public CelestialObject() {
@@ -136,6 +148,27 @@ public class CelestialObject implements Serializable {
 
     public void setTenAnh(String tenAnh) {
         this.tenAnh = tenAnh;
+    }
+
+    /** Giá trị của một thông số, ví dụ getThongSo("Loại quang phổ") → "G2V"; null nếu không có. */
+    public String getThongSo(String nhan) {
+        return thongSo == null ? null : thongSo.get(nhan);
+    }
+
+    public int getSoSaoTrongHe() {
+        return soSaoTrongHe;
+    }
+
+    public void setSoSaoTrongHe(int soSaoTrongHe) {
+        this.soSaoTrongHe = soSaoTrongHe;
+    }
+
+    public List<SaoThanhPhan> getThanhPhanHe() {
+        return thanhPhanHe;
+    }
+
+    public void setThanhPhanHe(List<SaoThanhPhan> thanhPhanHe) {
+        this.thanhPhanHe = new ArrayList<>(thanhPhanHe);
     }
 
     public String getMaIAU() {

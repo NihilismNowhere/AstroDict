@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icon hệ sao: Hệ 2 sao. Màu thật của từng sao do HeSaoDrawable vẽ theo quang phổ. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF8E9BFF"
+        android:strokeAlpha="0.35"
+        android:strokeWidth="1"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M5.00,24.00a19.00,13.00 0,1 0,38.00,0a19.00,13.00 0,1 0,-38.00,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.1"
+        android:pathData="M4.00,27.00a14.00,14.00 0,1 0,28.00,0a14.00,14.00 0,1 0,-28.00,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:fillAlpha="0.22"
+        android:pathData="M7.85,27.00a10.15,10.15 0,1 0,20.30,0a10.15,10.15 0,1 0,-20.30,0Z" />
+    <path
+        android:fillColor="#FFFFD873"
+        android:pathData="M11.00,27.00a7.00,7.00 0,1 0,14.00,0a7.00,7.00 0,1 0,-14.00,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M13.24,24.90a2.66,2.66 0,1 0,5.32,0a2.66,2.66 0,1 0,-5.32,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:fillAlpha="0.1"
+        android:pathData="M23.00,19.00a10.00,10.00 0,1 0,20.00,0a10.00,10.00 0,1 0,-20.00,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:fillAlpha="0.22"
+        android:pathData="M25.75,19.00a7.25,7.25 0,1 0,14.50,0a7.25,7.25 0,1 0,-14.50,0Z" />
+    <path
+        android:fillColor="#FFD5E0FF"
+        android:pathData="M28.00,19.00a5.00,5.00 0,1 0,10.00,0a5.00,5.00 0,1 0,-10.00,0Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55"
+        android:pathData="M29.60,17.50a1.90,1.90 0,1 0,3.80,0a1.90,1.90 0,1 0,-3.80,0Z" />
+</vector>
