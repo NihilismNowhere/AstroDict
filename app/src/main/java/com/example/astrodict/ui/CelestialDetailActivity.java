@@ -210,7 +210,9 @@ public class CelestialDetailActivity extends AppCompatActivity {
         if (!TextUtils.isEmpty(mauSac)) {
             moTa.append("Màu ").append(mauSac.toLowerCase(Locale.ROOT)).append(" · ");
         }
-        if (Math.abs(nhietDo - 5772) < 150) {
+        if ("mat_troi".equals(doiTuong.getId())) {
+            moTa.append("mốc để so sánh với các sao khác"); // Không viết "nóng ngang Mặt Trời" cho chính Mặt Trời.
+        } else if (Math.abs(nhietDo - 5772) < 150) {
             moTa.append("nóng ngang Mặt Trời");
         } else {
             moTa.append(nhietDo > 5772 ? "nóng hơn Mặt Trời" : "mát hơn Mặt Trời");
