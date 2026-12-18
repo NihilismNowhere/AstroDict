@@ -1,4 +1,11 @@
-package com.example.astrodict;
+package com.example.astrodict.ui;
+
+import com.example.astrodict.ui.fragment.AccountFragment;
+import com.example.astrodict.ui.fragment.CategoryFragment;
+import com.example.astrodict.ui.fragment.FavoriteFragment;
+import com.example.astrodict.ui.fragment.JournalFragment;
+
+import com.example.astrodict.R;
 
 import android.os.Bundle;
 import android.view.View;

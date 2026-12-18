@@ -1,13 +1,18 @@
-package com.example.astrodict;
+package com.example.astrodict.ui.fragment;
+
+import com.example.astrodict.R;
+import com.example.astrodict.adapter.CelestialAdapter;
+import com.example.astrodict.data.CelestialRepository;
+import com.example.astrodict.model.Category;
+import com.example.astrodict.model.CelestialObject;
+import com.example.astrodict.ui.CelestialDetailActivity;
 
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -23,11 +28,11 @@ import java.util.Locale;
 public class CategoryFragment extends Fragment {
 
     // Toàn bộ đối tượng có thể tìm, gộp từ cả 4 mục.
-    private final List<SearchResult> tatCaDoiTuong = new ArrayList<>();
+    private final List<CelestialObject> tatCaDoiTuong = new ArrayList<>();
     // Kết quả đang hiển thị theo từ khóa.
-    private final List<SearchResult> ketQuaHienThi = new ArrayList<>();
+    private final List<CelestialObject> ketQuaHienThi = new ArrayList<>();
 
-    private SearchResultAdapter adapterKetQua;
+    private CelestialAdapter adapterKetQua;
     private View layoutDanhMuc;
     private ListView lvKetQua;
     private TextView tvKhongTimThay;
@@ -49,10 +54,11 @@ public class CategoryFragment extends Fragment {
         lvKetQua = view.findViewById(R.id.lvKetQuaTimKiem);
         tvKhongTimThay = view.findViewById(R.id.tvKhongTimThay);
 
-        adapterKetQua = new SearchResultAdapter(requireContext(), ketQuaHienThi);
+        // Dòng phụ của kết quả: "<Danh mục> · <phân loại>".
+        adapterKetQua = new CelestialAdapter(requireContext(), ketQuaHienThi, true);
         lvKetQua.setAdapter(adapterKetQua);
         lvKetQua.setOnItemClickListener((parent, v, position, id) ->
-                startActivity(ketQuaHienThi.get(position).getManHinhChiTiet()));
+                startActivity(CelestialDetailActivity.createIntent(requireContext(), ketQuaHienThi.get(position))));
 
         SearchView svTimKiem = view.findViewById(R.id.svTimKiem);
         svTimKiem.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
@@ -70,44 +76,37 @@ public class CategoryFragment extends Fragment {
             }
         });
 
-        // Bấm "Hệ Mặt Trời" thì mở danh sách hành tinh.
+        // Mỗi thẻ mở danh sách của danh mục tương ứng.
         // addToBackStack giúp nút quay lại (và nút Back của điện thoại) trở về màn này.
-        view.findViewById(R.id.cardHeMatTroi).setOnClickListener(v ->
-                getParentFragmentManager().beginTransaction()
-                        .replace(R.id.fragment_container, new PlanetListFragment())
-                        .addToBackStack(null)
-                        .commit());
-
-        // Ba mục còn lại chưa có nội dung.
-        view.findViewById(R.id.cardSaoVaHeSao).setOnClickListener(v -> baoDangPhatTrien("Sao và hệ sao"));
-        view.findViewById(R.id.cardThienTheKhac).setOnClickListener(v -> baoDangPhatTrien("Thiên thể khác"));
-        view.findViewById(R.id.cardChomSao).setOnClickListener(v -> baoDangPhatTrien("Chòm sao"));
+        ganMoDanhMuc(view, R.id.cardHeMatTroi, Category.HE_MAT_TROI);
+        ganMoDanhMuc(view, R.id.cardSaoVaHeSao, Category.SAO);
+        ganMoDanhMuc(view, R.id.cardThienTheKhac, Category.THIEN_THE_KHAC);
+        ganMoDanhMuc(view, R.id.cardChomSao, Category.CHOM_SAO);
 
         taiDuLieuTimKiem();
     }
 
-    // Gom dữ liệu của cả 4 mục vào tatCaDoiTuong.
-    // Hiện mới có "Hệ Mặt Trời". Khi có dữ liệu Sao và hệ sao, Thiên thể khác, Chòm sao,
-    // chỉ cần tải thêm ở đây và tạo SearchResult cho từng đối tượng.
+    private void ganMoDanhMuc(View view, int idThe, Category danhMuc) {
+        view.findViewById(idThe).setOnClickListener(v ->
+                getParentFragmentManager().beginTransaction()
+                        .replace(R.id.fragment_container, CategoryListFragment.newInstance(danhMuc))
+                        .addToBackStack(null)
+                        .commit());
+    }
+
+    // Gom dữ liệu của cả 4 mục vào tatCaDoiTuong (CelestialRepository lo việc lấy từ đâu).
     private void taiDuLieuTimKiem() {
         dangTaiDuLieu = true;
-        PlanetRepository.taiDanhSachHanhTinh(new PlanetRepository.Callback() {
+        CelestialRepository.taiTatCa(new CelestialRepository.Callback() {
             @Override
-            public void onLoaded(List<Planet> dsHanhTinh) {
+            public void onLoaded(List<CelestialObject> ketQua) {
                 if (!isAdded() || getView() == null) {
                     return;
                 }
-                // Fragment này được giữ lại khi mở "Hệ Mặt Trời" rồi quay về, nên hàm có thể chạy
+                // Fragment này được giữ lại khi mở một danh mục rồi quay về, nên hàm có thể chạy
                 // nhiều lần. Xóa dữ liệu cũ trước để kết quả tìm kiếm không bị lặp.
                 tatCaDoiTuong.clear();
-                for (Planet planet : dsHanhTinh) {
-                    String moTa = "Hệ Mặt Trời";
-                    if (!TextUtils.isEmpty(planet.getClassification())) {
-                        moTa += " · " + planet.getClassification();
-                    }
-                    tatCaDoiTuong.add(new SearchResult(planet.getVietnameseName(), moTa,
-                            PlanetDetailActivity.createIntent(requireContext(), planet)));
-                }
+                tatCaDoiTuong.addAll(ketQua);
                 dangTaiDuLieu = false;
                 capNhatKetQua();
             }
@@ -135,8 +134,10 @@ public class CategoryFragment extends Fragment {
         }
 
         ketQuaHienThi.clear();
-        for (SearchResult doiTuong : tatCaDoiTuong) {
-            if (boDau(doiTuong.getTen()).contains(tuKhoa)) {
+        for (CelestialObject doiTuong : tatCaDoiTuong) {
+            // Tìm theo cả tên tiếng Việt và tên khác (tiếng Anh / mã Messier), ví dụ "sirius", "m31".
+            String tenKhac = doiTuong.getTenKhac() == null ? "" : doiTuong.getTenKhac();
+            if (boDau(doiTuong.getTen()).contains(tuKhoa) || boDau(tenKhac).contains(tuKhoa)) {
                 ketQuaHienThi.add(doiTuong);
             }
         }
@@ -160,9 +161,5 @@ public class CategoryFragment extends Fragment {
                 .replace('đ', 'd')
                 .replace('Đ', 'D');
         return khongDau.toLowerCase(Locale.ROOT);
-    }
-
-    private void baoDangPhatTrien(String tenMuc) {
-        Toast.makeText(requireContext(), tenMuc + " đang được phát triển", Toast.LENGTH_SHORT).show();
     }
 }

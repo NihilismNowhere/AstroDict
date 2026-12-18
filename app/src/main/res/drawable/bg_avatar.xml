@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Vòng tròn avatar ở tab Tài khoản: gradient như một hành tinh nhỏ. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <gradient
+        android:angle="315"
+        android:endColor="#FF6C4BD8"
+        android:startColor="@color/star_gold" />
+    <stroke android:width="2dp" android:color="#66FFFFFF" />
+</shape>
