@@ -228,7 +228,7 @@
                             android:layout_height="46dp"
                             android:layout_gravity="center"
                             android:importantForAccessibility="no"
-                            android:src="@drawable/ic_thien_ha" />
+                            android:src="@drawable/ic_thien_ha_xoan_oc" />
                     </FrameLayout>
 
                     <LinearLayout

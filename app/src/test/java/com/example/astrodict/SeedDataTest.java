@@ -69,6 +69,6 @@ public class SeedDataTest {
             if (e.laSaoChinh) saoChinh++;
             assertNotNull(e.ten);
         }
-        assertEquals(22, saoChinh);
+        assertEquals(25, saoChinh);
     }
 }

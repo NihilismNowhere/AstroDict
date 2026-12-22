@@ -18,7 +18,7 @@ import java.util.List;
  * id phải duy nhất trên TẤT CẢ các bảng thiên thể.
  */
 public final class SeedData {
-    public static final int PHIEN_BAN = 2;
+    public static final int PHIEN_BAN = 3;
 
     private SeedData() {
     }
@@ -145,6 +145,9 @@ public final class SeedData {
         ds.add(heSao("he_capella", "Hệ Capella", 4, 42.9));
         ds.add(heSao("he_regulus", "Hệ Regulus", 4, 79.0));
         ds.add(heSao("he_fomalhaut", "Hệ Fomalhaut", 3, 25.1));
+        // --- Bổ sung ở phiên bản 3: để có đủ icon hệ 5 sao và hệ 7 sao trở lên ---
+        ds.add(heSao("he_epsilon_lyrae", "Hệ Epsilon Lyrae", 5, 162.0));
+        ds.add(heSao("he_nu_scorpii", "Hệ Nu Scorpii", 7, 470.0));
         return ds;
     }
 
@@ -289,6 +292,35 @@ public final class SeedData {
                 "Sao thứ hai của hệ Fomalhaut, nằm cách sao chính gần 1 năm ánh sáng.",
                 "he_fomalhaut", "chom_piscis_austrinus", false, "Fomalhaut B", "K4Ve", 6.48, 4600,
                 null, 24.8, 24.8, null, 30));
+        // --- Bổ sung ở phiên bản 3: sao lùn trắng đơn, hệ 5 sao, hệ 7 sao ---
+        ds.add(sao("van_maanen", "Sao Van Maanen", "Van Maanen's Star · Van Maanen 2", "Sao lùn trắng",
+                "Sao lùn trắng đơn lẻ gần Mặt Trời nhất, nằm trong chòm Song Ngư. Nó quá mờ để nhìn bằng mắt "
+                        + "thường dù chỉ cách chúng ta khoảng 14 năm ánh sáng.",
+                null, null, true, null, "DZ7", 12.38, 6000, "Trắng ngà", 14.1, 14.1,
+                "Chòm sao: Song Ngư (Pisces)", 31));
+        ds.add(sao("epsilon_lyrae", "Sao Đôi Kép (Epsilon Lyrae)", "Epsilon Lyrae · Double Double", "Hệ năm sao",
+                "Nhìn bằng mắt thường là một chấm mờ cạnh sao Chức Nữ. Qua ống nhòm tách thành hai sao ε¹ và ε², "
+                        + "qua kính thiên văn mỗi sao lại tách đôi, nên được gọi là \"sao đôi kép\".",
+                "he_epsilon_lyrae", "chom_lyra", true, "ε¹ Lyrae A", "A4V", 4.7, 8200, "Trắng", 162.0, 162.0,
+                "Ghi chú: Cấp sao là độ sáng gộp của cặp ε¹. Sao thứ năm rất mờ, chưa có trong dữ liệu", 32));
+        ds.add(sao("nu_scorpii", "Jabbah (Nu Scorpii)", "Nu Scorpii · Jabbah", "Hệ bảy sao",
+                "Hệ sao trong chòm Bọ Cạp, gồm ít nhất bảy ngôi sao. Qua kính thiên văn nhỏ có thể tách "
+                        + "thành hai cặp sao sáng.",
+                "he_nu_scorpii", "chom_scorpius", true, "ν Scorpii Aa", "B2IV", 4.0, 22000, "Trắng xanh",
+                470.0, 470.0,
+                "Ghi chú: Chỉ sao chính có trong dữ liệu, 6 sao còn lại hiện màu xám", 33));
+        ds.add(sao("epsilon_lyrae_b", "ε¹ Lyrae B", "Epsilon¹ Lyrae B", "Sao dãy chính loại F",
+                "Sao đồng hành của ε¹ Lyrae A.",
+                "he_epsilon_lyrae", "chom_lyra", false, "ε¹ Lyrae B", "F1V", 6.0, 7000,
+                null, 162.0, 162.0, null, 34));
+        ds.add(sao("epsilon_lyrae_c", "ε² Lyrae C", "Epsilon² Lyrae C", "Sao dãy chính loại A",
+                "Sao sáng hơn trong cặp ε².",
+                "he_epsilon_lyrae", "chom_lyra", false, "ε² Lyrae C", "A8Vn", 5.1, 7600,
+                null, 162.0, 162.0, null, 35));
+        ds.add(sao("epsilon_lyrae_d", "ε² Lyrae D", "Epsilon² Lyrae D", "Sao dãy chính loại F",
+                "Sao mờ hơn trong cặp ε².",
+                "he_epsilon_lyrae", "chom_lyra", false, "ε² Lyrae D", "F0Vn", 5.4, 7200,
+                null, 162.0, 162.0, null, 36));
         return ds;
     }
 
@@ -358,6 +390,48 @@ public final class SeedData {
         ds.add(thienTheSau("omega_centauri", "Omega Centauri", "Omega Centauri · NGC 5139", "Cụm sao cầu",
                 "Cụm sao cầu lớn nhất của Ngân Hà, chứa khoảng 10 triệu ngôi sao. Có thể nó là phần lõi còn lại của một thiên hà nhỏ.",
                 "chom_centaurus", null, 17000.0, true, null, 19));
+        // --- Bổ sung ở phiên bản 3: mỗi loại deep-sky (ma_loai) có ít nhất một thiên thể ---
+        ds.add(thienTheSau("thien_ha_m83", "Thiên hà Chong Chóng Phương Nam", "Southern Pinwheel Galaxy · M83",
+                "Thiên hà xoắn ốc có thanh ngang",
+                "Thiên hà có các nhánh xoắn mọc ra từ một thanh sao chạy qua tâm. Đây là một trong những thiên hà "
+                        + "xoắn ốc có thanh gần và sáng nhất.",
+                null, "M83", 15_000_000.0, false, "Chòm sao: Trường Xà (Hydra)\nCấp sao biểu kiến: 7,5", 20));
+        ds.add(thienTheSau("thien_ha_m32", "Thiên hà M32", "Messier 32 · NGC 221", "Thiên hà elip lùn",
+                "Thiên hà elip nhỏ quay quanh thiên hà Andromeda. Qua kính thiên văn nó hiện như một chấm mờ "
+                        + "sát rìa Andromeda.",
+                "chom_andromeda", "M32", 2_490_000.0, false, "Cấp sao biểu kiến: 8,1", 21));
+        ds.add(thienTheSau("thien_ha_m84", "Thiên hà M84", "Messier 84 · NGC 4374", "Thiên hà hình thấu kính",
+                "Thiên hà có đĩa nhưng không có nhánh xoắn rõ, nằm trong đám thiên hà Xử Nữ.",
+                "chom_virgo", "M84", 60_000_000.0, false, "Cấp sao biểu kiến: 10,1", 22));
+        ds.add(thienTheSau("dam_may_magellan_lon", "Đám mây Magellan Lớn", "Large Magellanic Cloud · LMC",
+                "Thiên hà vô định hình",
+                "Thiên hà vệ tinh của Ngân Hà, không có hình dạng cân đối. Ở bán cầu Nam có thể thấy nó bằng mắt "
+                        + "thường như một mảng mây sáng.",
+                null, null, 160_000.0, true,
+                "Chòm sao: Kiếm Ngư (Dorado)\nCấp sao biểu kiến: 0,9\nQuan sát ở Việt Nam: Không thấy được, chỉ thấy ở bán cầu Nam", 23));
+        ds.add(thienTheSau("thien_ha_antennae", "Thiên hà Râu (Antennae)", "Antennae Galaxies · NGC 4038/4039",
+                "Cặp thiên hà đang va chạm",
+                "Hai thiên hà đang va chạm, lực hấp dẫn kéo ra hai dải sao dài trông như râu côn trùng.",
+                null, null, 45_000_000.0, false, "Chòm sao: Ô Nha (Corvus)\nCấp sao biểu kiến: 10,3", 24));
+        ds.add(thienTheSau("tinh_van_m78", "Tinh vân M78", "Messier 78 · NGC 2068", "Tinh vân phản xạ",
+                "Đám bụi phản chiếu ánh sáng của các sao trẻ gần đó, nên có màu xanh nhạt. Nằm trong chòm Lạp Hộ.",
+                "chom_orion", "M78", 1_350.0, false, "Cấp sao biểu kiến: 8,3", 25));
+        ds.add(thienTheSau("tinh_van_dau_ngua", "Tinh vân Đầu Ngựa", "Horsehead Nebula · Barnard 33", "Tinh vân tối",
+                "Đám bụi dày che ánh sáng của tinh vân phát xạ phía sau, tạo thành hình đầu ngựa màu đen.",
+                "chom_orion", null, 1_375.0, false, null, 26));
+        ds.add(thienTheSau("dam_may_sao_nhan_ma", "Đám mây sao Nhân Mã", "Small Sagittarius Star Cloud · M24",
+                "Đám mây sao",
+                "Một vùng dày sao của Ngân Hà, nhìn qua khe hở giữa các đám bụi. Không phải cụm sao thật.",
+                "chom_sagittarius", "M24", 10_000.0, true, "Cấp sao biểu kiến: 4,6", 27));
+        ds.add(thienTheSau("nhom_sao_m73", "Nhóm sao M73", "Messier 73 · NGC 6994", "Nhóm sao tình cờ (asterism)",
+                "Bốn ngôi sao trông như nằm gần nhau, nhưng thực ra ở các khoảng cách rất khác nhau và không "
+                        + "liên quan tới nhau.",
+                "chom_aquarius", "M73", null, false,
+                "Cấp sao biểu kiến: 9\nGhi chú: Không có khoảng cách chung vì các sao không cùng một cụm", 28));
+        ds.add(thienTheSau("sao_doi_m40", "Winnecke 4 (M40)", "Messier 40 · Winnecke 4", "Sao đôi quang học",
+                "Hai ngôi sao chỉ tình cờ nằm cùng hướng nhìn từ Trái Đất, không quay quanh nhau.",
+                "chom_ursa_major", "M40", null, false,
+                "Cấp sao biểu kiến: 9,6 và 10,1\nGhi chú: Hai sao ở hai khoảng cách khác nhau", 29));
         return ds;
     }
 
@@ -483,6 +557,25 @@ public final class SeedData {
                 null, null, null, null,
                 "Khoảng 2.500 năm", null,
                 null, null, null, "Lần xuất hiện gần nhất: 1997", 19));
+        // --- Bổ sung ở phiên bản 3: vệ tinh (có parent_id). Khoảng cách tới Mặt Trời lấy theo hành tinh mẹ
+        // nên trong danh sách vệ tinh đứng ngay sau hành tinh của nó. ---
+        SolarBodyEntity matTrang = thienTheHeMatTroi("mat_trang", "Mặt Trăng", "Moon · Luna", SolarBodyEntity.LOAI_VE_TINH,
+                "Vệ tinh tự nhiên của Trái Đất",
+                "Vệ tinh duy nhất của Trái Đất và là thiên thể sáng nhất trên bầu trời đêm. Mặt Trăng luôn quay "
+                        + "một mặt về phía Trái Đất.",
+                null, "Xám", 3474.8, 1.0,
+                "Khoảng 27,3 ngày quanh Trái Đất", "Khoảng 27,3 ngày (bằng chu kỳ quỹ đạo)",
+                null, null, null, "Khoảng cách tới Trái Đất: Khoảng 384.400 km", 20);
+        matTrang.parentId = "trai_dat";
+        ds.add(matTrang);
+        SolarBodyEntity titan = thienTheHeMatTroi("titan", "Titan", "Titan · Saturn VI", SolarBodyEntity.LOAI_VE_TINH,
+                "Vệ tinh lớn nhất của Sao Thổ",
+                "Vệ tinh duy nhất trong Hệ Mặt Trời có bầu khí quyển dày. Trên bề mặt có hồ và sông chứa methane lỏng.",
+                null, "Vàng cam", 5149.5, 9.57,
+                "Khoảng 15,9 ngày quanh Sao Thổ", "Khoảng 15,9 ngày (bằng chu kỳ quỹ đạo)",
+                null, null, null, null, 21);
+        titan.parentId = "sao_tho";
+        ds.add(titan);
         return ds;
     }
 

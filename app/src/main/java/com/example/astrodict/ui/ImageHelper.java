@@ -24,7 +24,7 @@ import java.util.Locale;
  *    ("mercury", "sun"...). Ví dụ tenAnh "mars" → R.drawable.mars.
  * 3. Icon theo loại (BieuTuongThienThe): sao theo quang phổ, hệ sao theo số sao,
  *    sao chổi / tinh vân / cụm sao / thiên hà / tiểu hành tinh theo phân loại.
- * 4. Icon mặc định của danh mục: ic_planet, ic_sao_giong_mat_troi, ic_thien_ha, ic_constellation.
+ * 4. Icon mặc định của danh mục: ic_planet, ic_sao_giong_mat_troi, ic_thien_ha_xoan_oc, ic_constellation.
  * Không tải ảnh từ mạng.
  */
 public final class ImageHelper {
@@ -98,7 +98,7 @@ public final class ImageHelper {
             case HE_MAT_TROI:
                 return R.drawable.ic_planet;
             case THIEN_THE_KHAC:
-                return R.drawable.ic_thien_ha;
+                return R.drawable.ic_thien_ha_xoan_oc;
             case CHOM_SAO:
                 return R.drawable.ic_constellation;
             case SAO:
