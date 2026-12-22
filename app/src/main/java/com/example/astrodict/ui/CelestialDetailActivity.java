@@ -9,6 +9,7 @@ import com.example.astrodict.model.SaoThanhPhan;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
 import android.text.TextUtils;
@@ -119,6 +120,20 @@ public class CelestialDetailActivity extends AppCompatActivity {
         datChuHoacAn(chip, loai);
         chip.setTextColor(mauNhan);
         chip.setBackgroundTintList(ColorStateList.valueOf(BieuTuongThienThe.mauNhanNhat(this, doiTuong.getDanhMuc())));
+        datIconLoai(chip, doiTuong);
+    }
+
+    // Icon loại nhỏ bên trái nhãn loại (hành tinh, deep-sky, sao chổi...). Hành tinh có ảnh thật vẫn
+    // hiện icon loại ở đây, nên icon "đất đá / khí khổng lồ / băng khổng lồ" cũng được dùng.
+    private void datIconLoai(TextView chip, CelestialObject doiTuong) {
+        BieuTuongThienThe.LoaiKhac loaiKhac = BieuTuongThienThe.loaiKhac(doiTuong);
+        Drawable icon = loaiKhac == null ? null : ContextCompat.getDrawable(this, loaiKhac.icon);
+        if (icon != null) {
+            int kichThuoc = Math.round(dp(18));
+            icon.setBounds(0, 0, kichThuoc, kichThuoc);
+            chip.setCompoundDrawablePadding(Math.round(dp(6)));
+        }
+        chip.setCompoundDrawablesRelative(icon, null, null, null);
     }
 
     // ===================== Lưới thông số =====================
