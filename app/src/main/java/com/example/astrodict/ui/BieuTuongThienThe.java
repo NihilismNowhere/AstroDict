@@ -46,13 +46,18 @@ public final class BieuTuongThienThe {
         }
     }
 
-    /** 5 loại thiên thể không phải sao. */
+    /** Các loại thiên thể không phải sao (5 loại ngoài Hệ Mặt Trời + 5 loại trong Hệ Mặt Trời). */
     public enum LoaiKhac {
         SAO_CHOI("Sao chổi", R.drawable.ic_sao_choi),
         TINH_VAN("Tinh vân", R.drawable.ic_tinh_van),
         CUM_SAO("Cụm sao", R.drawable.ic_cum_sao),
         THIEN_HA("Thiên hà", R.drawable.ic_thien_ha),
-        TIEU_HANH_TINH("Tiểu hành tinh", R.drawable.ic_tieu_hanh_tinh);
+        TIEU_HANH_TINH("Tiểu hành tinh", R.drawable.ic_tieu_hanh_tinh),
+        HANH_TINH_DA("Hành tinh đất đá", R.drawable.ic_hanh_tinh_da),
+        HANH_TINH_KHI("Hành tinh khí khổng lồ", R.drawable.ic_hanh_tinh_khi),
+        HANH_TINH_BANG("Hành tinh băng khổng lồ", R.drawable.ic_hanh_tinh_bang),
+        HANH_TINH_LUN("Hành tinh lùn", R.drawable.ic_hanh_tinh_lun),
+        VE_TINH("Vệ tinh", R.drawable.ic_ve_tinh);
 
         public final String ten;
         @DrawableRes
@@ -226,7 +231,22 @@ public final class BieuTuongThienThe {
         if (chu.contains("thiên hà")) {
             return LoaiKhac.THIEN_HA;
         }
-        // Hành tinh, vệ tinh... thuộc Hệ Mặt Trời: không có icon riêng ở đây.
+        // Hệ Mặt Trời: chỉ dùng khi không có ảnh thật (ImageHelper thử ảnh trước), ví dụ Sao Diêm Vương.
+        if (chu.contains("hành tinh lùn")) {
+            return LoaiKhac.HANH_TINH_LUN;
+        }
+        if (chu.contains("vệ tinh")) {
+            return LoaiKhac.VE_TINH;
+        }
+        if (chu.contains("băng khổng lồ")) {
+            return LoaiKhac.HANH_TINH_BANG;
+        }
+        if (chu.contains("khí khổng lồ")) {
+            return LoaiKhac.HANH_TINH_KHI;
+        }
+        if (chu.contains("đất đá")) {
+            return LoaiKhac.HANH_TINH_DA;
+        }
         return doiTuong.getDanhMuc() == Category.THIEN_THE_KHAC ? LoaiKhac.THIEN_HA : null;
     }
 
@@ -234,7 +254,7 @@ public final class BieuTuongThienThe {
 
     /**
      * Đặt icon theo loại cho imageView. Trả về false nếu thiên thể không thuộc loại nào ở trên
-     * (hành tinh, chòm sao): khi đó ImageHelper dùng ảnh riêng hoặc icon mặc định của danh mục.
+     * (chòm sao, thiên thể Hệ Mặt Trời chưa rõ loại): khi đó ImageHelper dùng ảnh riêng hoặc icon mặc định của danh mục.
      */
     public static boolean hienThiIcon(ImageView imageView, CelestialObject doiTuong) {
         if (doiTuong.getDanhMuc() == Category.SAO) {

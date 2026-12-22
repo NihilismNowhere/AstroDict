@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hành tinh đất đá: bề mặt rắn, có hố va chạm -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFC98A5E"
+        android:fillAlpha="0.12"
+        android:pathData="M5.10,24.00a18.90,18.90 0,1 0,37.80,0a18.90,18.90 0,1 0,-37.80,0Z" />
+    <path
+        android:fillColor="#FFC98A5E"
+        android:pathData="M10.00,24.00a14.00,14.00 0,1 0,28.00,0a14.00,14.00 0,1 0,-28.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.35"
+        android:pathData="M10,24a14,14 0,0 0,28,0a10.5,14 0,0 1,-28,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M14.90,19.10a4.20,4.20 0,1 0,8.40,0a4.20,4.20 0,1 0,-8.40,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.22"
+        android:pathData="M16.40,28.00a2.60,2.60 0,1 0,5.20,0a2.60,2.60 0,1 0,-5.20,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.2"
+        android:pathData="M27.00,20.00a2.00,2.00 0,1 0,4.00,0a2.00,2.00 0,1 0,-4.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.2"
+        android:pathData="M26.40,31.00a1.60,1.60 0,1 0,3.20,0a1.60,1.60 0,1 0,-3.20,0Z" />
+</vector>
