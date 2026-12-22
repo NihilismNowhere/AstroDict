@@ -18,7 +18,7 @@ import java.util.List;
  * id phải duy nhất trên TẤT CẢ các bảng thiên thể.
  */
 public final class SeedData {
-    public static final int PHIEN_BAN = 1;
+    public static final int PHIEN_BAN = 2;
 
     private SeedData() {
     }
@@ -68,6 +68,64 @@ public final class SeedData {
                 "Chòm sao hoàng đạo hình con bò, có sao đỏ Aldebaran, cụm sao Tua Rua (M45) "
                         + "và tinh vân Con Cua (M1).",
                 "Tau", "Aldebaran", "Buổi tối tháng 11–3", 10));
+        // --- Bổ sung ở phiên bản 2 ---
+        ds.add(chomSao("chom_lyra", "Thiên Cầm", "Lyra", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao nhỏ hình cây đàn lia, có sao Vega (Chức Nữ) rất sáng. Vega cùng Altair và Deneb tạo thành Tam giác Mùa hè.",
+                "Lyr", "Vega", "Buổi tối tháng 7–9", 11));
+        ds.add(chomSao("chom_aquila", "Thiên Ưng (Đại Bàng)", "Aquila", "Chòm sao xích đạo",
+                "Chòm sao hình đại bàng nằm vắt ngang dải Ngân Hà, có sao Altair, tức Ngưu Lang trong truyện dân gian.",
+                "Aql", "Altair", "Buổi tối tháng 7–10", 12));
+        ds.add(chomSao("chom_cygnus", "Thiên Nga", "Cygnus", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao hình con thiên nga bay dọc dải Ngân Hà. Các sao sáng nhất xếp thành Chữ Thập Phương Bắc.",
+                "Cyg", "Deneb", "Buổi tối tháng 8–10, phía Bắc", 13));
+        ds.add(chomSao("chom_bootes", "Mục Phu (Người Chăn Bò)", "Boötes", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao có hình giống chiếc diều. Kéo dài đường cong của cán gáo Bắc Đẩu sẽ gặp sao Arcturus của chòm này.",
+                "Boo", "Arcturus", "Buổi tối tháng 4–7", 14));
+        ds.add(chomSao("chom_carina", "Thuyền Để (Sống Thuyền)", "Carina", "Chòm sao bầu trời phía Nam",
+                "Chòm sao từng là một phần của chòm Con Thuyền Argo cổ đại, có Canopus, ngôi sao sáng thứ hai bầu trời đêm.",
+                "Car", "Canopus", "Buổi tối tháng 1–3, thấp ở phía Nam", 15));
+        ds.add(chomSao("chom_virgo", "Xử Nữ (Trinh Nữ)", "Virgo", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo lớn nhất, có sao Spica và cụm thiên hà Xử Nữ với hơn một nghìn thiên hà.",
+                "Vir", "Spica", "Buổi tối tháng 4–6", 16));
+        ds.add(chomSao("chom_canis_minor", "Tiểu Khuyển", "Canis Minor", "Chòm sao xích đạo",
+                "Chòm sao nhỏ hình con chó thứ hai của thợ săn Orion. Mắt thường chủ yếu thấy hai sao là Procyon và Gomeisa.",
+                "CMi", "Procyon", "Buổi tối tháng 1–4", 17));
+        ds.add(chomSao("chom_gemini", "Song Tử", "Gemini", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo mang tên cặp song sinh Castor và Pollux, cũng là tên hai sao sáng nhất của chòm.",
+                "Gem", "Pollux", "Buổi tối tháng 1–4", 18));
+        ds.add(chomSao("chom_auriga", "Ngự Phu (Người Đánh Xe)", "Auriga", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao có các sao sáng xếp thành hình ngũ giác, nổi bật nhờ sao Capella màu vàng.",
+                "Aur", "Capella", "Buổi tối tháng 12–3, phía Bắc", 19));
+        ds.add(chomSao("chom_leo", "Sư Tử", "Leo", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo hình sư tử nằm. Phần đầu và bờm tạo thành hình dấu hỏi ngược, với Regulus ở chân dấu hỏi.",
+                "Leo", "Regulus", "Buổi tối tháng 3–5", 20));
+        ds.add(chomSao("chom_piscis_austrinus", "Nam Ngư (Cá Phương Nam)", "Piscis Austrinus", "Chòm sao bầu trời phía Nam",
+                "Chòm sao mờ, chỉ có Fomalhaut là sao sáng nên ngôi sao này trông khá lẻ loi trên bầu trời mùa thu.",
+                "PsA", "Fomalhaut", "Buổi tối tháng 9–11, phía Nam", 21));
+        ds.add(chomSao("chom_ophiuchus", "Xà Phu (Người Giữ Rắn)", "Ophiuchus", "Chòm sao xích đạo",
+                "Chòm sao lớn hình người giữ con rắn. Mặt Trời có đi qua chòm này nhưng nó không thuộc 12 cung hoàng đạo truyền thống.",
+                "Oph", "Rasalhague", "Buổi tối tháng 6–8", 22));
+        ds.add(chomSao("chom_aquarius", "Bảo Bình (Người Mang Nước)", "Aquarius", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo rộng nhưng khá mờ, nằm giữa Ma Kết và Song Ngư.",
+                "Aqr", "Sadalsuud", "Buổi tối tháng 9–11", 23));
+        ds.add(chomSao("chom_sagittarius", "Nhân Mã (Cung Thủ)", "Sagittarius", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo có nhóm sao hình ấm trà. Tâm của dải Ngân Hà nằm theo hướng chòm sao này.",
+                "Sgr", "Kaus Australis", "Buổi tối tháng 7–9, phía Nam", 24));
+        ds.add(chomSao("chom_hercules", "Vũ Tiên", "Hercules", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao lớn thứ năm bầu trời, mang tên người anh hùng Hercules. Bốn sao ở giữa xếp thành hình thang.",
+                "Her", "Kornephoros", "Buổi tối tháng 6–8", 25));
+        ds.add(chomSao("chom_canes_venatici", "Lạp Khuyển (Chó Săn)", "Canes Venatici", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao nhỏ nằm dưới cán gáo Bắc Đẩu, có thiên hà Xoáy Nước (M51).",
+                "CVn", "Cor Caroli", "Buổi tối tháng 4–6, phía Bắc", 26));
+        ds.add(chomSao("chom_triangulum", "Tam Giác", "Triangulum", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao nhỏ gồm ba sao xếp thành tam giác hẹp, có thiên hà Tam Giác (M33).",
+                "Tri", "Beta Trianguli", "Buổi tối tháng 11–1", 27));
+        ds.add(chomSao("chom_cancer", "Cự Giải (Con Cua)", "Cancer", "Chòm sao hoàng đạo",
+                "Chòm sao hoàng đạo mờ nhất, nằm giữa Song Tử và Sư Tử. Ở giữa chòm là cụm sao Tổ Ong (M44).",
+                "Cnc", "Tarf (Beta Cancri)", "Buổi tối tháng 2–4", 28));
+        ds.add(chomSao("chom_vulpecula", "Hồ Ly (Con Cáo)", "Vulpecula", "Chòm sao bầu trời phía Bắc",
+                "Chòm sao mờ nằm giữa Tam giác Mùa hè, có tinh vân Quả Tạ (M27).",
+                "Vul", "Anser", "Buổi tối tháng 7–10", 29));
         return ds;
     }
 
@@ -78,6 +136,15 @@ public final class SeedData {
         ds.add(heSao("he_sirius", "Hệ Sirius", 2, 8.6));
         ds.add(heSao("he_alpha_centauri", "Hệ Alpha Centauri", 3, 4.37));
         ds.add(heSao("he_polaris", "Hệ Polaris", 3, 430.0));
+        // --- Bổ sung ở phiên bản 2 ---
+        ds.add(heSao("he_rigel", "Hệ Rigel", 4, 860.0));
+        ds.add(heSao("he_antares", "Hệ Antares", 2, 550.0));
+        ds.add(heSao("he_spica", "Hệ Spica", 2, 250.0));
+        ds.add(heSao("he_procyon", "Hệ Procyon", 2, 11.46));
+        ds.add(heSao("he_castor", "Hệ Castor", 6, 51.0));
+        ds.add(heSao("he_capella", "Hệ Capella", 4, 42.9));
+        ds.add(heSao("he_regulus", "Hệ Regulus", 4, 79.0));
+        ds.add(heSao("he_fomalhaut", "Hệ Fomalhaut", 3, 25.1));
         return ds;
     }
 
@@ -133,6 +200,95 @@ public final class SeedData {
                         + "Proxima có ít nhất một hành tinh nằm trong vùng có thể có nước lỏng.",
                 "he_alpha_centauri", "chom_centaurus", false, "Proxima Centauri", "M5.5Ve", 11.13, 3042,
                 null, 4.24, 4.24, null, 8));
+        // --- Bổ sung ở phiên bản 2 (5 dòng cuối là sao thành viên, không hiện trong danh sách) ---
+        ds.add(sao("vega", "Chức Nữ (Vega)", "Vega · Alpha Lyrae", "Sao dãy chính loại A",
+                "Ngôi sao sáng nhất chòm Thiên Cầm và là một đỉnh của Tam giác Mùa hè. Vega từng được dùng làm mốc để đo độ sáng của các sao khác.",
+                null, "chom_lyra", true, null, "A0V", 0.03, 9600,
+                "Trắng xanh lam", 25.0, 25.0, null, 9));
+        ds.add(sao("altair", "Ngưu Lang (Altair)", "Altair · Alpha Aquilae", "Sao dãy chính loại A",
+                "Ngôi sao sáng nhất chòm Thiên Ưng, quay rất nhanh nên bị dẹt ở hai cực. Altair là một đỉnh của Tam giác Mùa hè.",
+                null, "chom_aquila", true, null, "A7V", 0.76, 7700,
+                "Trắng", 16.7, 16.7, "Thời gian tự quay một vòng: Khoảng 9 giờ", 10));
+        ds.add(sao("deneb", "Thiên Tân (Deneb)", "Deneb · Alpha Cygni", "Sao siêu khổng lồ trắng xanh",
+                "Ngôi sao ở đuôi chòm Thiên Nga. Deneb ở rất xa nhưng vẫn sáng rõ vì công suất phát sáng cực lớn.",
+                null, "chom_cygnus", true, null, "A2Ia", 1.25, 8500,
+                "Trắng xanh lam", 1400.0, 2600.0, "Ghi chú: Khoảng cách còn nhiều sai số", 11));
+        ds.add(sao("arcturus", "Đại Giác (Arcturus)", "Arcturus · Alpha Boötis", "Sao khổng lồ cam",
+                "Ngôi sao sáng nhất nửa bầu trời phía Bắc, một sao khổng lồ đã dùng hết hydro trong lõi.",
+                null, "chom_bootes", true, null, "K1.5III", -0.05, 4290,
+                "Cam", 36.7, 36.7, null, 12));
+        ds.add(sao("rigel", "Rigel", "Rigel · Beta Orionis", "Hệ nhiều sao",
+                "Ngôi sao xanh trắng ở chân chòm Orion. Sao chính là siêu khổng lồ, có các sao đồng hành mờ hơn nhiều.",
+                "he_rigel", "chom_orion", true, "Rigel A", "B8Ia", 0.13, 12100,
+                "Trắng xanh lam", 860.0, 860.0, null, 13));
+        ds.add(sao("aldebaran", "Aldebaran", "Aldebaran · Alpha Tauri", "Sao khổng lồ cam",
+                "Ngôi sao màu cam đánh dấu mắt của chòm Kim Ngưu. Nó nằm cùng hướng với cụm sao Hyades nhưng gần chúng ta hơn nhiều.",
+                null, "chom_taurus", true, null, "K5III", 0.86, 3900,
+                "Cam", 65.0, 65.0, null, 14));
+        ds.add(sao("antares", "Antares", "Antares · Alpha Scorpii", "Hệ sao đôi",
+                "Sao siêu khổng lồ đỏ ở vị trí trái tim chòm Thiên Yết. Tên Antares nghĩa là \"đối thủ của Sao Hỏa\" vì có màu đỏ tương tự.",
+                "he_antares", "chom_scorpius", true, "Antares A", "M1.5Iab–Ib", 1.06, 3660,
+                "Đỏ cam", 550.0, 550.0, "Độ sáng: Thay đổi nhẹ theo thời gian (sao biến quang)", 15));
+        ds.add(sao("spica", "Spica", "Spica · Alpha Virginis", "Hệ sao đôi",
+                "Hệ gồm hai sao nóng ở rất gần nhau, quay quanh nhau chỉ trong khoảng 4 ngày.",
+                "he_spica", "chom_virgo", true, "Spica A", "B1III–IV", 0.97, 25300,
+                "Xanh lam", 250.0, 250.0, null, 16));
+        ds.add(sao("procyon", "Procyon", "Procyon · Alpha Canis Minoris", "Hệ sao đôi",
+                "Một trong những sao sáng gần chúng ta nhất, gồm sao chính vàng trắng và một sao lùn trắng rất mờ.",
+                "he_procyon", "chom_canis_minor", true, "Procyon A", "F5IV–V", 0.34, 6530,
+                "Vàng trắng", 11.46, 11.46, null, 17));
+        ds.add(sao("pollux", "Pollux", "Pollux · Beta Geminorum", "Sao khổng lồ cam",
+                "Ngôi sao sáng nhất chòm Song Tử và là một trong những sao khổng lồ gần Mặt Trời nhất. Có một hành tinh quay quanh nó.",
+                null, "chom_gemini", true, null, "K0III", 1.14, 4600,
+                "Cam", 33.8, 33.8, null, 18));
+        ds.add(sao("castor", "Castor", "Castor · Alpha Geminorum", "Hệ sáu sao",
+                "Bằng mắt thường chỉ thấy một chấm sáng, nhưng Castor thực ra là hệ sáu sao gồm ba cặp sao đôi.",
+                "he_castor", "chom_gemini", true, "Castor Aa", "A1V", 1.58, 10300,
+                "Trắng", 51.0, 51.0, "Ghi chú: Cấp sao biểu kiến là độ sáng gộp của cả hệ khi nhìn bằng mắt thường", 19));
+        ds.add(sao("capella", "Capella", "Capella · Alpha Aurigae", "Hệ bốn sao",
+                "Ngôi sao vàng sáng nhất chòm Ngự Phu. Hệ gồm một cặp sao khổng lồ vàng và một cặp sao lùn đỏ ở xa hơn.",
+                "he_capella", "chom_auriga", true, "Capella Aa", "K0III", 0.08, 4970,
+                "Vàng", 42.9, 42.9, "Ghi chú: Cấp sao biểu kiến là độ sáng gộp của hai sao khổng lồ", 20));
+        ds.add(sao("regulus", "Regulus", "Regulus · Alpha Leonis", "Hệ bốn sao",
+                "Ngôi sao sáng nhất chòm Sư Tử. Sao chính quay nhanh đến mức phình ra ở xích đạo.",
+                "he_regulus", "chom_leo", true, "Regulus A", "B8IVn", 1.4, 11700,
+                "Trắng xanh lam", 79.0, 79.0, "Ghi chú: Nhiệt độ khác nhau giữa cực và xích đạo do sao quay nhanh", 21));
+        ds.add(sao("fomalhaut", "Bắc Lạc Sư Môn (Fomalhaut)", "Fomalhaut · Alpha Piscis Austrini", "Hệ ba sao",
+                "Ngôi sao trẻ có đĩa bụi rộng bao quanh, đã được kính Hubble và James Webb chụp ảnh.",
+                "he_fomalhaut", "chom_piscis_austrinus", true, "Fomalhaut A", "A3V", 1.16, 8600,
+                "Trắng", 25.1, 25.1, null, 22));
+        ds.add(sao("canopus", "Lão Nhân (Canopus)", "Canopus · Alpha Carinae", "Sao khổng lồ sáng",
+                "Ngôi sao sáng thứ hai bầu trời đêm sau Sirius. Các tàu vũ trụ thường dùng Canopus để định hướng.",
+                null, "chom_carina", true, null, "A9II", -0.74, 7400,
+                "Vàng trắng", 310.0, 310.0, null, 23));
+        ds.add(sao("sao_barnard", "Sao Barnard", "Barnard's Star", "Sao lùn đỏ",
+                "Ngôi sao đơn gần Mặt Trời nhất và là sao di chuyển nhanh nhất trên bầu trời khi nhìn từ Trái Đất. Quá mờ để thấy bằng mắt thường.",
+                null, "chom_ophiuchus", true, null, "M4V", 9.5, 3200,
+                "Đỏ", 5.96, 5.96, null, 24));
+        ds.add(sao("trappist_1", "TRAPPIST-1", "TRAPPIST-1 · 2MASS J23062928-0502285", "Sao lùn đỏ",
+                "Sao lùn đỏ rất nhỏ và mát, có bảy hành tinh đá cỡ Trái Đất. Vài hành tinh trong số đó nằm ở vùng có thể có nước lỏng.",
+                null, "chom_aquarius", true, null, "M8V", 18.8, 2570,
+                "Đỏ", 40.7, 40.7, "Số hành tinh đã biết: 7", 25));
+        ds.add(sao("antares_b", "Antares B", "Antares B · Alpha Scorpii B", "Sao dãy chính loại B",
+                "Sao đồng hành nóng của Antares, bị ánh sáng của sao chính lấn át nên khó quan sát.",
+                "he_antares", "chom_scorpius", false, "Antares B", "B2.5V", 5.5, 18500,
+                null, 550.0, 550.0, null, 26));
+        ds.add(sao("spica_b", "Spica B", "Spica B · Alpha Virginis B", "Sao dãy chính loại B",
+                "Sao nhỏ hơn trong cặp Spica, ở rất gần sao chính.",
+                "he_spica", "chom_virgo", false, "Spica B", "B2V", null, 20900,
+                null, 250.0, 250.0, null, 27));
+        ds.add(sao("procyon_b", "Procyon B", "Procyon B · Alpha Canis Minoris B", "Sao lùn trắng",
+                "Sao lùn trắng quay quanh Procyon A với chu kỳ khoảng 41 năm.",
+                "he_procyon", "chom_canis_minor", false, "Procyon B", "DQZ", 10.7, 7740,
+                null, 11.46, 11.46, null, 28));
+        ds.add(sao("capella_ab", "Capella Ab", "Capella Ab · Alpha Aurigae Ab", "Sao khổng lồ vàng",
+                "Sao khổng lồ thứ hai của hệ Capella, quay quanh Capella Aa với chu kỳ khoảng 104 ngày.",
+                "he_capella", "chom_auriga", false, "Capella Ab", "G1III", null, 5730,
+                null, 42.9, 42.9, null, 29));
+        ds.add(sao("fomalhaut_b_sao", "Fomalhaut B", "Fomalhaut B · TW Piscis Austrini", "Sao dãy chính loại K",
+                "Sao thứ hai của hệ Fomalhaut, nằm cách sao chính gần 1 năm ánh sáng.",
+                "he_fomalhaut", "chom_piscis_austrinus", false, "Fomalhaut B", "K4Ve", 6.48, 4600,
+                null, 24.8, 24.8, null, 30));
         return ds;
     }
 
@@ -156,6 +312,52 @@ public final class SeedData {
                 "Đám mây khí đang giãn nở, là tàn dư của vụ nổ siêu tân tinh được các nhà thiên văn "
                         + "Trung Hoa ghi lại năm 1054. Ở trung tâm có một sao xung quay khoảng 30 vòng mỗi giây.",
                 "chom_taurus", "M1", 6500.0, false, "Năm siêu tân tinh được ghi nhận: 1054", 4));
+        // --- Bổ sung ở phiên bản 2 ---
+        ds.add(thienTheSau("cum_sao_vu_tien", "Cụm sao cầu Vũ Tiên", "Hercules Globular Cluster · M13", "Cụm sao cầu",
+                "Cụm sao cầu sáng nhất bầu trời phía Bắc, chứa vài trăm nghìn ngôi sao già. Năm 1974, đài Arecibo đã gửi một thông điệp vô tuyến về phía cụm này.",
+                "chom_hercules", "M13", 25000.0, null, "Ghi chú: Trời rất tối mới thấy lờ mờ bằng mắt thường", 5));
+        ds.add(thienTheSau("thien_ha_xoay_nuoc", "Thiên hà Xoáy Nước", "Whirlpool Galaxy · M51", "Thiên hà xoắn ốc",
+                "Thiên hà xoắn ốc nhìn chính diện, các nhánh xoắn rất rõ. Nó đang tương tác với một thiên hà nhỏ hơn ở bên cạnh (NGC 5195).",
+                "chom_canes_venatici", "M51", 31000000.0, false, null, 6));
+        ds.add(thienTheSau("tinh_van_chiec_nhan", "Tinh vân Chiếc Nhẫn", "Ring Nebula · M57", "Tinh vân hành tinh",
+                "Lớp khí do một ngôi sao giống Mặt Trời thổi ra vào cuối đời, trông như chiếc nhẫn qua kính thiên văn.",
+                "chom_lyra", "M57", 2570.0, false, null, 7));
+        ds.add(thienTheSau("tinh_van_qua_ta", "Tinh vân Quả Tạ", "Dumbbell Nebula · M27", "Tinh vân hành tinh",
+                "Tinh vân hành tinh đầu tiên được phát hiện (Charles Messier, năm 1764), đủ sáng để thấy bằng ống nhòm.",
+                "chom_vulpecula", "M27", 1360.0, false, null, 8));
+        ds.add(thienTheSau("thien_ha_sombrero", "Thiên hà Mũ Vành Rộng", "Sombrero Galaxy · M104", "Thiên hà xoắn ốc nhìn nghiêng",
+                "Thiên hà có dải bụi tối vắt ngang và phần trung tâm rất sáng, trông giống chiếc mũ sombrero.",
+                "chom_virgo", "M104", 31000000.0, false, null, 9));
+        ds.add(thienTheSau("thien_ha_m87", "Thiên hà M87", "Messier 87 · Virgo A", "Thiên hà elip",
+                "Thiên hà elip khổng lồ ở cụm thiên hà Xử Nữ. Lỗ đen ở tâm M87 là lỗ đen đầu tiên được chụp ảnh, công bố năm 2019.",
+                "chom_virgo", "M87", 53500000.0, false, null, 10));
+        ds.add(thienTheSau("thien_ha_tam_giac", "Thiên hà Tam Giác", "Triangulum Galaxy · M33", "Thiên hà xoắn ốc",
+                "Thiên hà lớn thứ ba trong Nhóm Địa phương, sau Andromeda và Ngân Hà.",
+                "chom_triangulum", "M33", 2730000.0, null, "Ghi chú: Trời rất tối mới thấy lờ mờ bằng mắt thường", 11));
+        ds.add(thienTheSau("tinh_van_dam_pha", "Tinh vân Đầm Phá", "Lagoon Nebula · M8", "Tinh vân phát xạ",
+                "Đám mây khí lớn đang hình thành sao trong chòm Nhân Mã, thấy rõ qua ống nhòm.",
+                "chom_sagittarius", "M8", 4100.0, true, null, 12));
+        ds.add(thienTheSau("tinh_van_omega", "Tinh vân Omega", "Omega Nebula · Swan Nebula · M17", "Tinh vân phát xạ",
+                "Vùng hình thành sao sáng trong chòm Nhân Mã, còn được gọi là tinh vân Thiên Nga vì hình dáng của nó.",
+                "chom_sagittarius", "M17", 5500.0, false, null, 13));
+        ds.add(thienTheSau("cum_sao_to_ong", "Cụm sao Tổ Ong", "Beehive Cluster · Praesepe · M44", "Cụm sao mở",
+                "Cụm sao mở gần Trái Đất, chứa khoảng một nghìn ngôi sao. Người xưa đã nhìn thấy nó như một vệt mờ.",
+                "chom_cancer", "M44", 610.0, true, null, 14));
+        ds.add(thienTheSau("thien_ha_bode", "Thiên hà Bode", "Bode's Galaxy · M81", "Thiên hà xoắn ốc",
+                "Thiên hà xoắn ốc sáng trong chòm Đại Hùng, ở gần thiên hà Điếu Xì Gà (M82).",
+                "chom_ursa_major", "M81", 12000000.0, false, null, 15));
+        ds.add(thienTheSau("thien_ha_xi_ga", "Thiên hà Điếu Xì Gà", "Cigar Galaxy · M82", "Thiên hà bùng phát sao",
+                "Thiên hà nhìn nghiêng có tốc độ sinh sao rất cao do tương tác với thiên hà M81.",
+                "chom_ursa_major", "M82", 12000000.0, false, null, 16));
+        ds.add(thienTheSau("cum_sao_ptolemy", "Cụm sao Ptolemy", "Ptolemy Cluster · M7", "Cụm sao mở",
+                "Cụm sao sáng gần đuôi chòm Thiên Yết, được Ptolemy ghi lại từ thế kỷ 2.",
+                "chom_scorpius", "M7", 980.0, true, null, 17));
+        ds.add(thienTheSau("cum_sao_m4", "Cụm sao cầu M4", "Messier 4 · NGC 6121", "Cụm sao cầu",
+                "Một trong những cụm sao cầu gần Trái Đất nhất, nằm ngay cạnh sao Antares nên dễ tìm.",
+                "chom_scorpius", "M4", 6000.0, false, null, 18));
+        ds.add(thienTheSau("omega_centauri", "Omega Centauri", "Omega Centauri · NGC 5139", "Cụm sao cầu",
+                "Cụm sao cầu lớn nhất của Ngân Hà, chứa khoảng 10 triệu ngôi sao. Có thể nó là phần lõi còn lại của một thiên hà nhỏ.",
+                "chom_centaurus", null, 17000.0, true, null, 19));
         return ds;
     }
 
@@ -226,6 +428,61 @@ public final class SeedData {
                 "~76 năm", null,
                 null, null, null,
                 "Lần xuất hiện gần nhất: 1986\nLần xuất hiện tới: 2061", 10));
+        // --- Bổ sung ở phiên bản 2 ---
+        ds.add(thienTheHeMatTroi("ceres", "Ceres", "Ceres · 1 Ceres", SolarBodyEntity.LOAI_HANH_TINH_LUN,
+                "Hành tinh lùn",
+                "Thiên thể lớn nhất vành đai tiểu hành tinh và là hành tinh lùn gần Mặt Trời nhất. Tàu Dawn đã bay quanh Ceres từ năm 2015 đến 2018.",
+                null, "Xám", 939.0, 2.77,
+                "Khoảng 4,6 năm Trái Đất", "Khoảng 9 giờ 4 phút",
+                0, null, null, null, 11));
+        ds.add(thienTheHeMatTroi("eris", "Eris", "Eris · 136199 Eris", SolarBodyEntity.LOAI_HANH_TINH_LUN,
+                "Hành tinh lùn",
+                "Hành tinh lùn nặng nhất đã biết, kích thước gần bằng Sao Diêm Vương. Việc phát hiện ra Eris là một lý do khiến Sao Diêm Vương được phân loại lại năm 2006.",
+                null, "Trắng xám", 2326.0, 67.9,
+                "Khoảng 559 năm Trái Đất", "Khoảng 15,8 ngày Trái Đất",
+                1, "Dysnomia", null, null, 12));
+        ds.add(thienTheHeMatTroi("haumea", "Haumea", "Haumea · 136108 Haumea", SolarBodyEntity.LOAI_HANH_TINH_LUN,
+                "Hành tinh lùn",
+                "Hành tinh lùn có hình quả trứng dài vì quay rất nhanh. Haumea có hai vệ tinh và một vành đai.",
+                null, "Trắng xám", 1540.0, 43.1,
+                "Khoảng 283 năm Trái Đất", "Khoảng 3,9 giờ",
+                2, "Hiʻiaka, Namaka", null, null, 13));
+        ds.add(thienTheHeMatTroi("makemake", "Makemake", "Makemake · 136472 Makemake", SolarBodyEntity.LOAI_HANH_TINH_LUN,
+                "Hành tinh lùn",
+                "Hành tinh lùn sáng ở vành đai Kuiper, bề mặt phủ băng methane và có màu nâu đỏ.",
+                null, "Nâu đỏ", 1430.0, 45.5,
+                "Khoảng 306 năm Trái Đất", "Khoảng 22,8 giờ (chưa chắc chắn)",
+                1, null, null, null, 14));
+        ds.add(thienTheHeMatTroi("vesta", "Vesta", "Vesta · 4 Vesta", SolarBodyEntity.LOAI_TIEU_HANH_TINH,
+                "Tiểu hành tinh",
+                "Tiểu hành tinh sáng nhất nhìn từ Trái Đất, đôi khi thấy được bằng mắt thường. Tàu Dawn đã bay quanh Vesta năm 2011–2012.",
+                null, "Xám", 525.0, 2.36,
+                "Khoảng 3,6 năm Trái Đất", "Khoảng 5,3 giờ",
+                null, null, null, null, 15));
+        ds.add(thienTheHeMatTroi("pallas", "Pallas", "Pallas · 2 Pallas", SolarBodyEntity.LOAI_TIEU_HANH_TINH,
+                "Tiểu hành tinh",
+                "Tiểu hành tinh thứ hai được phát hiện (năm 1802), có quỹ đạo nghiêng nhiều so với các hành tinh.",
+                null, "Xám", 511.0, 2.77,
+                "Khoảng 4,6 năm Trái Đất", "Khoảng 7,8 giờ",
+                null, null, null, null, 16));
+        ds.add(thienTheHeMatTroi("bennu", "Bennu", "Bennu · 101955 Bennu", SolarBodyEntity.LOAI_TIEU_HANH_TINH,
+                "Tiểu hành tinh gần Trái Đất",
+                "Tiểu hành tinh nhỏ có quỹ đạo gần Trái Đất. Tàu OSIRIS-REx đã lấy mẫu đất đá của Bennu và đưa về Trái Đất năm 2023.",
+                null, "Xám đen", 0.49, 1.13,
+                "Khoảng 437 ngày Trái Đất", "Khoảng 4,3 giờ",
+                null, null, null, null, 17));
+        ds.add(thienTheHeMatTroi("sao_choi_encke", "Sao chổi Encke", "2P/Encke", SolarBodyEntity.LOAI_SAO_CHOI,
+                "Sao chổi chu kỳ ngắn",
+                "Sao chổi có chu kỳ thuộc loại ngắn nhất đã biết. Bụi của nó tạo ra mưa sao băng Taurid vào tháng 10–11.",
+                null, null, null, null,
+                "~3,3 năm", null,
+                null, null, null, null, 18));
+        ds.add(thienTheHeMatTroi("sao_choi_hale_bopp", "Sao chổi Hale-Bopp", "C/1995 O1 (Hale-Bopp)", SolarBodyEntity.LOAI_SAO_CHOI,
+                "Sao chổi chu kỳ dài",
+                "Một trong những sao chổi sáng nhất thế kỷ 20, thấy được bằng mắt thường trong khoảng 18 tháng.",
+                null, null, null, null,
+                "Khoảng 2.500 năm", null,
+                null, null, null, "Lần xuất hiện gần nhất: 1997", 19));
         return ds;
     }
 

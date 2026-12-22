@@ -6,7 +6,7 @@ import androidx.room.ForeignKey;
 import androidx.room.Index;
 
 /**
- * Bảng solar_body: thiên thể trong Hệ Mặt Trời (hành tinh, hành tinh lùn, sao chổi, vệ tinh).
+ * Bảng solar_body: thiên thể trong Hệ Mặt Trời (hành tinh, hành tinh lùn, tiểu hành tinh, sao chổi, vệ tinh).
  * parent_id trỏ tới thiên thể mẹ (ví dụ vệ tinh → hành tinh); null nghĩa là quay quanh Mặt Trời.
  */
 @Entity(tableName = "solar_body",
@@ -18,6 +18,7 @@ public class SolarBodyEntity extends ThienTheEntity {
     public static final String LOAI_HANH_TINH_LUN = "hanh_tinh_lun";
     public static final String LOAI_VE_TINH = "ve_tinh";
     public static final String LOAI_SAO_CHOI = "sao_choi";
+    public static final String LOAI_TIEU_HANH_TINH = "tieu_hanh_tinh";
 
     @ColumnInfo(name = "parent_id")
     public String parentId;
