@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao chổi: nhân sáng và đuôi khí bụi -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FF5FD4C4"
+        android:fillAlpha="0.35"
+        android:pathData="M33,15C24,20 12,30 5,43C14,35 24,27 35,19Z" />
+    <path
+        android:fillColor="#FF8E9BFF"
+        android:fillAlpha="0.3"
+        android:pathData="M31,13C22,15 12,22 6,30C15,25 24,21 33,17Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFE9ECF5"
+        android:strokeAlpha="0.5"
+        android:strokeWidth="1.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M30,18C22,24 14,32 9,39" />
+    <path
+        android:fillColor="#FF5FD4C4"
+        android:fillAlpha="0.22"
+        android:pathData="M26.00,15.00a8.00,8.00 0,1 0,16.00,0a8.00,8.00 0,1 0,-16.00,0Z" />
+    <path
+        android:fillColor="#FFE9FFFB"
+        android:pathData="M29.40,15.00a4.60,4.60 0,1 0,9.20,0a4.60,4.60 0,1 0,-9.20,0Z" />
+</vector>

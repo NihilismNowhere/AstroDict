@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Một ô thông số trên trang chi tiết: icon, nhãn, giá trị, gợi ý giải thích (có thể ẩn). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="0dp"
+    android:layout_height="wrap_content"
+    android:layout_weight="1"
+    android:background="@drawable/bg_tile"
+    android:orientation="vertical"
+    android:padding="14dp">
+
+    <ImageView
+        android:id="@+id/imgIconThongSo"
+        android:layout_width="34dp"
+        android:layout_height="34dp"
+        android:background="@drawable/bg_icon_tile"
+        android:importantForAccessibility="no"
+        android:padding="7dp"
+        tools:src="@drawable/ic_tt_khoang_cach"
+        app:tint="@color/star_gold"
+        tools:backgroundTint="@color/gold_soft" />
+
+    <TextView
+        android:id="@+id/tvNhanThongSo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp"
+        tools:text="Khoảng cách" />
+
+    <TextView
+        android:id="@+id/tvGiaTriThongSo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:textStyle="bold"
+        tools:text="~8,6 năm ánh sáng" />
+
+    <TextView
+        android:id="@+id/tvGoiYThongSo"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/text_hint"
+        android:textSize="11.5sp"
+        android:visibility="gone"
+        tools:text="1 năm ánh sáng ≈ 9.460 tỉ km"
+        tools:visibility="visible" />
+</LinearLayout>

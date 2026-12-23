@@ -50,10 +50,13 @@
             android:paddingBottom="48dp">
 
             <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
                 android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_icon_tile"
+                android:backgroundTint="@color/indigo_soft"
                 android:importantForAccessibility="no"
+                android:padding="24dp"
                 android:src="@drawable/ic_journal"
                 app:tint="@color/star_blue" />
 
@@ -85,9 +88,9 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:text="Viết ghi chép"
-        android:textColor="@color/space_top"
+        android:textColor="@color/on_accent"
         app:backgroundTint="@color/star_gold"
         app:icon="@drawable/ic_add"
-        app:iconTint="@color/space_top" />
+        app:iconTint="@color/on_accent" />
 
 </FrameLayout>

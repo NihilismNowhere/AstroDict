@@ -108,6 +108,7 @@ public class CategoryFragment extends Fragment {
                 tatCaDoiTuong.clear();
                 tatCaDoiTuong.addAll(ketQua);
                 dangTaiDuLieu = false;
+                capNhatSoLuong();
                 capNhatKetQua();
             }
 
@@ -120,6 +121,29 @@ public class CategoryFragment extends Fragment {
                 capNhatKetQua();
             }
         });
+    }
+
+    // Dòng nhỏ "10 thiên thể" dưới tên mỗi danh mục, đếm từ dữ liệu vừa tải.
+    private void capNhatSoLuong() {
+        View view = getView();
+        if (view == null) {
+            return;
+        }
+        int[] dem = new int[Category.values().length];
+        for (CelestialObject doiTuong : tatCaDoiTuong) {
+            if (doiTuong.getDanhMuc() != null) {
+                dem[doiTuong.getDanhMuc().ordinal()]++;
+            }
+        }
+        datSoLuong(view, R.id.tvSoHeMatTroi, dem[Category.HE_MAT_TROI.ordinal()]);
+        datSoLuong(view, R.id.tvSoSao, dem[Category.SAO.ordinal()]);
+        datSoLuong(view, R.id.tvSoThienTheKhac, dem[Category.THIEN_THE_KHAC.ordinal()]);
+        datSoLuong(view, R.id.tvSoChomSao, dem[Category.CHOM_SAO.ordinal()]);
+    }
+
+    private static void datSoLuong(View view, int idChu, int soLuong) {
+        TextView tv = view.findViewById(idChu);
+        tv.setText(soLuong > 0 ? soLuong + " thiên thể" : "Chưa có dữ liệu");
     }
 
     private void capNhatKetQua() {
