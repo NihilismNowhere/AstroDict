@@ -166,12 +166,16 @@ public class CelestialDetailActivity extends AppCompatActivity {
             LinearLayout hang = taoHang(luoi);
             hang.addView(taoO(inflater, hang, oNgan.get(i), mauNhan, mauNen));
             View khoangCach = new View(this);
-            hang.addView(khoangCach, new LinearLayout.LayoutParams(Math.round(dp(10)), 1));
+            // Mọi view trong hàng phải cao MATCH_PARENT: chỉ cần một view cao cố định (ví dụ 1px)
+            // là hàng WRAP_CONTENT lấy chiều cao đó và các ô thông số bị ép mất.
+            hang.addView(khoangCach, new LinearLayout.LayoutParams(
+                    Math.round(dp(10)), ViewGroup.LayoutParams.MATCH_PARENT));
             if (i + 1 < oNgan.size()) {
                 hang.addView(taoO(inflater, hang, oNgan.get(i + 1), mauNhan, mauNen));
             } else {
                 View trong = new View(this); // giữ ô cuối rộng nửa hàng
-                hang.addView(trong, new LinearLayout.LayoutParams(0, 1, 1f));
+                hang.addView(trong, new LinearLayout.LayoutParams(
+                        0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             }
         }
         for (Map.Entry<String, String> dong : oDai) {
