@@ -46,13 +46,41 @@ public final class BieuTuongThienThe {
         }
     }
 
-    /** 5 loại thiên thể không phải sao. */
+    /**
+     * Các loại thiên thể không phải sao: sao chổi, tiểu hành tinh, 5 loại trong Hệ Mặt Trời
+     * và 18 loại deep-sky (theo cột ma_loai của deep_sky_object.csv).
+     */
     public enum LoaiKhac {
         SAO_CHOI("Sao chổi", R.drawable.ic_sao_choi),
-        TINH_VAN("Tinh vân", R.drawable.ic_tinh_van),
-        CUM_SAO("Cụm sao", R.drawable.ic_cum_sao),
-        THIEN_HA("Thiên hà", R.drawable.ic_thien_ha),
-        TIEU_HANH_TINH("Tiểu hành tinh", R.drawable.ic_tieu_hanh_tinh);
+        TIEU_HANH_TINH("Tiểu hành tinh", R.drawable.ic_tieu_hanh_tinh),
+        // Hệ Mặt Trời
+        HANH_TINH_DA("Hành tinh đất đá", R.drawable.ic_hanh_tinh_da),
+        HANH_TINH_KHI("Hành tinh khí khổng lồ", R.drawable.ic_hanh_tinh_khi),
+        HANH_TINH_BANG("Hành tinh băng khổng lồ", R.drawable.ic_hanh_tinh_bang),
+        HANH_TINH_LUN("Hành tinh lùn", R.drawable.ic_hanh_tinh_lun),
+        VE_TINH("Vệ tinh", R.drawable.ic_ve_tinh),
+        // Thiên hà
+        THIEN_HA_XOAN_OC("Thiên hà xoắn ốc", R.drawable.ic_thien_ha_xoan_oc),
+        THIEN_HA_XOAN_OC_THANH("Thiên hà xoắn ốc có thanh ngang", R.drawable.ic_thien_ha_xoan_oc_thanh),
+        THIEN_HA_ELIP("Thiên hà elip", R.drawable.ic_thien_ha_elip),
+        THIEN_HA_ELIP_LUN("Thiên hà elip lùn", R.drawable.ic_thien_ha_elip_lun),
+        THIEN_HA_THAU_KINH("Thiên hà hình thấu kính", R.drawable.ic_thien_ha_thau_kinh),
+        THIEN_HA_VO_DINH_HINH("Thiên hà vô định hình", R.drawable.ic_thien_ha_vo_dinh_hinh),
+        THIEN_HA_BUNG_PHAT("Thiên hà bùng phát sao", R.drawable.ic_thien_ha_bung_phat),
+        THIEN_HA_TUONG_TAC("Cặp thiên hà đang va chạm", R.drawable.ic_thien_ha_tuong_tac),
+        // Cụm sao
+        CUM_SAO_MO("Cụm sao mở", R.drawable.ic_cum_sao_mo),
+        CUM_SAO_CAU("Cụm sao cầu", R.drawable.ic_cum_sao_cau),
+        // Tinh vân
+        TINH_VAN_PHAT_XA("Tinh vân phát xạ", R.drawable.ic_tinh_van_phat_xa),
+        TINH_VAN_PHAN_XA("Tinh vân phản xạ", R.drawable.ic_tinh_van_phan_xa),
+        TINH_VAN_TOI("Tinh vân tối", R.drawable.ic_tinh_van_toi),
+        TINH_VAN_HANH_TINH("Tinh vân hành tinh", R.drawable.ic_tinh_van_hanh_tinh),
+        TAN_DU_SIEU_TAN_TINH("Tàn dư siêu tân tinh", R.drawable.ic_tinh_van_tan_du),
+        // Trường hợp đặc biệt trong danh lục Messier
+        DAM_MAY_SAO("Đám mây sao", R.drawable.ic_dam_may_sao),
+        NHOM_SAO("Nhóm sao tình cờ", R.drawable.ic_nhom_sao),
+        SAO_DOI_QUANG_HOC("Sao đôi quang học", R.drawable.ic_sao_doi_quang_hoc);
 
         public final String ten;
         @DrawableRes
@@ -203,7 +231,11 @@ public final class BieuTuongThienThe {
 
     // ===================== Thiên thể khác =====================
 
-    /** Đọc loại từ phân loại / tên, ví dụ "Thiên hà xoắn ốc" → THIEN_HA, "Tàn dư siêu tân tinh" → TINH_VAN. */
+    /**
+     * Đọc loại từ chữ trong phân loại và tên, ví dụ "Thiên hà xoắn ốc có thanh ngang" → THIEN_HA_XOAN_OC_THANH,
+     * "Tinh vân tối" → TINH_VAN_TOI. Thứ tự kiểm tra quan trọng: cụm từ dài/cụ thể đứng trước cụm từ chung
+     * ("elip lùn" trước "elip", "tinh vân hành tinh" trước "tinh vân").
+     */
     @Nullable
     public static LoaiKhac loaiKhac(CelestialObject doiTuong) {
         if (doiTuong.getDanhMuc() == Category.SAO || doiTuong.getDanhMuc() == Category.CHOM_SAO) {
@@ -217,24 +249,92 @@ public final class BieuTuongThienThe {
         if (chu.contains("tiểu hành tinh")) {
             return LoaiKhac.TIEU_HANH_TINH;
         }
-        if (chu.contains("tinh vân") || chu.contains("tàn dư")) {
-            return LoaiKhac.TINH_VAN;
+        if (doiTuong.getDanhMuc() == Category.THIEN_THE_KHAC) {
+            return loaiThienTheSau(chu);
+        }
+        // Hệ Mặt Trời: chỉ dùng khi không có ảnh thật (ImageHelper thử ảnh trước), ví dụ Sao Diêm Vương.
+        if (chu.contains("hành tinh lùn")) {
+            return LoaiKhac.HANH_TINH_LUN;
+        }
+        if (chu.contains("vệ tinh")) {
+            return LoaiKhac.VE_TINH;
+        }
+        if (chu.contains("băng khổng lồ")) {
+            return LoaiKhac.HANH_TINH_BANG;
+        }
+        if (chu.contains("khí khổng lồ")) {
+            return LoaiKhac.HANH_TINH_KHI;
+        }
+        if (chu.contains("đất đá")) {
+            return LoaiKhac.HANH_TINH_DA;
+        }
+        return null;
+    }
+
+    // Thiên thể sâu (danh mục "Thiên thể khác"). Không khớp loại nào thì dùng icon thiên hà xoắn ốc.
+    private static LoaiKhac loaiThienTheSau(String chu) {
+        if (chu.contains("va chạm") || chu.contains("tương tác")) {
+            return LoaiKhac.THIEN_HA_TUONG_TAC;
+        }
+        if (chu.contains("bùng phát")) {
+            return LoaiKhac.THIEN_HA_BUNG_PHAT;
+        }
+        if (chu.contains("có thanh")) {
+            return LoaiKhac.THIEN_HA_XOAN_OC_THANH;
+        }
+        if (chu.contains("xoắn ốc")) {
+            return LoaiKhac.THIEN_HA_XOAN_OC;
+        }
+        if (chu.contains("elip lùn")) {
+            return LoaiKhac.THIEN_HA_ELIP_LUN;
+        }
+        if (chu.contains("elip")) {
+            return LoaiKhac.THIEN_HA_ELIP;
+        }
+        if (chu.contains("thấu kính")) {
+            return LoaiKhac.THIEN_HA_THAU_KINH;
+        }
+        if (chu.contains("vô định hình")) {
+            return LoaiKhac.THIEN_HA_VO_DINH_HINH;
+        }
+        if (chu.contains("cụm sao cầu")) {
+            return LoaiKhac.CUM_SAO_CAU;
         }
         if (chu.contains("cụm sao")) {
-            return LoaiKhac.CUM_SAO;
+            return LoaiKhac.CUM_SAO_MO;
         }
-        if (chu.contains("thiên hà")) {
-            return LoaiKhac.THIEN_HA;
+        if (chu.contains("tinh vân hành tinh")) {
+            return LoaiKhac.TINH_VAN_HANH_TINH;
         }
-        // Hành tinh, vệ tinh... thuộc Hệ Mặt Trời: không có icon riêng ở đây.
-        return doiTuong.getDanhMuc() == Category.THIEN_THE_KHAC ? LoaiKhac.THIEN_HA : null;
+        if (chu.contains("phản xạ")) {
+            return LoaiKhac.TINH_VAN_PHAN_XA;
+        }
+        if (chu.contains("tinh vân tối")) {
+            return LoaiKhac.TINH_VAN_TOI;
+        }
+        if (chu.contains("tàn dư")) {
+            return LoaiKhac.TAN_DU_SIEU_TAN_TINH;
+        }
+        if (chu.contains("tinh vân")) {
+            return LoaiKhac.TINH_VAN_PHAT_XA;
+        }
+        if (chu.contains("đám mây sao")) {
+            return LoaiKhac.DAM_MAY_SAO;
+        }
+        if (chu.contains("nhóm sao")) {
+            return LoaiKhac.NHOM_SAO;
+        }
+        if (chu.contains("sao đôi")) {
+            return LoaiKhac.SAO_DOI_QUANG_HOC;
+        }
+        return LoaiKhac.THIEN_HA_XOAN_OC;
     }
 
     // ===================== Dùng chung =====================
 
     /**
      * Đặt icon theo loại cho imageView. Trả về false nếu thiên thể không thuộc loại nào ở trên
-     * (hành tinh, chòm sao): khi đó ImageHelper dùng ảnh riêng hoặc icon mặc định của danh mục.
+     * (chòm sao, thiên thể Hệ Mặt Trời chưa rõ loại): khi đó ImageHelper dùng ảnh riêng hoặc icon mặc định của danh mục.
      */
     public static boolean hienThiIcon(ImageView imageView, CelestialObject doiTuong) {
         if (doiTuong.getDanhMuc() == Category.SAO) {

@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thiên hà elip lùn. Vẽ lại từ Figma (frame "Icons · Thiên thể", nhóm Deep-sky). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M66.78,16A24,15 30 1,1 25.22,-8A24,15 30 1,1 66.78,16Z"
+        android:fillColor="#8E9BFF"
+        android:fillAlpha="0.1" />
+    <path
+        android:pathData="M60.72,12.5A17,10 30 1,1 31.28,-4.5A17,10 30 1,1 60.72,12.5Z"
+        android:fillColor="#8E9BFF"
+        android:fillAlpha="0.16" />
+    <path
+        android:pathData="M26,2 C34,8 42,14 46,22"
+        android:strokeColor="#8E9BFF"
+        android:strokeWidth="4.4"
+        android:strokeAlpha="0.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M26,2 C34,8 42,14 46,22"
+        android:strokeColor="#8E9BFF"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.8"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M36,1 C40,5 44,8 47,10"
+        android:strokeColor="#8E9BFF"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.6"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M30.42,23.84A12.15,8.78 -20 1,1 7.58,32.16A12.15,8.78 -20 1,1 30.42,23.84Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.08" />
+    <path
+        android:pathData="M27.46,24.92A9,6.5 -20 1,1 10.54,31.08A9,6.5 -20 1,1 27.46,24.92Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.16" />
+    <path
+        android:pathData="M25.09,25.78A6.48,4.68 -20 1,1 12.91,30.22A6.48,4.68 -20 1,1 25.09,25.78Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.3" />
+    <path
+        android:pathData="M23.06,26.52A4.32,3.12 -20 1,1 14.94,29.48A4.32,3.12 -20 1,1 23.06,26.52Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M21.37,27.14A2.52,1.82 -20 1,1 16.63,28.86A2.52,1.82 -20 1,1 21.37,27.14Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.9" />
+    <path
+        android:pathData="M17.32,28a1.68,1.68 0,1 0,3.36,0a1.68,1.68 0,1 0,-3.36,0Z"
+        android:fillColor="#FFF6E4" />
+</vector>

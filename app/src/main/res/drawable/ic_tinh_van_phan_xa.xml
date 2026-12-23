@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tinh vân phản xạ. Vẽ lại từ Figma (frame "Icons · Thiên thể", nhóm Deep-sky). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M8,34 C10,24 18,18 26,20 C34,22 40,16 42,10 C42,22 36,30 28,31 C20,32 14,38 8,34Z"
+        android:fillColor="#AABFFF"
+        android:fillAlpha="0.22" />
+    <path
+        android:pathData="M12,31 C16,26 22,24 28,26 C33,27 37,22 39,17"
+        android:strokeColor="#AABFFF"
+        android:strokeWidth="1.6"
+        android:strokeAlpha="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M14,35 C20,31 26,32 32,30"
+        android:strokeColor="#AABFFF"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M20,22 C24,18 30,18 34,14"
+        android:strokeColor="#AABFFF"
+        android:strokeWidth="1.2"
+        android:strokeAlpha="0.3"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+    <path
+        android:pathData="M23.6,23a6.4,6.4 0,1 0,12.8,0a6.4,6.4 0,1 0,-12.8,0Z"
+        android:fillColor="#E8F0FF"
+        android:fillAlpha="0.1" />
+    <path
+        android:pathData="M25.36,23a4.64,4.64 0,1 0,9.28,0a4.64,4.64 0,1 0,-9.28,0Z"
+        android:fillColor="#E8F0FF"
+        android:fillAlpha="0.22" />
+    <path
+        android:pathData="M26.8,23a3.2,3.2 0,1 0,6.4,0a3.2,3.2 0,1 0,-6.4,0Z"
+        android:fillColor="#E8F0FF" />
+    <path
+        android:pathData="M27.82,22.04a1.22,1.22 0,1 0,2.44,0a1.22,1.22 0,1 0,-2.44,0Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M30,15v16M22,23h16"
+        android:strokeColor="#E8F0FF"
+        android:strokeWidth="0.9"
+        android:strokeAlpha="0.5"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round" />
+</vector>

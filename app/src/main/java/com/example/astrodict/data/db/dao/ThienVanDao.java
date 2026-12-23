@@ -18,8 +18,11 @@ public interface ThienVanDao {
 
     // ----- Đọc cho 4 danh mục -----
 
-    /** Hệ Mặt Trời: thiên thể quay quanh Mặt Trời, gần trước xa sau; chưa có khoảng cách thì xếp cuối. */
-    @Query("SELECT * FROM solar_body WHERE parent_id IS NULL "
+    /**
+     * Hệ Mặt Trời: gần Mặt Trời trước, xa sau; chưa có khoảng cách thì xếp cuối.
+     * Vệ tinh cũng hiện: khoảng cách của nó bằng hành tinh mẹ và thu_tu lớn hơn nên đứng ngay sau hành tinh đó.
+     */
+    @Query("SELECT * FROM solar_body "
             + "ORDER BY khoang_cach_au IS NULL, khoang_cach_au, thu_tu")
     List<SolarBodyEntity> layThienTheHeMatTroi();
 

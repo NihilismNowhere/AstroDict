@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Thiên hà elip. Vẽ lại từ Figma (frame "Icons · Thiên thể", nhóm Deep-sky). -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:pathData="M42.35,15.44A20.25,14.85 -25 1,1 5.65,32.56A20.25,14.85 -25 1,1 42.35,15.44Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.08" />
+    <path
+        android:pathData="M37.59,17.66A15,11 -25 1,1 10.41,30.34A15,11 -25 1,1 37.59,17.66Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.16" />
+    <path
+        android:pathData="M33.79,19.44A10.8,7.92 -25 1,1 14.21,28.56A10.8,7.92 -25 1,1 33.79,19.44Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.3" />
+    <path
+        android:pathData="M30.53,20.96A7.2,5.28 -25 1,1 17.47,27.04A7.2,5.28 -25 1,1 30.53,20.96Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.55" />
+    <path
+        android:pathData="M27.81,22.23A4.2,3.08 -25 1,1 20.19,25.77A4.2,3.08 -25 1,1 27.81,22.23Z"
+        android:fillColor="#FFD9A0"
+        android:fillAlpha="0.9" />
+    <path
+        android:pathData="M21.6,24a2.4,2.4 0,1 0,4.8,0a2.4,2.4 0,1 0,-4.8,0Z"
+        android:fillColor="#FFF6E4" />
+    <path
+        android:pathData="M38,10a1,1 0,1 0,2,0a1,1 0,1 0,-2,0Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.8" />
+    <path
+        android:pathData="M8.1,38a0.9,0.9 0,1 0,1.8,0a0.9,0.9 0,1 0,-1.8,0Z"
+        android:fillColor="#FFFFFF"
+        android:fillAlpha="0.6" />
+</vector>
