@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
@@ -37,7 +38,10 @@ public class CategoryFragment extends Fragment {
     private ListView lvKetQua;
     private TextView tvKhongTimThay;
     private boolean dangTaiDuLieu = true;
-    private String tuKhoaHienTai = "";
+    // static: chuyển sang tab khác rồi quay lại vẫn còn từ khóa đang tìm.
+    private static String tuKhoaHienTai = "";
+    // Nút Back của điện thoại khi đang tìm kiếm: xóa từ khóa để về 4 mục, thay vì thoát app.
+    private OnBackPressedCallback nutBackKhiTimKiem;
 
     @Nullable
     @Override
@@ -61,6 +65,16 @@ public class CategoryFragment extends Fragment {
                 startActivity(CelestialDetailActivity.createIntent(requireContext(), ketQuaHienThi.get(position))));
 
         SearchView svTimKiem = view.findViewById(R.id.svTimKiem);
+        nutBackKhiTimKiem = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                svTimKiem.setQuery("", false); // Gọi tiếp onQueryTextChange("") ở dưới.
+                svTimKiem.clearFocus();
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), nutBackKhiTimKiem);
+
+        svTimKiem.setQuery(tuKhoaHienTai, false);
         svTimKiem.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -148,6 +162,8 @@ public class CategoryFragment extends Fragment {
 
     private void capNhatKetQua() {
         String tuKhoa = boDau(tuKhoaHienTai.trim());
+
+        nutBackKhiTimKiem.setEnabled(!tuKhoaHienTai.isEmpty());
 
         // Ô tìm kiếm trống: quay về 4 mục.
         if (tuKhoa.isEmpty()) {

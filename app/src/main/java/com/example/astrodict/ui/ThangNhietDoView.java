@@ -55,8 +55,18 @@ public class ThangNhietDoView extends View {
 
     @Override
     protected void onMeasure(int widthMeasureSpec, int heightMeasureSpec) {
-        int cao = Math.round(dp(56));
+        // Dải màu + vạch (dp) + hai dòng chữ (sp), để chữ phóng to vẫn không đè lên nhau.
+        int cao = Math.round(yChuHaiDau() + sp(4));
         super.onMeasure(widthMeasureSpec, MeasureSpec.makeMeasureSpec(cao, MeasureSpec.EXACTLY));
+    }
+
+    // Vị trí (đường chân chữ) của hai dòng chữ: "Mặt Trời", rồi "Mát · đỏ" và "Nóng · xanh".
+    private float yChuMatTroi() {
+        return dp(30) + sp(11);
+    }
+
+    private float yChuHaiDau() {
+        return yChuMatTroi() + sp(15);
     }
 
     @Override
@@ -86,13 +96,13 @@ public class ThangNhietDoView extends View {
                 giuaDai + caoDai / 2 + dp(8), butCham);
         String chuMatTroi = "Mặt Trời";
         butChu.setTextAlign(Paint.Align.CENTER);
-        canvas.drawText(chuMatTroi, xMatTroi, giuaDai + caoDai / 2 + dp(20), butChu);
+        canvas.drawText(chuMatTroi, xMatTroi, yChuMatTroi(), butChu);
 
         // Hai đầu thang.
         butChu.setTextAlign(Paint.Align.LEFT);
-        canvas.drawText("Mát · đỏ", trai - le, dp(52), butChu);
+        canvas.drawText("Mát · đỏ", trai - le, yChuHaiDau(), butChu);
         butChu.setTextAlign(Paint.Align.RIGHT);
-        canvas.drawText("Nóng · xanh", phai + le, dp(52), butChu);
+        canvas.drawText("Nóng · xanh", phai + le, yChuHaiDau(), butChu);
 
         // Chấm đánh dấu ngôi sao này.
         if (nhietDo > 0) {

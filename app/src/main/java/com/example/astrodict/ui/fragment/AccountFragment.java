@@ -39,8 +39,6 @@ public class AccountFragment extends Fragment {
 
         view.findViewById(R.id.btnDangNhap).setOnClickListener(v ->
                 baoDangPhatTrien("Đăng nhập"));
-        view.findViewById(R.id.mucThongBao).setOnClickListener(v ->
-                baoDangPhatTrien("Thông báo sự kiện thiên văn"));
 
         view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v ->
                 new MaterialAlertDialogBuilder(requireContext())
