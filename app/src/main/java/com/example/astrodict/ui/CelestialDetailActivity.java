@@ -6,11 +6,13 @@ import com.example.astrodict.model.Category;
 import com.example.astrodict.model.CelestialObject;
 import com.example.astrodict.model.SaoThanhPhan;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.drawable.Drawable;
 import android.graphics.drawable.GradientDrawable;
+import android.net.Uri;
 import android.os.Bundle;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -38,7 +40,7 @@ import java.util.Set;
 /**
  * Trang chi tiết dùng chung cho mọi thiên thể. Chỉ hiển thị dữ liệu có trong CelestialObject:
  * hero (icon theo loại + quầng sáng), lưới ô thông số có icon, và với sao thêm thang nhiệt độ,
- * thẻ hệ sao kèm sơ đồ quỹ đạo.
+ * thẻ hệ sao kèm sơ đồ quỹ đạo, với chòm sao thêm câu chuyện chòm sao.
  */
 public class CelestialDetailActivity extends AppCompatActivity {
     private static final String EXTRA_DOI_TUONG = "doiTuong";
@@ -84,6 +86,45 @@ public class CelestialDetailActivity extends AppCompatActivity {
         } else {
             tvMoTa.setText(doiTuong.getMoTa());
         }
+        hienThiCauChuyen(doiTuong);
+        findViewById(R.id.btnGuiEmail).setOnClickListener(v -> guiEmail(doiTuong));
+    }
+
+    // ===================== [Chòm sao] Câu chuyện =====================
+
+    private void hienThiCauChuyen(CelestialObject doiTuong) {
+        if (TextUtils.isEmpty(doiTuong.getCauChuyen())) {
+            return; // Khối này mặc định đang ẩn trong layout.
+        }
+        findViewById(R.id.khoiCauChuyen).setVisibility(View.VISIBLE);
+        datChuHoacAn(findViewById(R.id.tvTieuDeCauChuyen), doiTuong.getCauChuyenTieuDe());
+        ((TextView) findViewById(R.id.tvCauChuyen)).setText(doiTuong.getCauChuyen());
+        String nguon = doiTuong.getCauChuyenNguon();
+        datChuHoacAn(findViewById(R.id.tvNguonCauChuyen), TextUtils.isEmpty(nguon) ? null : "Nguồn: " + nguon);
+    }
+
+    // ===================== Gửi email =====================
+
+    // Mở ứng dụng email với nội dung viết sẵn. Người dùng tự nhập người nhận và tự bấm gửi.
+    private void guiEmail(CelestialObject doiTuong) {
+        StringBuilder noiDung = new StringBuilder(doiTuong.getTen()).append("\n\n");
+        if (!TextUtils.isEmpty(doiTuong.getMoTa())) {
+            noiDung.append(doiTuong.getMoTa()).append("\n\n");
+        }
+        for (Map.Entry<String, String> dong : doiTuong.getThongSo().entrySet()) {
+            noiDung.append("- ").append(dong.getKey()).append(": ").append(dong.getValue()).append("\n");
+        }
+        noiDung.append("\nGửi từ ứng dụng AstroDict");
+
+        // "mailto:" để chỉ ứng dụng email mở được, không hiện các app nhắn tin.
+        Intent intent = new Intent(Intent.ACTION_SENDTO, Uri.parse("mailto:"));
+        intent.putExtra(Intent.EXTRA_SUBJECT, "AstroDict: " + doiTuong.getTen());
+        intent.putExtra(Intent.EXTRA_TEXT, noiDung.toString());
+        try {
+            startActivity(intent);
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(this, "Máy chưa có ứng dụng email", Toast.LENGTH_SHORT).show();
+        }
     }
 
     // ===================== Hero =====================
@@ -99,7 +140,7 @@ public class CelestialDetailActivity extends AppCompatActivity {
                 : mauNhan;
         GradientDrawable quang = new GradientDrawable();
         quang.setGradientType(GradientDrawable.RADIAL_GRADIENT);
-        quang.setGradientRadius(dp(120));
+        quang.setGradientRadius(dp(95)); // Nửa chiều cao vùng hero, để quầng sáng không bị cắt cạnh.
         quang.setColors(new int[]{(mauQuang & 0x00FFFFFF) | 0x47000000, mauQuang & 0x00FFFFFF});
         findViewById(R.id.vQuangSang).setBackground(quang);
 
@@ -165,17 +206,14 @@ public class CelestialDetailActivity extends AppCompatActivity {
         for (int i = 0; i < oNgan.size(); i += 2) {
             LinearLayout hang = taoHang(luoi);
             hang.addView(taoO(inflater, hang, oNgan.get(i), mauNhan, mauNen));
-            View khoangCach = new View(this);
-            // Mọi view trong hàng phải cao MATCH_PARENT: chỉ cần một view cao cố định (ví dụ 1px)
-            // là hàng WRAP_CONTENT lấy chiều cao đó và các ô thông số bị ép mất.
-            hang.addView(khoangCach, new LinearLayout.LayoutParams(
-                    Math.round(dp(10)), ViewGroup.LayoutParams.MATCH_PARENT));
+            // Ô cuối bị lẻ thì hàng chỉ có một ô, ô đó tự rộng hết hàng.
             if (i + 1 < oNgan.size()) {
+                View khoangCach = new View(this);
+                // Mọi view trong hàng phải cao MATCH_PARENT: chỉ cần một view cao cố định (ví dụ 1px)
+                // là hàng WRAP_CONTENT lấy chiều cao đó và các ô thông số bị ép mất.
+                hang.addView(khoangCach, new LinearLayout.LayoutParams(
+                        Math.round(dp(10)), ViewGroup.LayoutParams.MATCH_PARENT));
                 hang.addView(taoO(inflater, hang, oNgan.get(i + 1), mauNhan, mauNen));
-            } else {
-                View trong = new View(this); // giữ ô cuối rộng nửa hàng
-                hang.addView(trong, new LinearLayout.LayoutParams(
-                        0, ViewGroup.LayoutParams.MATCH_PARENT, 1f));
             }
         }
         for (Map.Entry<String, String> dong : oDai) {
@@ -260,7 +298,8 @@ public class CelestialDetailActivity extends AppCompatActivity {
 
     private boolean hienThiHeSao(CelestialObject doiTuong) {
         List<SaoThanhPhan> dsSao = doiTuong.getThanhPhanHe();
-        if (dsSao == null || dsSao.isEmpty()) {
+        // 0 = chưa có dữ liệu về hệ sao: không hiện thẻ, vì không thể khẳng định đây là sao đơn.
+        if (dsSao == null || dsSao.isEmpty() || doiTuong.getSoSaoTrongHe() == 0) {
             return false;
         }
         int soSao = Math.max(doiTuong.getSoSaoTrongHe(), dsSao.size());
@@ -286,10 +325,13 @@ public class CelestialDetailActivity extends AppCompatActivity {
         // Danh sách từng sao.
         LinearLayout ds = findViewById(R.id.dsThanhPhan);
         LayoutInflater inflater = LayoutInflater.from(this);
-        for (SaoThanhPhan sao : dsSao) {
+        for (int i = 0; i < dsSao.size(); i++) {
+            SaoThanhPhan sao = dsSao.get(i);
+            // Đánh số 1, 2, 3... trùng với số trong từng chấm trên sơ đồ quỹ đạo.
+            String soThuTu = soSao > 1 ? (i + 1) + ". " : "";
             View dong = inflater.inflate(R.layout.item_thanh_phan_sao, ds, false);
             BieuTuongThienThe.hienThiLoaiSao(dong.findViewById(R.id.imgLoaiSao), sao.getLoaiQuangPho());
-            ((TextView) dong.findViewById(R.id.tvTenThanhPhan)).setText(sao.getTen());
+            ((TextView) dong.findViewById(R.id.tvTenThanhPhan)).setText(soThuTu + sao.getTen());
             ((TextView) dong.findViewById(R.id.tvLoaiThanhPhan)).setText(moTaSao(sao));
             dong.findViewById(R.id.tvVaiTroThanhPhan).setVisibility(
                     sao.isLaSaoChinh() && dsSao.size() > 1 ? View.VISIBLE : View.GONE);
@@ -300,11 +342,7 @@ public class CelestialDetailActivity extends AppCompatActivity {
         SoDoQuyDaoView soDo = findViewById(R.id.soDoQuyDao);
         View chuThich = findViewById(R.id.tvChuThichSoDo);
         if (soSao > 1) {
-            List<String> ten = new ArrayList<>();
-            for (int i = 0; i < mauCham.length; i++) {
-                ten.add(i < dsSao.size() ? sao(dsSao.get(i).getTen()) : "Chưa rõ");
-            }
-            soDo.datHeSao(ten, mauCham);
+            soDo.datHeSao(mauCham);
         } else {
             soDo.setVisibility(View.GONE);
             chuThich.setVisibility(View.GONE);
@@ -320,11 +358,6 @@ public class CelestialDetailActivity extends AppCompatActivity {
             loai = loaiSao != null ? loaiSao.ten : "Ngôi sao";
         }
         return TextUtils.isEmpty(sao.getLoaiQuangPho()) ? loai : loai + " · " + sao.getLoaiQuangPho();
-    }
-
-    // Nhãn trên sơ đồ: giữ nguyên tên, chỉ cắt bớt khi quá dài để không đè lên nhau.
-    private static String sao(String ten) {
-        return ten.length() > 18 ? ten.substring(0, 17) + "…" : ten;
     }
 
     // ===================== Yêu thích =====================

@@ -64,6 +64,11 @@ public class CelestialObject implements Serializable {
     /** Chỉ dùng cho danh mục Sao: các sao của hệ có trong database, sao chính đứng đầu. */
     private ArrayList<SaoThanhPhan> thanhPhanHe = new ArrayList<>();
 
+    /** Chỉ dùng cho chòm sao: câu chuyện chòm sao (tiêu đề, nội dung, nguồn). Có thể null. */
+    private String cauChuyenTieuDe;
+    private String cauChuyen;
+    private String cauChuyenNguon;
+
     // Constructor rỗng: giữ lại cho các thư viện cần tạo đối tượng rồi gán từng trường.
     public CelestialObject() {
     }
@@ -169,6 +174,24 @@ public class CelestialObject implements Serializable {
 
     public void setThanhPhanHe(List<SaoThanhPhan> thanhPhanHe) {
         this.thanhPhanHe = new ArrayList<>(thanhPhanHe);
+    }
+
+    public String getCauChuyenTieuDe() {
+        return cauChuyenTieuDe;
+    }
+
+    public String getCauChuyen() {
+        return cauChuyen;
+    }
+
+    public String getCauChuyenNguon() {
+        return cauChuyenNguon;
+    }
+
+    public void setCauChuyen(String tieuDe, String noiDung, String nguon) {
+        this.cauChuyenTieuDe = tieuDe;
+        this.cauChuyen = noiDung;
+        this.cauChuyenNguon = nguon;
     }
 
     public String getMaIAU() {

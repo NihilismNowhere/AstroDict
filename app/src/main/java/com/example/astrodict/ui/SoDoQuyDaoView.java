@@ -14,19 +14,15 @@ import android.view.View;
 import androidx.annotation.Nullable;
 import androidx.core.content.ContextCompat;
 
-import java.util.ArrayList;
-import java.util.List;
-
 /**
  * Sơ đồ quỹ đạo nhỏ ở cuối thẻ "Hệ sao": sao chính ở giữa, các sao còn lại trên các vòng quỹ đạo
- * lồng nhau. Chỉ là sơ đồ minh họa thứ tự, không theo tỉ lệ khoảng cách hay kích thước.
+ * lồng nhau. Trong mỗi chấm là số thứ tự của sao trong danh sách phía trên. Chỉ là sơ đồ minh họa thứ tự, không theo tỉ lệ khoảng cách hay kích thước.
  */
 public class SoDoQuyDaoView extends View {
     private final Paint butQuyDao = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint butSao = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final Paint butChu = new Paint(Paint.ANTI_ALIAS_FLAG);
     private final RectF hinhElip = new RectF();
-    private final List<String> tenSao = new ArrayList<>();
     private int[] mauSao = new int[0];
 
     // Góc đặt từng sao đồng hành trên quỹ đạo của nó (độ), rải đều cho dễ đọc nhãn.
@@ -42,16 +38,13 @@ public class SoDoQuyDaoView extends View {
         butQuyDao.setStrokeWidth(dp(1));
         butQuyDao.setColor(0x738E9BFF);
         butQuyDao.setPathEffect(new DashPathEffect(new float[]{dp(4), dp(4)}, 0));
-        butChu.setColor(ContextCompat.getColor(context, R.color.text_secondary));
-        butChu.setTextSize(TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 11,
-                getResources().getDisplayMetrics()));
+        butChu.setColor(ContextCompat.getColor(context, R.color.surface_high));
+        butChu.setFakeBoldText(true);
         butChu.setTextAlign(Paint.Align.CENTER);
     }
 
-    /** @param ten tên từng sao (sao chính trước); mau màu tương ứng. Hai mảng cùng độ dài. */
-    public void datHeSao(List<String> ten, int[] mau) {
-        tenSao.clear();
-        tenSao.addAll(ten);
+    /** @param mau màu từng sao, sao chính trước. */
+    public void datHeSao(int[] mau) {
         mauSao = mau.clone();
         requestLayout();
         invalidate();
@@ -83,7 +76,7 @@ public class SoDoQuyDaoView extends View {
         }
 
         // Sao chính ở giữa.
-        veSao(canvas, cx, cy, dp(11), mauSao[0], ten(0), true);
+        veSao(canvas, cx, cy, dp(11), mauSao[0], 1);
 
         // Các sao đồng hành, mỗi sao trên một vòng.
         for (int i = 1; i < soSao; i++) {
@@ -92,15 +85,11 @@ public class SoDoQuyDaoView extends View {
             double goc = Math.toRadians(GOC[(i - 1) % GOC.length]);
             float x = cx + (float) (rx * Math.cos(goc));
             float y = cy + (float) (ry * Math.sin(goc));
-            veSao(canvas, x, y, dp(7), mauSao[i], ten(i), false);
+            veSao(canvas, x, y, dp(7), mauSao[i], i + 1);
         }
     }
 
-    private String ten(int i) {
-        return i < tenSao.size() ? tenSao.get(i) : "";
-    }
-
-    private void veSao(Canvas canvas, float x, float y, float r, int mau, String ten, boolean chinh) {
+    private void veSao(Canvas canvas, float x, float y, float r, int mau, int soThuTu) {
         butSao.setColor(mau);
         butSao.setAlpha(40);
         canvas.drawCircle(x, y, r * 2f, butSao);
@@ -108,9 +97,9 @@ public class SoDoQuyDaoView extends View {
         canvas.drawCircle(x, y, r * 1.4f, butSao);
         butSao.setAlpha(255);
         canvas.drawCircle(x, y, r, butSao);
-        butChu.setFakeBoldText(chinh);
-        butChu.setColor(ContextCompat.getColor(getContext(), chinh ? R.color.text_primary : R.color.text_secondary));
-        canvas.drawText(ten, x, y + r * 2f + dp(10), butChu);
+        // Viết số thứ tự ngay trong chấm, chữ tối trên nền sáng, nên các số không bao giờ đè lên nhau.
+        butChu.setTextSize(r * 1.4f);
+        canvas.drawText(String.valueOf(soThuTu), x, y + butChu.getTextSize() * 0.36f, butChu);
     }
 
     private float dp(float giaTri) {

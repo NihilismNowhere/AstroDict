@@ -250,7 +250,9 @@ public final class BieuTuongThienThe {
             return LoaiKhac.TIEU_HANH_TINH;
         }
         if (doiTuong.getDanhMuc() == Category.THIEN_THE_KHAC) {
-            return loaiThienTheSau(chu);
+            // Chỉ xem phân loại: "Tinh vân Xoắn Ốc" là tên riêng, không phải thiên hà xoắn ốc.
+            return loaiThienTheSau(doiTuong.getPhanLoai() == null
+                    ? chu : doiTuong.getPhanLoai().toLowerCase(Locale.ROOT));
         }
         // Hệ Mặt Trời: chỉ dùng khi không có ảnh thật (ImageHelper thử ảnh trước), ví dụ Sao Diêm Vương.
         if (chu.contains("hành tinh lùn")) {
