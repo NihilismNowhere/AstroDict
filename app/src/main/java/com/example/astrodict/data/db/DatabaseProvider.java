@@ -2,8 +2,13 @@ package com.example.astrodict.data.db;
 
 import com.example.astrodict.data.KetQuaCallback;
 import com.example.astrodict.data.db.dao.ThienVanDao;
+import com.example.astrodict.data.db.entity.ConstellationEntity;
+import com.example.astrodict.data.db.entity.DeepSkyObjectEntity;
 import com.example.astrodict.data.db.entity.FavoriteEntity;
 import com.example.astrodict.data.db.entity.JournalEntryEntity;
+import com.example.astrodict.data.db.entity.SolarBodyEntity;
+import com.example.astrodict.data.db.entity.StarEntity;
+import com.example.astrodict.data.db.entity.StarSystemEntity;
 
 import android.content.Context;
 import android.content.SharedPreferences;
@@ -18,6 +23,8 @@ import org.json.JSONArray;
 import org.json.JSONException;
 import org.json.JSONObject;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Set;
@@ -29,7 +36,7 @@ import java.util.concurrent.Executors;
  * đọc/ghi chạy lần lượt trên MỘT luồng nền, rồi kết quả được gửi về main thread qua callback.
  *
  * Trước công việc đầu tiên, lớp này:
- * 1. Nạp dữ liệu mẫu (SeedData) nếu database còn trống hoặc SeedData.PHIEN_BAN đã tăng.
+ * 1. Nạp dữ liệu từ các file CSV (SeedData) nếu database còn trống hoặc SeedData.PHIEN_BAN đã tăng.
  * 2. Chuyển Yêu thích / Nhật ký cũ lưu trong SharedPreferences sang database (chỉ một lần).
  * Vì chỉ có một luồng nền, màn hình đầu tiên không bao giờ đọc phải database đang trống.
  */
@@ -91,29 +98,37 @@ public final class DatabaseProvider {
     private static AppDatabase layDatabase() {
         if (database == null) {
             database = Room.databaseBuilder(appContext, AppDatabase.class, AppDatabase.TEN_FILE)
-                    // Đang phát triển: đổi version thì xóa database cũ và tạo lại thay vì viết Migration.
-                    .fallbackToDestructiveMigration(true)
+                    // Máy đang có database bản 1 thì thêm cột/bảng mới, không xóa dữ liệu cũ.
+                    .addMigrations(CapNhatDatabase.TU_1_LEN_2)
                     .build();
         }
         return database;
     }
 
-    private static void chuanBiDuLieu(AppDatabase db) {
+    private static void chuanBiDuLieu(AppDatabase db) throws IOException {
         if (daChuanBi) {
             return;
         }
         SharedPreferences prefs = appContext.getSharedPreferences(PREFS, Context.MODE_PRIVATE);
         ThienVanDao dao = db.thienVanDao();
         if (prefs.getInt(KEY_PHIEN_BAN_DU_LIEU, 0) != SeedData.PHIEN_BAN || dao.demThienTheHeMatTroi() == 0) {
-            napDuLieuMau(db);
+            napDuLieu(db);
             prefs.edit().putInt(KEY_PHIEN_BAN_DU_LIEU, SeedData.PHIEN_BAN).commit();
         }
         chuyenDuLieuCu(db, prefs);
         daChuanBi = true;
     }
 
-    // Xóa và nạp lại các bảng thiên văn. Không đụng tới favorite và journal_entry.
-    private static void napDuLieuMau(AppDatabase db) {
+    // Đọc các file CSV trong assets/data rồi xóa và nạp lại các bảng thiên văn.
+    // Không đụng tới favorite, journal_entry và journal_object.
+    private static void napDuLieu(AppDatabase db) throws IOException {
+        // Đọc hết file trước. Nếu file lỗi thì dừng ở đây, database cũ vẫn còn nguyên.
+        List<ConstellationEntity> chomSao = SeedData.chomSao(moFile(SeedData.FILE_CHOM_SAO));
+        List<StarSystemEntity> heSao = SeedData.heSao(moFile(SeedData.FILE_HE_SAO));
+        List<StarEntity> sao = SeedData.sao(moFile(SeedData.FILE_SAO));
+        List<DeepSkyObjectEntity> thienTheSau = SeedData.thienTheSau(moFile(SeedData.FILE_THIEN_THE_SAU));
+        List<SolarBodyEntity> heMatTroi = SeedData.thienTheHeMatTroi(moFile(SeedData.FILE_HE_MAT_TROI));
+
         ThienVanDao dao = db.thienVanDao();
         db.runInTransaction(() -> {
             dao.xoaThienTheHeMatTroi();
@@ -122,13 +137,18 @@ public final class DatabaseProvider {
             dao.xoaHeSao();
             dao.xoaChomSao();
             // Bảng cha trước, bảng con sau để khóa ngoại hợp lệ.
-            dao.themChomSao(SeedData.chomSao());
-            dao.themHeSao(SeedData.heSao());
-            dao.themSao(SeedData.sao());
-            dao.themThienTheSau(SeedData.thienTheSau());
-            dao.themThienTheHeMatTroi(SeedData.thienTheHeMatTroi());
+            dao.themChomSao(chomSao);
+            dao.themHeSao(heSao);
+            dao.themSao(sao);
+            dao.themThienTheSau(thienTheSau);
+            dao.themThienTheHeMatTroi(heMatTroi);
         });
-        Log.i(TAG, "Đã nạp dữ liệu mẫu phiên bản " + SeedData.PHIEN_BAN);
+        Log.i(TAG, "Đã nạp dữ liệu phiên bản " + SeedData.PHIEN_BAN + ": " + sao.size() + " sao, "
+                + thienTheSau.size() + " thiên thể sâu, " + chomSao.size() + " chòm sao");
+    }
+
+    private static InputStream moFile(String tenFile) throws IOException {
+        return appContext.getAssets().open(SeedData.THU_MUC + tenFile);
     }
 
     // Bản cũ lưu Yêu thích (tập id) và Nhật ký (chuỗi JSON) trong SharedPreferences.

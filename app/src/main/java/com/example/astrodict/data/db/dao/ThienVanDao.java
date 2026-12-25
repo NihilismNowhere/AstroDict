@@ -45,6 +45,14 @@ public interface ThienVanDao {
     @Query("SELECT * FROM star_system WHERE id = :id")
     StarSystemEntity layHeSao(String id);
 
+    /** Các sao chính của một chòm sao, sao sáng (cấp sao nhỏ) đứng trước. */
+    @Query("SELECT * FROM star WHERE constellation_id = :chomSaoId AND la_sao_chinh = 1 "
+            + "ORDER BY cap_sao_bieu_kien IS NULL, cap_sao_bieu_kien")
+    List<StarEntity> laySaoCuaChomSao(String chomSaoId);
+
+    @Query("SELECT COUNT(*) FROM deep_sky_object WHERE constellation_id = :chomSaoId")
+    int demThienTheSauCuaChomSao(String chomSaoId);
+
     @Query("SELECT COUNT(*) FROM solar_body")
     int demThienTheHeMatTroi();
 

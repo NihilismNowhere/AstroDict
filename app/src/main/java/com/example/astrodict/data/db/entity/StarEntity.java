@@ -50,6 +50,13 @@ public class StarEntity extends ThienTheEntity {
     @ColumnInfo(name = "khoang_cach_max_nas")
     public Double khoangCachMaxNamAnhSang;
 
+    /** Tọa độ trên bầu trời: xích kinh (0–360 độ) và xích vĩ (−90 đến 90 độ). Có thể null. */
+    @ColumnInfo(name = "ra_do")
+    public Double raDo;
+
+    @ColumnInfo(name = "dec_do")
+    public Double decDo;
+
     /** Thông số khác dạng "Nhãn: giá trị", mỗi dòng một thông số. Có thể null. */
     @ColumnInfo(name = "thong_tin_them")
     public String thongTinThem;
