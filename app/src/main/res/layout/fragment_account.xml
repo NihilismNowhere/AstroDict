@@ -127,14 +127,43 @@
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/btnDangNhap"
+        <LinearLayout
+            android:id="@+id/layoutChuaDangNhap"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginBottom="16dp"
-            android:text="Đăng nhập / Đăng ký"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDangNhap"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginEnd="8dp"
+                android:text="Đăng nhập"
+                android:textColor="@color/on_accent"
+                app:backgroundTint="@color/star_gold" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDangKy"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text="Đăng ký"
+                android:textColor="@color/on_accent"
+                app:backgroundTint="@color/star_blue" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnDangXuat"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:text="Đăng xuất"
             android:textColor="@color/on_accent"
-            app:backgroundTint="@color/star_gold" />
+            app:backgroundTint="@color/star_gold"
+            android:visibility="gone" />
 
         <!-- Các mục cài đặt -->
         <com.google.android.material.card.MaterialCardView

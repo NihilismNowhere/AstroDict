@@ -1,3 +1,7 @@
 <resources>
     <string name="app_name">AstroDict</string>
+    <string name="logged_in_status">Đã đăng nhập: %s</string>
+    <string name="logout">Đăng xuất</string>
+    <string name="login_with_gmail">Đăng nhập bằng Gmail</string>
+    <string name="not_logged_in_status">Chưa đăng nhập · Dữ liệu lưu trên máy</string>
 </resources>

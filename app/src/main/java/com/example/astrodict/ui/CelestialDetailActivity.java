@@ -27,7 +27,6 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
-import androidx.core.content.IntentCompat;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -63,8 +62,8 @@ public class CelestialDetailActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_celestial_detail);
 
-        CelestialObject doiTuong = IntentCompat.getSerializableExtra(
-                getIntent(), EXTRA_DOI_TUONG, CelestialObject.class);
+        @SuppressWarnings("deprecation")
+        CelestialObject doiTuong = (CelestialObject) getIntent().getSerializableExtra(EXTRA_DOI_TUONG);
         if (doiTuong == null || TextUtils.isEmpty(doiTuong.getId())) {
             Toast.makeText(this, "Chưa nhận được dữ liệu thiên thể", Toast.LENGTH_SHORT).show();
             finish();
