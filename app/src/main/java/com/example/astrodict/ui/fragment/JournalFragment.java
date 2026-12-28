@@ -5,12 +5,18 @@ import com.example.astrodict.adapter.JournalAdapter;
 import com.example.astrodict.data.JournalStore;
 import com.example.astrodict.model.JournalEntry;
 
+import com.example.astrodict.ui.NhatKyForm;
+import android.content.Intent;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.widget.*;
+import androidx.activity.result.ActivityResultLauncher;
+import androidx.activity.result.contract.ActivityResultContracts;
+import org.json.JSONObject;
 import android.os.Bundle;
-import android.text.TextUtils;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ListView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -18,7 +24,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.textfield.TextInputEditText;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -27,7 +32,21 @@ import java.util.List;
 public class JournalFragment extends Fragment {
 
     private final List<JournalEntry> dsGhiChep = new ArrayList<>();
+    private final List<JournalEntry> tatCa = new ArrayList<>();
     private JournalAdapter adapter;
+    private EditText edtTim;
+    private Spinner spLoai;
+    private CheckBox cbThich;
+    private TextView tvThongKe, tvTrong;
+    private String ngayLoc = "";
+    private NhatKyForm form;
+    private final ActivityResultLauncher<String[]> chonAnh =
+            registerForActivityResult(new ActivityResultContracts.OpenDocument(), uri -> {
+                if (uri == null || form == null) return;
+                requireContext().getContentResolver()
+                        .takePersistableUriPermission(uri, Intent.FLAG_GRANT_READ_URI_PERMISSION);
+                form.datAnh(uri);
+            });
     private ListView lvNhatKy;
     private View layoutTrong;
 
@@ -54,7 +73,7 @@ public class JournalFragment extends Fragment {
             }
             JournalEntry ghiChep = dsGhiChep.get(position);
             if (ghiChep != null) {
-                moHopThoaiSua(ghiChep);
+                xemChiTiet(ghiChep);
             }
         });
 
@@ -70,7 +89,36 @@ public class JournalFragment extends Fragment {
             return true;
         });
 
-        view.findViewById(R.id.fabThemNhatKy).setOnClickListener(v -> moHopThoaiViet());
+        edtTim = view.findViewById(R.id.edtTim);
+        spLoai = view.findViewById(R.id.spLoai);
+        cbThich = view.findViewById(R.id.cbThich);
+        tvThongKe = view.findViewById(R.id.tvThongKe);
+        tvTrong = view.findViewById(R.id.tvTrong);
+        spLoai.setAdapter(new ArrayAdapter<>(requireContext(), android.R.layout.simple_spinner_dropdown_item,
+                ("Mọi loại|" + NhatKyForm.LOAI).split("\\|")));
+        spLoai.setOnItemSelectedListener(new AdapterView.OnItemSelectedListener() {
+            public void onItemSelected(AdapterView<?> p, View v, int i, long id) { loc(); }
+            public void onNothingSelected(AdapterView<?> p) { }
+        });
+        edtTim.addTextChangedListener(new TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) { }
+            public void onTextChanged(CharSequence s, int a, int b, int c) { loc(); }
+            public void afterTextChanged(Editable e) { }
+        });
+        cbThich.setOnCheckedChangeListener((b, c) -> loc());
+        Button btNgay = view.findViewById(R.id.btNgay);
+        btNgay.setOnClickListener(v -> NhatKyForm.chonNgay(requireContext(), s -> {
+            ngayLoc = s;
+            btNgay.setText(s);
+            loc();
+        }));
+        btNgay.setOnLongClickListener(v -> {
+            ngayLoc = "";
+            btNgay.setText("Mọi ngày");
+            loc();
+            return true;
+        });
+        view.findViewById(R.id.fabThemNhatKy).setOnClickListener(v -> moForm(null));
         taiDanhSach();
     }
 
@@ -86,95 +134,46 @@ public class JournalFragment extends Fragment {
             if (!isAdded() || getView() == null) {
                 return;
             }
-            dsGhiChep.clear();
-            if (ds != null && !ds.isEmpty()) {
-                dsGhiChep.addAll(ds);
-            }
-            adapter.notifyDataSetChanged();
-            boolean coDuLieu = !dsGhiChep.isEmpty();
-            lvNhatKy.setVisibility(coDuLieu ? View.VISIBLE : View.GONE);
-            layoutTrong.setVisibility(coDuLieu ? View.GONE : View.VISIBLE);
+            tatCa.clear();
+            if (ds != null) tatCa.addAll(ds);
+            loc();
         });
     }
 
-    private void moHopThoaiViet() {
-        View noiDungHopThoai = LayoutInflater.from(requireContext())
-                .inflate(R.layout.dialog_journal_entry, null, false);
-        TextInputEditText edtTieuDe = noiDungHopThoai.findViewById(R.id.edtTieuDe);
-        TextInputEditText edtNoiDung = noiDungHopThoai.findViewById(R.id.edtNoiDung);
-
-        new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Ghi chép mới")
-                .setView(noiDungHopThoai)
-                .setNegativeButton("Hủy", null)
-                .setPositiveButton("Lưu", (dialog, which) -> {
-                    String tieuDe = edtTieuDe != null && edtTieuDe.getText() != null
-                            ? edtTieuDe.getText().toString().trim() : "";
-                    String noiDung = edtNoiDung != null && edtNoiDung.getText() != null
-                            ? edtNoiDung.getText().toString().trim() : "";
-                    if (TextUtils.isEmpty(tieuDe) && TextUtils.isEmpty(noiDung)) {
-                        Toast.makeText(requireContext(), "Ghi chép đang trống nên chưa lưu", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    if (TextUtils.isEmpty(tieuDe)) {
-                        tieuDe = "Quan sát không tên";
-                    }
-                    JournalStore.add(requireContext(), tieuDe, noiDung, idMoi -> {
-                        if (isAdded() && getView() != null) {
-                            Toast.makeText(requireContext(), "Đã lưu ghi chép", Toast.LENGTH_SHORT).show();
-                            taiDanhSach();
-                        }
-                    });
-                })
-                .show();
+    private void loc() {
+        String tu = edtTim.getText().toString().trim().toLowerCase();
+        String loai = spLoai.getSelectedItemPosition() == 0 ? "" : spLoai.getSelectedItem().toString();
+        dsGhiChep.clear();
+        int thich = 0;
+        for (JournalEntry g : tatCa) {
+            if (g.yeuThich) thich++;
+            JSONObject o = NhatKyForm.doc(g);
+            if (o.optString("thienThe").toLowerCase().contains(tu)
+                    && (loai.isEmpty() || loai.equals(o.optString("loai")))
+                    && (ngayLoc.isEmpty() || ngayLoc.equals(NhatKyForm.ngay(g.getThoiGian())))
+                    && (!cbThich.isChecked() || g.yeuThich)) dsGhiChep.add(g);
+        }
+        adapter.notifyDataSetChanged();
+        tvThongKe.setText("Tổng " + tatCa.size() + " lần quan sát, " + thich + " yêu thích. Đang hiện " + dsGhiChep.size() + ".");
+        lvNhatKy.setVisibility(dsGhiChep.isEmpty() ? View.GONE : View.VISIBLE);
+        layoutTrong.setVisibility(dsGhiChep.isEmpty() ? View.VISIBLE : View.GONE);
+        tvTrong.setText(tatCa.isEmpty() ? "Chưa có ghi chép nào" : "Không có nhật ký phù hợp");
     }
 
-    private void moHopThoaiSua(JournalEntry ghiChep) {
-        View noiDungHopThoai = LayoutInflater.from(requireContext())
-                .inflate(R.layout.dialog_journal_entry, null, false);
-        TextInputEditText edtTieuDe = noiDungHopThoai.findViewById(R.id.edtTieuDe);
-        TextInputEditText edtNoiDung = noiDungHopThoai.findViewById(R.id.edtNoiDung);
+    private void moForm(@Nullable JournalEntry cu) {
+        form = new NhatKyForm(requireContext(), cu, () -> chonAnh.launch(new String[]{"image/*"}));
+        form.hien(g -> JournalStore.save(requireContext(), g, x -> taiDanhSach()));
+    }
 
-        if (edtTieuDe != null) {
-            edtTieuDe.setText(ghiChep.getTieuDe());
-        }
-        if (edtNoiDung != null) {
-            edtNoiDung.setText(ghiChep.getNoiDung());
-        }
-
+    private void xemChiTiet(JournalEntry g) {
         new MaterialAlertDialogBuilder(requireContext())
-                .setTitle("Sửa ghi chép")
-                .setView(noiDungHopThoai)
-                .setNegativeButton("Hủy", null)
-                .setNeutralButton("Xóa", (dialog, which) -> xacNhanXoa(ghiChep))
-                .setPositiveButton("Lưu", (dialog, which) -> {
-                    String tieuDe = edtTieuDe != null && edtTieuDe.getText() != null
-                            ? edtTieuDe.getText().toString().trim() : "";
-                    String noiDung = edtNoiDung != null && edtNoiDung.getText() != null
-                            ? edtNoiDung.getText().toString().trim() : "";
-
-                    if (TextUtils.isEmpty(tieuDe) && TextUtils.isEmpty(noiDung)) {
-                        Toast.makeText(requireContext(), "Ghi chép đang trống nên chưa lưu", Toast.LENGTH_SHORT).show();
-                        return;
-                    }
-                    if (TextUtils.isEmpty(tieuDe)) {
-                        tieuDe = "Quan sát không tên";
-                    }
-
-                    JournalEntry ghiChepCapNhat = new JournalEntry(
-                            ghiChep.getId(),
-                            tieuDe,
-                            noiDung,
-                            ghiChep.getThoiGian(),
-                            ghiChep.getObjectId()
-                    );
-
-                    JournalStore.update(requireContext(), ghiChepCapNhat, unused -> {
-                        if (isAdded() && getView() != null) {
-                            Toast.makeText(requireContext(), "Đã cập nhật ghi chép", Toast.LENGTH_SHORT).show();
-                            taiDanhSach();
-                        }
-                    });
+                .setTitle(g.getTieuDe())
+                .setView(NhatKyForm.chiTiet(requireContext(), g))
+                .setPositiveButton("Sửa", (d, w) -> moForm(g))
+                .setNegativeButton("Xóa", (d, w) -> xacNhanXoa(g))
+                .setNeutralButton(g.yeuThich ? "Bỏ yêu thích" : "Yêu thích", (d, w) -> {
+                    g.yeuThich = !g.yeuThich;
+                    JournalStore.save(requireContext(), g, x -> taiDanhSach());
                 })
                 .show();
     }

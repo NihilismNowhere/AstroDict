@@ -99,7 +99,7 @@ public final class DatabaseProvider {
         if (database == null) {
             database = Room.databaseBuilder(appContext, AppDatabase.class, AppDatabase.TEN_FILE)
                     // Máy đang có database bản 1 thì thêm cột/bảng mới, không xóa dữ liệu cũ.
-                    .addMigrations(CapNhatDatabase.TU_1_LEN_2)
+                    .addMigrations(CapNhatDatabase.TU_1_LEN_2, CapNhatDatabase.TU_2_LEN_3)
                     .build();
         }
         return database;

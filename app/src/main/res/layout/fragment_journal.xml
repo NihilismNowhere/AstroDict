@@ -27,6 +27,14 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
+        <EditText android:id="@+id/edtTim" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Tìm theo tên thiên thể" android:inputType="text" android:minHeight="48dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+            <Spinner android:id="@+id/spLoai" android:layout_width="0dp" android:layout_height="48dp" android:layout_weight="1" />
+            <Button android:id="@+id/btNgay" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Mọi ngày" android:tooltipText="Nhấn giữ để bỏ lọc ngày" />
+            <CheckBox android:id="@+id/cbThich" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="★" />
+        </LinearLayout>
+        <TextView android:id="@+id/tvThongKe" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginBottom="8dp" android:textColor="@color/text_secondary" />
+
         <ListView
             android:id="@+id/lvNhatKy"
             android:layout_width="match_parent"
@@ -61,6 +69,7 @@
                 app:tint="@color/star_blue" />
 
             <TextView
+                android:id="@+id/tvTrong"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="Chưa có ghi chép nào"

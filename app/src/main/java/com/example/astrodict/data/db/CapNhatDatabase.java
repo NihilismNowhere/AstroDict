@@ -14,6 +14,14 @@ final class CapNhatDatabase {
     private CapNhatDatabase() {
     }
 
+    static final Migration TU_2_LEN_3 = new Migration(2, 3) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("ALTER TABLE journal_entry ADD COLUMN chi_tiet TEXT");
+            db.execSQL("ALTER TABLE journal_entry ADD COLUMN yeu_thich INTEGER NOT NULL DEFAULT 0");
+        }
+    };
+
     static final Migration TU_1_LEN_2 = new Migration(1, 2) {
         @Override
         public void migrate(@NonNull SupportSQLiteDatabase db) {

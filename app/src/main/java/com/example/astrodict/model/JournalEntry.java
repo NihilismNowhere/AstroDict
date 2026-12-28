@@ -19,6 +19,9 @@ public class JournalEntry {
         this.objectId = objectId;
     }
 
+    public String chiTiet;
+    public boolean yeuThich;
+
     public long getId() {
         return id;
     }

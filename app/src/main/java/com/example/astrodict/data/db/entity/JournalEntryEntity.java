@@ -25,4 +25,10 @@ public class JournalEntryEntity {
     /** Id thiên thể mà ghi chép nói tới (để dành cho sau này), có thể null. */
     @ColumnInfo(name = "object_id")
     public String objectId;
+
+    @ColumnInfo(name = "chi_tiet")
+    public String chiTiet; // JSON các trường của form
+
+    @ColumnInfo(name = "yeu_thich")
+    public boolean yeuThich;
 }

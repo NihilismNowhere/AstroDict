@@ -30,7 +30,7 @@ import androidx.room.RoomDatabase;
         FavoriteEntity.class,
         JournalEntryEntity.class,
         JournalObjectEntity.class
-}, version = 2, exportSchema = false)
+}, version = 3, exportSchema = false)
 public abstract class AppDatabase extends RoomDatabase {
     public static final String TEN_FILE = "astrodict.db";
 

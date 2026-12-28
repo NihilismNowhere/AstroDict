@@ -31,30 +31,19 @@ public final class JournalStore {
         }, callback);
     }
 
-    // Callback nhận id của ghi chép vừa tạo.
-    public static void add(Context context, String tieuDe, String noiDung,
-                           @Nullable KetQuaCallback<Long> callback) {
+    // id = 0 là thêm mới, khác 0 là cập nhật.
+    public static void save(Context context, JournalEntry g, KetQuaCallback<Void> callback) {
         DatabaseProvider.khoiTao(context);
         DatabaseProvider.chay(db -> {
             JournalEntryEntity e = new JournalEntryEntity();
-            e.tieuDe = tieuDe;
-            e.noiDung = noiDung;
-            e.thoiGian = System.currentTimeMillis();
-            return db.journalDao().them(e);
-        }, callback);
-    }
-
-    // Sửa tiêu đề và nội dung của một ghi chép (giữ nguyên thời gian tạo).
-    public static void update(Context context, JournalEntry ghiChep, @Nullable KetQuaCallback<Void> callback) {
-        DatabaseProvider.khoiTao(context);
-        DatabaseProvider.chay(db -> {
-            JournalEntryEntity e = new JournalEntryEntity();
-            e.id = ghiChep.getId();
-            e.tieuDe = ghiChep.getTieuDe();
-            e.noiDung = ghiChep.getNoiDung();
-            e.thoiGian = ghiChep.getThoiGian();
-            e.objectId = ghiChep.getObjectId();
-            db.journalDao().capNhat(e);
+            e.id = g.getId();
+            e.tieuDe = g.getTieuDe();
+            e.noiDung = g.getNoiDung();
+            e.thoiGian = g.getThoiGian();
+            e.objectId = g.getObjectId();
+            e.chiTiet = g.chiTiet;
+            e.yeuThich = g.yeuThich;
+            if (e.id == 0) db.journalDao().them(e); else db.journalDao().capNhat(e);
             return null;
         }, callback);
     }
@@ -81,6 +70,9 @@ public final class JournalStore {
     }
 
     private static JournalEntry tuEntity(JournalEntryEntity e) {
-        return new JournalEntry(e.id, e.tieuDe, e.noiDung, e.thoiGian, e.objectId);
+        JournalEntry g = new JournalEntry(e.id, e.tieuDe, e.noiDung, e.thoiGian, e.objectId);
+        g.chiTiet = e.chiTiet;
+        g.yeuThich = e.yeuThich;
+        return g;
     }
 }

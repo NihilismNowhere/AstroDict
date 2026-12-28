@@ -39,7 +39,7 @@ public class JournalAdapter extends ArrayAdapter<JournalEntry> {
             TextView tvNoiDung = convertView.findViewById(R.id.tvNoiDungNhatKy);
 
             if (tvTieuDe != null) {
-                tvTieuDe.setText(ghiChep.getTieuDe() != null ? ghiChep.getTieuDe() : "");
+                tvTieuDe.setText((ghiChep.yeuThich ? "★ " : "") + (ghiChep.getTieuDe() != null ? ghiChep.getTieuDe() : ""));
             }
             if (tvThoiGian != null) {
                 tvThoiGian.setText(dinhDang.format(new Date(ghiChep.getThoiGian())));
