@@ -1,6 +1,7 @@
 package com.example.astrodict.data.db.dao;
 
 import com.example.astrodict.data.db.entity.JournalEntryEntity;
+import com.example.astrodict.data.db.entity.JournalObjectEntity;
 
 import androidx.room.Dao;
 import androidx.room.Insert;
@@ -21,6 +22,15 @@ public interface JournalDao {
 
     @Insert
     void themNhieu(List<JournalEntryEntity> ds);
+
+    @Insert
+    void themLienKet(List<JournalObjectEntity> ds);
+
+    @Query("SELECT object_id FROM journal_object WHERE entry_id = :entryId")
+    List<String> layThienThe(long entryId);
+
+    @Query("DELETE FROM journal_object WHERE entry_id = :entryId")
+    void xoaLienKet(long entryId);
 
     @Update
     void capNhat(JournalEntryEntity ghiChep);

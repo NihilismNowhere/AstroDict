@@ -39,10 +39,10 @@ public class JournalAdapter extends ArrayAdapter<JournalEntry> {
             TextView tvNoiDung = convertView.findViewById(R.id.tvNoiDungNhatKy);
 
             if (tvTieuDe != null) {
-                tvTieuDe.setText((ghiChep.yeuThich ? "★ " : "") + (ghiChep.getTieuDe() != null ? ghiChep.getTieuDe() : ""));
+                tvTieuDe.setText(ghiChep.getTieuDe() != null ? ghiChep.getTieuDe() : "");
             }
             if (tvThoiGian != null) {
-                tvThoiGian.setText(dinhDang.format(new Date(ghiChep.getThoiGian())));
+                tvThoiGian.setText(ghiChep.getNgayQuanSat() != null && !ghiChep.getNgayQuanSat().isEmpty() ? "Ngày quan sát: " + ghiChep.getNgayQuanSat() : dinhDang.format(new Date(ghiChep.getThoiGian())));
             }
             if (tvNoiDung != null) {
                 tvNoiDung.setText(ghiChep.getNoiDung() != null ? ghiChep.getNoiDung() : "");

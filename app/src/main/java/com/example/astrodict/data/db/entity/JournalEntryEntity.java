@@ -26,9 +26,9 @@ public class JournalEntryEntity {
     @ColumnInfo(name = "object_id")
     public String objectId;
 
-    @ColumnInfo(name = "chi_tiet")
-    public String chiTiet; // JSON các trường của form
+    @ColumnInfo(name = "ngay_quan_sat", defaultValue = "''")
+    public String ngayQuanSat;
 
-    @ColumnInfo(name = "yeu_thich")
-    public boolean yeuThich;
+    @ColumnInfo(name = "anh_uri")
+    public String anhUri;
 }

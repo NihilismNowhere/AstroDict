@@ -192,6 +192,8 @@ public final class DatabaseProvider {
                 ghiChep.tieuDe = o.optString("tieuDe");
                 ghiChep.noiDung = o.optString("noiDung");
                 ghiChep.thoiGian = o.optLong("thoiGian");
+                ghiChep.ngayQuanSat = new java.text.SimpleDateFormat("dd/MM/yyyy", java.util.Locale.getDefault())
+                        .format(new java.util.Date(ghiChep.thoiGian));
                 ds.add(ghiChep);
             }
         } catch (JSONException e) {
