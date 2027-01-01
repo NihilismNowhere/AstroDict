@@ -195,7 +195,7 @@ public class CategoryFragment extends Fragment {
     }
 
     // Bỏ dấu tiếng Việt và viết thường, để gõ "sao hoa" vẫn tìm được "Sao Hỏa".
-    private static String boDau(String chuoi) {
+    static String boDau(String chuoi) {
         String khongDau = Normalizer.normalize(chuoi, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .replace('đ', 'd')

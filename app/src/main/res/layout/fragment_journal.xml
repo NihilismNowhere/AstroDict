@@ -27,6 +27,35 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/theTimNhatKy"
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/svTimNhatKy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconifiedByDefault="false"
+                app:queryBackground="@android:color/transparent"
+                app:searchIcon="@drawable/ic_search"
+                app:queryHint="Tìm trong nhật ký..." />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvKhongTimThayNhatKy"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:paddingTop="32dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
         <ListView
             android:id="@+id/lvNhatKy"
             android:layout_width="match_parent"
