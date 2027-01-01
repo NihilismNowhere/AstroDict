@@ -25,4 +25,10 @@ public class JournalEntryEntity {
     /** Id thiên thể mà ghi chép nói tới (để dành cho sau này), có thể null. */
     @ColumnInfo(name = "object_id")
     public String objectId;
+
+    @ColumnInfo(name = "ngay_quan_sat", defaultValue = "''")
+    public String ngayQuanSat;
+
+    @ColumnInfo(name = "anh_uri")
+    public String anhUri;
 }

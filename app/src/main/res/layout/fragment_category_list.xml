@@ -36,6 +36,18 @@
             android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" />
     </LinearLayout>
 
+    <!-- Hộp chọn (combobox) để lọc danh sách; CategoryListFragment điền các lựa chọn. -->
+    <Spinner
+        android:id="@+id/spLoc"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_hop_chon"
+        android:contentDescription="Lọc danh sách"
+        android:popupBackground="@color/surface_high" />
+
     <ListView
         android:id="@+id/lvDoiTuong"
         android:layout_width="match_parent"

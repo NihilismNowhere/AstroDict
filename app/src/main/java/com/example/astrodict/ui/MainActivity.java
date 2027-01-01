@@ -7,11 +7,13 @@ import com.example.astrodict.ui.fragment.JournalFragment;
 
 import com.example.astrodict.R;
 
+import android.graphics.Color;
 import android.os.Bundle;
 import android.view.View;
 
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
+import androidx.activity.SystemBarStyle;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
@@ -21,19 +23,26 @@ import androidx.fragment.app.Fragment;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 public class MainActivity extends AppCompatActivity {
+    private boolean banPhimDangMo;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
+        // App chỉ có giao diện tối: luôn dùng chữ/icon trắng trên thanh trạng thái, kể cả khi máy để chế độ sáng.
+        EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT), SystemBarStyle.dark(Color.TRANSPARENT));
         setContentView(R.layout.activity_main);
+        BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
-            v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
+            Insets banPhim = insets.getInsets(WindowInsetsCompat.Type.ime());
+            // Khi bàn phím mở, chừa chỗ cho bàn phím để không che mất kết quả tìm kiếm.
+            v.setPadding(systemBars.left, systemBars.top, systemBars.right,
+                    Math.max(systemBars.bottom, banPhim.bottom));
+            banPhimDangMo = insets.isVisible(WindowInsetsCompat.Type.ime());
+            capNhatThanhDieuHuong(bottomNav);
             return insets;
         });
 
-        BottomNavigationView bottomNav = findViewById(R.id.bottom_nav);
         // Mỗi tab ở thanh điều hướng dưới mở một trang (Fragment) riêng.
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
@@ -51,7 +60,7 @@ public class MainActivity extends AppCompatActivity {
             return true;
         });
 
-        // Khi đang ở màn con (ví dụ "Hệ Mặt Trời") thì ẩn thanh điều hướng,
+        // Khi đang ở màn con (ví dụ "Hệ Mặt Trời") hoặc đang gõ bàn phím thì ẩn thanh điều hướng,
         // quay về màn Danh mục thì hiện lại.
         getSupportFragmentManager().addOnBackStackChangedListener(() -> capNhatThanhDieuHuong(bottomNav));
         capNhatThanhDieuHuong(bottomNav);
@@ -82,7 +91,7 @@ public class MainActivity extends AppCompatActivity {
 
     private void capNhatThanhDieuHuong(BottomNavigationView bottomNav) {
         boolean dangOManCon = getSupportFragmentManager().getBackStackEntryCount() > 0;
-        bottomNav.setVisibility(dangOManCon ? View.GONE : View.VISIBLE);
+        bottomNav.setVisibility(dangOManCon || banPhimDangMo ? View.GONE : View.VISIBLE);
     }
 
     private void hienThiTrang(Class<? extends Fragment> loaiTrang) {

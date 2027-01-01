@@ -39,17 +39,24 @@ public class AccountFragment extends Fragment {
 
         view.findViewById(R.id.btnDangNhap).setOnClickListener(v ->
                 baoDangPhatTrien("Đăng nhập"));
-        view.findViewById(R.id.mucThongBao).setOnClickListener(v ->
-                baoDangPhatTrien("Thông báo sự kiện thiên văn"));
 
-        view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v ->
-                new MaterialAlertDialogBuilder(requireContext())
-                        .setTitle("Xóa toàn bộ nhật ký?")
-                        .setMessage("Các ghi chép đã lưu trên máy sẽ bị xóa và không khôi phục được.")
-                        .setNegativeButton("Hủy", null)
-                        .setPositiveButton("Xóa", (dialog, which) ->
-                                JournalStore.clear(requireContext(), ketQua -> capNhatThongKe()))
-                        .show());
+        view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v -> JournalStore.count(requireContext(), soLuong -> {
+            if (!isAdded()) return;
+            if (soLuong == null || soLuong == 0) {
+                Toast.makeText(requireContext(), "Chưa có ghi chép nào", Toast.LENGTH_SHORT).show();
+                return;
+            }
+            new MaterialAlertDialogBuilder(requireContext())
+                    .setTitle("Xóa toàn bộ nhật ký?")
+                    .setMessage("Các ghi chép đã lưu trên máy sẽ bị xóa và không khôi phục được.")
+                    .setNegativeButton("Hủy", null)
+                    .setPositiveButton("Xóa", (dialog, which) -> JournalStore.clear(requireContext(), ketQua -> {
+                        if (isAdded()) {
+                            capNhatThongKe();
+                            Toast.makeText(requireContext(), "Đã xóa toàn bộ nhật ký", Toast.LENGTH_SHORT).show();
+                        }
+                    })).show();
+        }));
 
         view.findViewById(R.id.mucGioiThieu).setOnClickListener(v ->
                 new MaterialAlertDialogBuilder(requireContext())

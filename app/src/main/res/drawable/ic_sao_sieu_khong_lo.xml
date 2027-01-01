@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao siêu khổng lồ (cấp độ sáng I, Ia, Ib) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48"
+    android:tint="#FFFF6B4A"
+    android:tintMode="multiply">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.12"
+        android:pathData="M0.50,24.00a23.50,23.50 0,1 0,47.00,0a23.50,23.50 0,1 0,-47.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M4.50,24.00a19.50,19.50 0,1 0,39.00,0a19.50,19.50 0,1 0,-39.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M12.00,18.00a5.00,5.00 0,1 0,10.00,0a5.00,5.00 0,1 0,-10.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.14"
+        android:pathData="M26.00,29.00a4.00,4.00 0,1 0,8.00,0a4.00,4.00 0,1 0,-8.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.1"
+        android:pathData="M28.40,16.00a2.60,2.60 0,1 0,5.20,0a2.60,2.60 0,1 0,-5.20,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.1"
+        android:pathData="M15.80,31.00a2.20,2.20 0,1 0,4.40,0a2.20,2.20 0,1 0,-4.40,0Z" />
+</vector>

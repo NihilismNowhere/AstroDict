@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:fitsSystemWindows="true">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="18dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Ghi chép quan sát" android:textAppearance="@style/TextAppearance.AstroDict.ScreenTitle" android:layout_marginBottom="16dp"/>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Tiêu đề">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtTieuDe" android:layout_width="match_parent" android:layout_height="wrap_content" android:singleLine="true" android:inputType="textCapSentences"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <TextView android:id="@+id/tvNgayQuanSat" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:padding="14dp" android:background="@drawable/bg_card" android:textColor="@color/text_primary" android:textSize="15sp" android:text="Ngày quan sát"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Thiên thể đã quan sát" android:textColor="@color/text_primary" android:textStyle="bold" android:layout_marginTop="20dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnThemThienThe" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thêm thiên thể" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_marginTop="8dp"/>
+        <LinearLayout android:id="@+id/khuThienTheDaChon" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="4dp"/>
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Nội dung quan sát" android:textColor="@color/text_primary" android:textStyle="bold" android:layout_marginTop="20dp"/>
+        <com.google.android.material.textfield.TextInputLayout style="@style/Widget.Material3.TextInputLayout.OutlinedBox" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="Bạn đã quan sát được gì?" android:layout_marginTop="8dp">
+            <com.google.android.material.textfield.TextInputEditText android:id="@+id/edtNoiDung" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="top" android:inputType="textMultiLine|textCapSentences" android:minLines="5"/>
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnThemAnh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Thêm ảnh" android:layout_marginTop="16dp" style="@style/Widget.Material3.Button.OutlinedButton"/>
+        <FrameLayout android:id="@+id/khungAnh" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:visibility="gone">
+            <ImageView android:id="@+id/imgAnhNhatKy" android:layout_width="match_parent" android:layout_height="220dp" android:scaleType="centerCrop" android:contentDescription="Ảnh quan sát"/>
+            <ImageButton android:id="@+id/btnGoAnh" android:layout_width="40dp" android:layout_height="40dp" android:layout_gravity="top|end" android:src="@android:drawable/ic_menu_close_clear_cancel" android:contentDescription="Gỡ ảnh" android:background="@drawable/bg_card"/>
+        </FrameLayout>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnLuu" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Lưu" android:layout_marginTop="24dp"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/btnXoa" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Xóa ghi chép" android:visibility="gone" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_marginTop="8dp"/>
+    </LinearLayout>
+</ScrollView>

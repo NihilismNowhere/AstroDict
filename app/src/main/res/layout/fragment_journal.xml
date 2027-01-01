@@ -27,6 +27,35 @@
             android:textColor="@color/text_secondary"
             android:textSize="14sp" />
 
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/theTimNhatKy"
+            style="@style/Widget.AstroDict.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="16dp"
+            android:visibility="gone">
+
+            <androidx.appcompat.widget.SearchView
+                android:id="@+id/svTimNhatKy"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:iconifiedByDefault="false"
+                app:queryBackground="@android:color/transparent"
+                app:searchIcon="@drawable/ic_search"
+                app:queryHint="Tìm trong nhật ký..." />
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tvKhongTimThayNhatKy"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:gravity="center_horizontal"
+            android:paddingTop="32dp"
+            android:textColor="@color/text_secondary"
+            android:textSize="16sp"
+            android:visibility="gone" />
+
         <ListView
             android:id="@+id/lvNhatKy"
             android:layout_width="match_parent"
@@ -50,10 +79,13 @@
             android:paddingBottom="48dp">
 
             <ImageView
-                android:layout_width="72dp"
-                android:layout_height="72dp"
+                android:layout_width="88dp"
+                android:layout_height="88dp"
                 android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_icon_tile"
+                android:backgroundTint="@color/indigo_soft"
                 android:importantForAccessibility="no"
+                android:padding="24dp"
                 android:src="@drawable/ic_journal"
                 app:tint="@color/star_blue" />
 
@@ -85,9 +117,9 @@
         android:layout_gravity="bottom|end"
         android:layout_margin="16dp"
         android:text="Viết ghi chép"
-        android:textColor="@color/space_top"
+        android:textColor="@color/on_accent"
         app:backgroundTint="@color/star_gold"
         app:icon="@drawable/ic_add"
-        app:iconTint="@color/space_top" />
+        app:iconTint="@color/on_accent" />
 
 </FrameLayout>

@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao nóng xanh trắng (lớp O, B, A dãy chính V) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48"
+    android:tint="#FFAABFFF"
+    android:tintMode="multiply">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.12"
+        android:pathData="M9.00,24.00a15.00,15.00 0,1 0,30.00,0a15.00,15.00 0,1 0,-30.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.75"
+        android:pathData="M24,2L26.2,21.8L46,24L26.2,26.2L24,46L21.8,26.2L2,24L21.8,21.8Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M15.00,24.00a9.00,9.00 0,1 0,18.00,0a9.00,9.00 0,1 0,-18.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.5"
+        android:pathData="M18.00,21.00a3.00,3.00 0,1 0,6.00,0a3.00,3.00 0,1 0,-6.00,0Z" />
+</vector>

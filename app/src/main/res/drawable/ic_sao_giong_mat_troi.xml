@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao giống Mặt Trời (lớp F, G, K dãy chính V) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48"
+    android:tint="#FFFFD873"
+    android:tintMode="multiply">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.08"
+        android:pathData="M6.00,24.00a18.00,18.00 0,1 0,36.00,0a18.00,18.00 0,1 0,-36.00,0Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FFFFFFFF"
+        android:strokeAlpha="0.85"
+        android:strokeWidth="2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M36.47,29.17L41.09,31.08M29.17,36.47L31.08,41.09M18.83,36.47L16.92,41.09M11.53,29.17L6.91,31.08M11.53,18.83L6.91,16.92M18.83,11.53L16.92,6.91M29.17,11.53L31.08,6.91M36.47,18.83L41.09,16.92" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M13.00,24.00a11.00,11.00 0,1 0,22.00,0a11.00,11.00 0,1 0,-22.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.45"
+        android:pathData="M16.90,20.50a3.60,3.60 0,1 0,7.20,0a3.60,3.60 0,1 0,-7.20,0Z" />
+</vector>

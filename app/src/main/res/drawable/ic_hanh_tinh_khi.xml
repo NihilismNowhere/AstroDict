@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Hành tinh khí khổng lồ: các dải mây và vết bão -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <path
+        android:fillColor="#FFE0B27A"
+        android:fillAlpha="0.12"
+        android:pathData="M2.40,24.00a21.60,21.60 0,1 0,43.20,0a21.60,21.60 0,1 0,-43.20,0Z" />
+    <path
+        android:fillColor="#FFE0B27A"
+        android:pathData="M8.00,24.00a16.00,16.00 0,1 0,32.00,0a16.00,16.00 0,1 0,-32.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.35"
+        android:pathData="M8,24a16,16 0,0 0,32,0a12.0,16 0,0 1,-32,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.35"
+        android:pathData="M13.60,18.40a4.80,4.80 0,1 0,9.60,0a4.80,4.80 0,1 0,-9.60,0Z" />
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#FF8A5A3A"
+        android:strokeAlpha="0.45"
+        android:strokeWidth="2.2"
+        android:strokeLineCap="round"
+        android:strokeLineJoin="round"
+        android:pathData="M9,18.5h30M8.2,24h31.6M9.5,29.5h29" />
+    <path
+        android:fillColor="#FFD9674A"
+        android:fillAlpha="0.85"
+        android:pathData="M25.40,28.00a3.60,2.20 0,1 0,7.20,0a3.60,2.20 0,1 0,-7.20,0Z" />
+</vector>

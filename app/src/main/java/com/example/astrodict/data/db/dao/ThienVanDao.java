@@ -18,8 +18,11 @@ public interface ThienVanDao {
 
     // ----- Đọc cho 4 danh mục -----
 
-    /** Hệ Mặt Trời: thiên thể quay quanh Mặt Trời, gần trước xa sau; chưa có khoảng cách thì xếp cuối. */
-    @Query("SELECT * FROM solar_body WHERE parent_id IS NULL "
+    /**
+     * Hệ Mặt Trời: gần Mặt Trời trước, xa sau; chưa có khoảng cách thì xếp cuối.
+     * Vệ tinh cũng hiện: khoảng cách của nó bằng hành tinh mẹ và thu_tu lớn hơn nên đứng ngay sau hành tinh đó.
+     */
+    @Query("SELECT * FROM solar_body "
             + "ORDER BY khoang_cach_au IS NULL, khoang_cach_au, thu_tu")
     List<SolarBodyEntity> layThienTheHeMatTroi();
 
@@ -41,6 +44,14 @@ public interface ThienVanDao {
 
     @Query("SELECT * FROM star_system WHERE id = :id")
     StarSystemEntity layHeSao(String id);
+
+    /** Các sao chính của một chòm sao, sao sáng (cấp sao nhỏ) đứng trước. */
+    @Query("SELECT * FROM star WHERE constellation_id = :chomSaoId AND la_sao_chinh = 1 "
+            + "ORDER BY cap_sao_bieu_kien IS NULL, cap_sao_bieu_kien")
+    List<StarEntity> laySaoCuaChomSao(String chomSaoId);
+
+    @Query("SELECT COUNT(*) FROM deep_sky_object WHERE constellation_id = :chomSaoId")
+    int demThienTheSauCuaChomSao(String chomSaoId);
 
     @Query("SELECT COUNT(*) FROM solar_body")
     int demThienTheHeMatTroi();

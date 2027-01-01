@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Sao khổng lồ (cấp độ sáng III) -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48"
+    android:tint="#FFFFAA55"
+    android:tintMode="multiply">
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.1"
+        android:pathData="M3.00,24.00a21.00,21.00 0,1 0,42.00,0a21.00,21.00 0,1 0,-42.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.2"
+        android:pathData="M6.50,24.00a17.50,17.50 0,1 0,35.00,0a17.50,17.50 0,1 0,-35.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M10.00,24.00a14.00,14.00 0,1 0,28.00,0a14.00,14.00 0,1 0,-28.00,0Z" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:fillAlpha="0.4"
+        android:pathData="M14.50,19.00a4.50,4.50 0,1 0,9.00,0a4.50,4.50 0,1 0,-9.00,0Z" />
+    <path
+        android:fillColor="#FF000000"
+        android:fillAlpha="0.1"
+        android:pathData="M26.40,28.00a2.60,2.60 0,1 0,5.20,0a2.60,2.60 0,1 0,-5.20,0Z" />
+</vector>

@@ -14,6 +14,7 @@ import android.view.ViewGroup;
 import android.widget.ListView;
 import android.widget.TextView;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.widget.SearchView;
@@ -37,7 +38,10 @@ public class CategoryFragment extends Fragment {
     private ListView lvKetQua;
     private TextView tvKhongTimThay;
     private boolean dangTaiDuLieu = true;
-    private String tuKhoaHienTai = "";
+    // static: chuyển sang tab khác rồi quay lại vẫn còn từ khóa đang tìm.
+    private static String tuKhoaHienTai = "";
+    // Nút Back của điện thoại khi đang tìm kiếm: xóa từ khóa để về 4 mục, thay vì thoát app.
+    private OnBackPressedCallback nutBackKhiTimKiem;
 
     @Nullable
     @Override
@@ -61,6 +65,16 @@ public class CategoryFragment extends Fragment {
                 startActivity(CelestialDetailActivity.createIntent(requireContext(), ketQuaHienThi.get(position))));
 
         SearchView svTimKiem = view.findViewById(R.id.svTimKiem);
+        nutBackKhiTimKiem = new OnBackPressedCallback(false) {
+            @Override
+            public void handleOnBackPressed() {
+                svTimKiem.setQuery("", false); // Gọi tiếp onQueryTextChange("") ở dưới.
+                svTimKiem.clearFocus();
+            }
+        };
+        requireActivity().getOnBackPressedDispatcher().addCallback(getViewLifecycleOwner(), nutBackKhiTimKiem);
+
+        svTimKiem.setQuery(tuKhoaHienTai, false);
         svTimKiem.setOnQueryTextListener(new SearchView.OnQueryTextListener() {
             @Override
             public boolean onQueryTextSubmit(String query) {
@@ -108,6 +122,7 @@ public class CategoryFragment extends Fragment {
                 tatCaDoiTuong.clear();
                 tatCaDoiTuong.addAll(ketQua);
                 dangTaiDuLieu = false;
+                capNhatSoLuong();
                 capNhatKetQua();
             }
 
@@ -122,8 +137,33 @@ public class CategoryFragment extends Fragment {
         });
     }
 
+    // Dòng nhỏ "10 thiên thể" dưới tên mỗi danh mục, đếm từ dữ liệu vừa tải.
+    private void capNhatSoLuong() {
+        View view = getView();
+        if (view == null) {
+            return;
+        }
+        int[] dem = new int[Category.values().length];
+        for (CelestialObject doiTuong : tatCaDoiTuong) {
+            if (doiTuong.getDanhMuc() != null) {
+                dem[doiTuong.getDanhMuc().ordinal()]++;
+            }
+        }
+        datSoLuong(view, R.id.tvSoHeMatTroi, dem[Category.HE_MAT_TROI.ordinal()]);
+        datSoLuong(view, R.id.tvSoSao, dem[Category.SAO.ordinal()]);
+        datSoLuong(view, R.id.tvSoThienTheKhac, dem[Category.THIEN_THE_KHAC.ordinal()]);
+        datSoLuong(view, R.id.tvSoChomSao, dem[Category.CHOM_SAO.ordinal()]);
+    }
+
+    private static void datSoLuong(View view, int idChu, int soLuong) {
+        TextView tv = view.findViewById(idChu);
+        tv.setText(soLuong > 0 ? soLuong + " thiên thể" : "Chưa có dữ liệu");
+    }
+
     private void capNhatKetQua() {
         String tuKhoa = boDau(tuKhoaHienTai.trim());
+
+        nutBackKhiTimKiem.setEnabled(!tuKhoaHienTai.isEmpty());
 
         // Ô tìm kiếm trống: quay về 4 mục.
         if (tuKhoa.isEmpty()) {
@@ -155,7 +195,7 @@ public class CategoryFragment extends Fragment {
     }
 
     // Bỏ dấu tiếng Việt và viết thường, để gõ "sao hoa" vẫn tìm được "Sao Hỏa".
-    private static String boDau(String chuoi) {
+    static String boDau(String chuoi) {
         String khongDau = Normalizer.normalize(chuoi, Normalizer.Form.NFD)
                 .replaceAll("\\p{M}", "")
                 .replace('đ', 'd')

@@ -22,7 +22,7 @@ import java.util.Map;
 
 /**
  * Nơi DUY NHẤT giao diện lấy dữ liệu thiên thể. Giao diện không cần biết dữ liệu đến từ đâu.
- * Dữ liệu nằm trong SQLite (Room) ngay trên máy, nạp sẵn từ SeedData ở lần mở app đầu tiên:
+ * Dữ liệu nằm trong SQLite (Room) ngay trên máy, nạp từ các file CSV trong assets/data ở lần mở app đầu tiên:
  * - Hệ Mặt Trời: bảng solar_body
  * - Sao và hệ sao: bảng star (chỉ sao chính), kèm star_system và constellation
  * - Thiên thể khác: bảng deep_sky_object
@@ -109,7 +109,8 @@ public final class CelestialRepository {
             }
             case CHOM_SAO:
                 for (ConstellationEntity e : dao.layChomSao()) {
-                    ketQua.add(CelestialMapper.tuChomSao(e));
+                    ketQua.add(CelestialMapper.tuChomSao(e, dao.laySaoCuaChomSao(e.id),
+                            dao.demThienTheSauCuaChomSao(e.id)));
                 }
                 break;
         }

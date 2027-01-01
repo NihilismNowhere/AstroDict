@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- Nền bầu trời đêm: xếp chồng 4 lớp, lớp sau vẽ đè lên lớp trước.
-     1) Gradient đen -> xanh đêm -> tím, 2) + 3) hai đám tinh vân mờ, 4) các ngôi sao. -->
+     1) Gradient gần đen -> xanh đêm rất tối, 2) + 3) hai đám tinh vân rất mờ, 4) các ngôi sao. -->
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
     <item>
         <shape android:shape="rectangle">
