@@ -16,6 +16,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.firebase.auth.FirebaseAuth;
+import com.google.firebase.auth.FirebaseUser;
 
 // Trang của tab "Tài khoản": hồ sơ, thống kê Yêu thích / Nhật ký và vài mục cài đặt.
 // Đăng nhập hiện mới là giao diện; khi làm thật có thể dùng Firebase Authentication.
@@ -23,6 +25,11 @@ public class AccountFragment extends Fragment {
 
     private TextView tvSoYeuThich;
     private TextView tvSoNhatKy;
+    private TextView tvTen;
+    private TextView tvTrangThai;
+    private TextView tvChuCai;
+    private View khuChuaDangNhap;
+    private View btnDangXuat;
 
     @Nullable
     @Override
@@ -37,8 +44,17 @@ public class AccountFragment extends Fragment {
         tvSoYeuThich = view.findViewById(R.id.tvSoYeuThichTK);
         tvSoNhatKy = view.findViewById(R.id.tvSoNhatKyTK);
 
+        tvTen = view.findViewById(R.id.tvTenNguoiDung);
+        tvTrangThai = view.findViewById(R.id.tvTrangThaiTaiKhoan);
+        tvChuCai = view.findViewById(R.id.tvChuCaiAvatar);
+        khuChuaDangNhap = view.findViewById(R.id.layoutChuaDangNhap);
+        btnDangXuat = view.findViewById(R.id.btnDangXuat);
+
         view.findViewById(R.id.btnDangNhap).setOnClickListener(v ->
                 baoDangPhatTrien("Đăng nhập"));
+        view.findViewById(R.id.btnDangKy).setOnClickListener(v ->
+                RegisterDialog.hienThi(requireContext()));
+        btnDangXuat.setOnClickListener(v -> hoiDangXuat());
 
         view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v -> JournalStore.count(requireContext(), soLuong -> {
             if (!isAdded()) return;
@@ -71,6 +87,42 @@ public class AccountFragment extends Fragment {
     public void onResume() {
         super.onResume();
         capNhatThongKe();
+        hienThiTaiKhoan();
+    }
+
+    // Đổi giao diện theo việc Firebase đang có người đăng nhập hay không.
+    private void hienThiTaiKhoan() {
+        FirebaseUser nguoiDung = FirebaseAuth.getInstance().getCurrentUser();
+        if (nguoiDung == null) {
+            khuChuaDangNhap.setVisibility(View.VISIBLE);
+            btnDangXuat.setVisibility(View.GONE);
+            tvTen.setText("Nhà thiên văn nhỏ");
+            tvTrangThai.setText("Chưa đăng nhập · Dữ liệu lưu trên máy");
+            tvChuCai.setText("A");
+            return;
+        }
+        String email = nguoiDung.getEmail() == null ? "" : nguoiDung.getEmail();
+        String ten = nguoiDung.getDisplayName();
+        if (ten == null || ten.isEmpty()) {
+            ten = email;
+        }
+        khuChuaDangNhap.setVisibility(View.GONE);
+        btnDangXuat.setVisibility(View.VISIBLE);
+        tvTen.setText(ten);
+        tvTrangThai.setText("Đã đăng nhập: " + email);
+        tvChuCai.setText(ten.isEmpty() ? "A" : ten.substring(0, 1).toUpperCase());
+    }
+
+    private void hoiDangXuat() {
+        new MaterialAlertDialogBuilder(requireContext())
+                .setTitle("Đăng xuất?")
+                .setMessage("Bạn có thể đăng nhập lại bất cứ lúc nào.")
+                .setNegativeButton("Hủy", null)
+                .setPositiveButton("Đăng xuất", (dialog, which) -> {
+                    FirebaseAuth.getInstance().signOut();
+                    hienThiTaiKhoan();
+                })
+                .show();
     }
 
     private void capNhatThongKe() {
