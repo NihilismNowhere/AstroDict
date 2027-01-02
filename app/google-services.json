@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "836776236284",
+    "project_id": "astrodict-be794",
+    "storage_bucket": "astrodict-be794.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:836776236284:android:79b7097f7ae08ae4a5f379",
+        "android_client_info": {
+          "package_name": "com.example.astrodict"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCPPriNA-2yCCbPl9BcqnSG-yy77R_FwVc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
