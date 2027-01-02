@@ -9,6 +9,7 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.astrodict.R;
+import com.example.astrodict.data.TaiKhoan;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -56,10 +57,18 @@ public class ForgotPasswordDialog {
                         return;
                     }
 
-                    // Sẽ bổ sung chức năng gửi email qua Firebase tại đây
-                    Toast.makeText(context,
-                            "Email hợp lệ. Chưa kết nối Firebase.",
-                            Toast.LENGTH_SHORT).show();
+                    // Nhờ Firebase gửi thư đặt lại mật khẩu
+                    HopThoai.khoa(dialog, true);
+                    TaiKhoan.guiEmailDatLai(email, (thanhCong, thongBao) -> {
+                        if (!HopThoai.conHien(dialog, context)) {
+                            return;
+                        }
+                        HopThoai.khoa(dialog, false);
+                        Toast.makeText(context, thongBao, Toast.LENGTH_LONG).show();
+                        if (thanhCong) {
+                            dialog.dismiss();
+                        }
+                    });
                 });
     }
-}
+}

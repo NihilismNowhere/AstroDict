@@ -9,12 +9,14 @@ import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
 
 import com.example.astrodict.R;
+import com.example.astrodict.data.TaiKhoan;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 
 public class RegisterDialog {
 
-    public static void hienThi(Context context) {
+    // khiXong chạy sau khi đăng ký thành công, để trang Tài khoản cập nhật.
+    public static void hienThi(Context context, Runnable khiXong) {
 
         // Lấy giao diện đăng ký từ file XML
         View dialogView = LayoutInflater.from(context)
@@ -80,10 +82,19 @@ public class RegisterDialog {
                         return;
                     }
 
-                    // Sẽ bổ sung Firebase Authentication tại đây
-                    Toast.makeText(context,
-                            "Thông tin hợp lệ. Chưa kết nối Firebase.",
-                            Toast.LENGTH_SHORT).show();
+                    // Gửi lên Firebase
+                    HopThoai.khoa(dialog, true);
+                    TaiKhoan.dangKy(ten, email, matKhau, (thanhCong, thongBao) -> {
+                        if (!HopThoai.conHien(dialog, context)) {
+                            return;
+                        }
+                        HopThoai.khoa(dialog, false);
+                        Toast.makeText(context, thongBao, Toast.LENGTH_LONG).show();
+                        if (thanhCong) {
+                            dialog.dismiss();
+                            khiXong.run();
+                        }
+                    });
                 });
     }
 
@@ -93,4 +104,4 @@ public class RegisterDialog {
                 ? editText.getText().toString()
                 : "";
     }
-}
+}

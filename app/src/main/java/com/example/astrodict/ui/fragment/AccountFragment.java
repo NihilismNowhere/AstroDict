@@ -3,6 +3,7 @@ package com.example.astrodict.ui.fragment;
 import com.example.astrodict.R;
 import com.example.astrodict.data.FavoriteStore;
 import com.example.astrodict.data.JournalStore;
+import com.example.astrodict.data.TaiKhoan;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -20,7 +21,7 @@ import com.google.firebase.auth.FirebaseAuth;
 import com.google.firebase.auth.FirebaseUser;
 
 // Trang của tab "Tài khoản": hồ sơ, thống kê Yêu thích / Nhật ký và vài mục cài đặt.
-// Đăng nhập hiện mới là giao diện; khi làm thật có thể dùng Firebase Authentication.
+// Đăng ký, đăng nhập đi qua TaiKhoan. Yêu thích và Nhật ký hiện vẫn lưu trên máy.
 public class AccountFragment extends Fragment {
 
     private TextView tvSoYeuThich;
@@ -51,9 +52,9 @@ public class AccountFragment extends Fragment {
         btnDangXuat = view.findViewById(R.id.btnDangXuat);
 
         view.findViewById(R.id.btnDangNhap).setOnClickListener(v ->
-                baoDangPhatTrien("Đăng nhập"));
+                LoginDialog.hienThi(requireContext(), this::capNhatTaiKhoan));
         view.findViewById(R.id.btnDangKy).setOnClickListener(v ->
-                RegisterDialog.hienThi(requireContext()));
+                RegisterDialog.hienThi(requireContext(), this::capNhatTaiKhoan));
         btnDangXuat.setOnClickListener(v -> hoiDangXuat());
 
         view.findViewById(R.id.mucXoaNhatKy).setOnClickListener(v -> JournalStore.count(requireContext(), soLuong -> {
@@ -87,11 +88,20 @@ public class AccountFragment extends Fragment {
     public void onResume() {
         super.onResume();
         capNhatThongKe();
+        capNhatTaiKhoan();
+    }
+
+    // Chạy khi mở trang và sau khi đăng ký, đăng nhập xong.
+    private void capNhatTaiKhoan() {
         hienThiTaiKhoan();
+        TaiKhoan.buHoSoNeuThieu(this::hienThiTaiKhoan);
     }
 
     // Đổi giao diện theo việc Firebase đang có người đăng nhập hay không.
     private void hienThiTaiKhoan() {
+        if (!isAdded() || getView() == null) {
+            return;
+        }
         FirebaseUser nguoiDung = FirebaseAuth.getInstance().getCurrentUser();
         if (nguoiDung == null) {
             khuChuaDangNhap.setVisibility(View.VISIBLE);
@@ -139,9 +149,5 @@ public class AccountFragment extends Fragment {
                 tvSoNhatKy.setText(String.valueOf(soLuong));
             }
         });
-    }
-
-    private void baoDangPhatTrien(String tenMuc) {
-        Toast.makeText(requireContext(), tenMuc + " đang được phát triển", Toast.LENGTH_SHORT).show();
     }
 }
