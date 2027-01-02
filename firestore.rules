@@ -1,0 +1,45 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Kiểm tra người dùng đã đăng nhập và là chủ hồ sơ
+    function laChuTaiKhoan(uid) {
+      return request.auth != null
+          && request.auth.uid == uid;
+    }
+
+    // Quy định quyền truy cập hồ sơ người dùng
+    match /users/{uid} {
+
+      // Chỉ được đọc hồ sơ của chính mình
+      allow get: if laChuTaiKhoan(uid);
+
+      // Chỉ được tạo hồ sơ của chính mình
+      allow create: if laChuTaiKhoan(uid)
+          && request.resource.data.keys()
+              .hasAll(['name', 'email', 'createdAt'])
+          && request.resource.data.keys()
+              .hasOnly(['name', 'email', 'createdAt'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0
+          && request.resource.data.email == request.auth.token.email
+          && request.resource.data.createdAt == request.time;
+
+      // Chỉ cho phép cập nhật tên của chính mình
+      allow update: if laChuTaiKhoan(uid)
+          && request.resource.data.diff(resource.data)
+              .affectedKeys().hasOnly(['name'])
+          && request.resource.data.name is string
+          && request.resource.data.name.size() > 0;
+
+      // Không cho phép lấy danh sách hoặc xóa hồ sơ
+      allow list, delete: if false;
+    }
+
+    // Từ chối truy cập các dữ liệu chưa được cấp quyền
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
